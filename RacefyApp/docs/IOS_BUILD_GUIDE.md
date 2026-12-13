@@ -11,6 +11,7 @@ This guide explains how to build and distribute iOS apps for different environme
 - [Production Build (App Store Release)](#production-build-app-store-release)
 - [Managing Testers](#managing-testers)
 - [Troubleshooting](#troubleshooting)
+- [SDK deadline: iOS 27 SDK from April 2027](#sdk-deadline-ios-27-sdk-from-april-2027)
 
 ---
 
@@ -366,6 +367,28 @@ To find iPhone UDID:
 ```bash
 eas device:create
 ```
+
+---
+
+## SDK deadline: iOS 27 SDK from April 2027
+
+**Deadline: April 2027.** Apple warned about this on 2026-12-13 (App Store Connect email, ITMS-90725, about
+build 50): from April 2027 every iOS/iPadOS binary uploaded to App Store Connect must be built with the
+**iOS 27 SDK (Xcode 27 or later)**. Our builds use the iOS 26.0 SDK (Expo SDK 54, React Native 0.81, EAS image
+with the Xcode that SDK pins). Today it is only a warning: delivery succeeds and nothing is blocked. Build 51 and
+any other build before the deadline will get the same warning.
+
+**What to do (plan for Feb–Mar 2027, well before the deadline):**
+1. Check which Expo SDK the EAS build image supports with Xcode 27 (Expo SDK changelog / `eas build` image notes).
+2. Upgrade Expo SDK (`npx expo install expo@latest --fix`, then `npx expo-doctor`), following the SDK upgrade guide.
+3. Re-check native libraries for the new SDK/React Native version: Mapbox (`@rnmapbox/maps`), RevenueCat
+   (`react-native-purchases`), Firebase, Sign in with Apple, push, background location and the custom plugins in `plugins/`.
+4. Build `staging` on a real iPhone first, then `production`, ship through TestFlight and check the ITMS-90725
+   warning is gone from the delivery email.
+5. After the upgrade remove this section.
+
+**Risk:** if the upgrade is left until April, the next release (even a hotfix) can be rejected at upload. Do not
+leave an App Store release or fix for after the deadline without a build on the new SDK.
 
 ---
 
