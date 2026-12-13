@@ -88,6 +88,7 @@ matters only for `expo start` / local builds.
 - iOS Video Crash Fix: `RacefyApp/docs/IOS_VIDEO_CRASH_FIX.md`
 - Local Build Guide: `RacefyApp/docs/LOCAL_BUILD_SETUP.md`
 - iOS Build Guide: `RacefyApp/docs/IOS_BUILD_GUIDE.md`
+- App Store Privacy declaration (check on every SDK/permission/data change): `RacefyApp/docs/APP_STORE_PRIVACY.md`
 
 ### Expo Dashboard Links
 - Project: https://expo.dev/accounts/sebastiantarka/projects/RacefyApp

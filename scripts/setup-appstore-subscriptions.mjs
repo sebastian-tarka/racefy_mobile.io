@@ -43,7 +43,7 @@ const PRODUCTS = [
     groupLevel: 2, // lower tier (Plus)
     prices: {
       US: { price: '6.99', currency: 'USD' },
-      PL: { price: '14.99', currency: 'PLN' },
+      PL: { price: '9.99', currency: 'PLN' },
       CA: { price: '6.99', currency: 'USD' },
       GB: { price: '5.99', currency: 'GBP' },
       AU: { price: '8.99', currency: 'AUD' },
@@ -103,7 +103,7 @@ const PRODUCTS = [
     groupLevel: 2,
     prices: {
       US: { price: '55.99', currency: 'USD' },
-      PL: { price: '119.99', currency: 'PLN' },
+      PL: { price: '79.99', currency: 'PLN' },
       CA: { price: '55.99', currency: 'USD' },
       GB: { price: '47.99', currency: 'GBP' },
       AU: { price: '71.99', currency: 'AUD' },
@@ -157,7 +157,7 @@ const PRODUCTS = [
     groupLevel: 1, // higher tier (Pro)
     prices: {
       US: { price: '13.99', currency: 'USD' },
-      PL: { price: '29.99', currency: 'PLN' },
+      PL: { price: '19.99', currency: 'PLN' },
       CA: { price: '13.99', currency: 'USD' },
       GB: { price: '11.99', currency: 'GBP' },
       AU: { price: '17.99', currency: 'AUD' },
@@ -211,7 +211,7 @@ const PRODUCTS = [
     groupLevel: 1,
     prices: {
       US: { price: '111.99', currency: 'USD' },
-      PL: { price: '239.99', currency: 'PLN' },
+      PL: { price: '159.99', currency: 'PLN' },
       CA: { price: '111.99', currency: 'USD' },
       GB: { price: '95.99', currency: 'GBP' },
       AU: { price: '143.99', currency: 'AUD' },
@@ -506,8 +506,19 @@ async function setPricesForSubscription(subscriptionId, product) {
   let setCount = 0;
   let skipCount = 0;
 
+  // Only override territories whose local currency matches the currency the price is
+  // written in. For the rest (SE, CZ, HU, LatAm, Asia, AU/NZ/CA ...) the numbers in
+  // PRODUCTS are USD-ish and would be matched against LOCAL price points (3000 IDR,
+  // 99 HUF ...), so Apple's automatic equalisation from the US base price is used.
+  const LOCAL_CURRENCY_TERRITORIES = new Set([
+    'PL', 'GB', 'CH',
+    'DE', 'FR', 'NL', 'BE', 'AT', 'IE', 'FI', 'LU', 'ES', 'PT', 'IT', 'GR',
+    'SK', 'HR', 'SI', 'LT', 'LV', 'EE',
+  ]);
+
   for (const [countryCode, priceInfo] of Object.entries(product.prices)) {
     if (countryCode === 'US') continue;
+    if (!LOCAL_CURRENCY_TERRITORIES.has(countryCode)) continue;
 
     const territory = territoryMap[countryCode];
     if (!territory) {
