@@ -134,6 +134,9 @@ export interface GoogleAuthResponse {
   is_new_user: boolean;
 }
 
+/** `POST /auth/apple` answers exactly like `POST /auth/google`. */
+export type AppleAuthResponse = GoogleAuthResponse;
+
 export interface RegisterRequest {
   name: string;
   email: string;

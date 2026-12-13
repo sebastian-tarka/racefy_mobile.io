@@ -14,6 +14,7 @@ export * from './Badge';
 export { BatteryOptimizationModal } from './BatteryOptimizationModal/BatteryOptimizationModal';
 export * from './BrandLogo';
 export * from './Button';
+export * from './SocialSignInSection';
 export * from './Card';
 export * from './CollapsibleSection';
 export * from './CommentItem';

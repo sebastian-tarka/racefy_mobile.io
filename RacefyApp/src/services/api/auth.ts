@@ -122,6 +122,35 @@ export function AuthMixin<TBase extends Constructable<ApiBase>>(Base: TBase) {
       };
     }
 
+    async appleAuth(credential: {
+      identityToken: string;
+      fullName: string | null;
+      nonce: string;
+    }): Promise<Types.AppleAuthResponse> {
+      const response = await this.request<RawAuthResponse>('/auth/apple', {
+        method: 'POST',
+        body: JSON.stringify({
+          identity_token: credential.identityToken,
+          // Sent only when Apple gave it (first sign-in); the API ignores a missing one.
+          ...(credential.fullName ? { full_name: credential.fullName } : {}),
+          nonce: credential.nonce,
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        }),
+      });
+      const authData = unwrapAuth(response);
+      const token = authData.access_token ?? authData.token;
+      assertUser(authData.user);
+      assertToken(token, 'appleAuth');
+
+      await this.setToken(token);
+      return {
+        user: authData.user,
+        access_token: token,
+        token_type: 'Bearer',
+        is_new_user: !!authData.is_new_user,
+      };
+    }
+
     async forgotPassword(email: string): Promise<Types.MessageResponse> {
       return this.request<Types.MessageResponse>('/forgot-password', {
         method: 'POST',

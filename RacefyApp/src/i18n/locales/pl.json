@@ -134,6 +134,8 @@
     "registerFailedMessage": "Rejestracja nie powiodła się. Spróbuj ponownie.",
     "orContinueWith": "lub kontynuuj przez",
     "continueWithGoogle": "Kontynuuj z Google",
+    "appleSignInFailed": "Logowanie Apple nie powiodło się",
+    "appleSignInFailedMessage": "Logowanie Apple nie powiodło się. Spróbuj ponownie.",
     "googleSignInFailed": "Logowanie Google nie powiodło się",
     "googleSignInFailedMessage": "Logowanie Google nie powiodło się. Spróbuj ponownie.",
     "googleSignInCancelled": "Logowanie Google zostało anulowane.",

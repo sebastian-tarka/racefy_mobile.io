@@ -1,17 +1,15 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
-import { logger } from '../../services/logger';
-import { isGoogleSignInAvailable, statusCodes } from '../../services/googleSignIn';
 import { useTranslation } from 'react-i18next';
-import { Input, Button, BrandLogo, ScreenContainer } from '../../components';
+import { Input, Button, BrandLogo, ScreenContainer, SocialSignInSection } from '../../components';
 import { useAuth } from '../../hooks/useAuth';
 import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize } from '../../theme';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { AuthStackParamList, RootStackParamList } from '../../navigation/types';
 import type { CompositeScreenProps } from '@react-navigation/native';
-import { getErrorCode, getErrorMessage } from '../../utils/errors';
+import { getErrorMessage } from '../../utils/errors';
 
 type Props = CompositeScreenProps<
   NativeStackScreenProps<AuthStackParamList, 'Register'>,
@@ -21,13 +19,12 @@ type Props = CompositeScreenProps<
 export function RegisterScreen({ navigation }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const { register, googleSignIn } = useAuth();
+  const { register } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [passwordConfirmation, setPasswordConfirmation] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const validate = () => {
@@ -77,22 +74,6 @@ export function RegisterScreen({ navigation }: Props) {
       Alert.alert(t('auth.registerFailed'), message);
     } finally {
       setIsLoading(false);
-    }
-  };
-
-  const handleGoogleSignIn = async () => {
-    setIsGoogleLoading(true);
-    try {
-      await googleSignIn();
-    } catch (error) {
-      logger.error('auth', 'Google Sign-In error', { error });
-      if (getErrorCode(error) === statusCodes.SIGN_IN_CANCELLED) {
-        return;
-      }
-      const message = getErrorMessage(error) || t('auth.googleSignInFailedMessage');
-      Alert.alert(t('auth.googleSignInFailed'), message);
-    } finally {
-      setIsGoogleLoading(false);
     }
   };
 
@@ -173,25 +154,7 @@ export function RegisterScreen({ navigation }: Props) {
               style={styles.button}
             />
 
-            {isGoogleSignInAvailable() && (
-              <>
-                <View style={styles.dividerContainer}>
-                  <View style={[styles.dividerLine, { backgroundColor: colors.border }]} />
-                  <Text style={[styles.dividerText, { color: colors.textSecondary }]}>
-                    {t('auth.orContinueWith')}
-                  </Text>
-                  <View style={[styles.dividerLine, { backgroundColor: colors.border }]} />
-                </View>
-
-                <Button
-                  title={t('auth.continueWithGoogle')}
-                  onPress={handleGoogleSignIn}
-                  variant="secondary"
-                  loading={isGoogleLoading}
-                  fullWidth
-                />
-              </>
-            )}
+            <SocialSignInSection />
 
             <View style={styles.footer}>
               <Text style={[styles.footerText, { color: colors.textSecondary }]}>
@@ -263,20 +226,6 @@ const styles = StyleSheet.create({
   },
   button: {
     marginTop: spacing.md,
-  },
-  dividerContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: spacing.xl,
-    marginBottom: spacing.md,
-  },
-  dividerLine: {
-    flex: 1,
-    height: 1,
-  },
-  dividerText: {
-    marginHorizontal: spacing.md,
-    fontSize: fontSize.sm,
   },
   footer: {
     flexDirection: 'row',

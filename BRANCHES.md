@@ -9,7 +9,7 @@ zielonym `tsc`.
 Rzeczy prywatne/robocze (surowe analizy, prompty do backendu) zostają w `.notes/`,
 które jest w `.gitignore`. Tu trafia tylko to, co ma widzieć każdy, kto klonuje repo.
 
-Stan na: **2026-11-23**
+Stan na: **2026-12-13**
 
 ---
 
@@ -21,6 +21,18 @@ _Pusto (2026-11-23: `fix/offline-cold-start` zmergowane — niżej)._
 
 Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
 i nigdy nie zostały obejrzane na urządzeniu.
+
+### Sign in with Apple — przycisk „Kontynuuj z Apple" na Login/Register (na `main` 2026-12-13, bez osobnego brancha)
+
+Wymóg App Store 4.8 przy logowaniu Google. `expo-apple-authentication`, `usesAppleSignIn`, `POST /auth/apple`
+(backend: `APPLE_CLIENT_ID_IOS=com.racefy.app` musi być ustawione na serwerze). Capability włączona w portalu
+Apple dla `com.racefy.app`; wariant staging (`com.racefy.app.staging`) dostanie ją przy pierwszym buildzie.
+
+- [ ] Prawdziwy iPhone, build produkcyjny: przycisk Apple widoczny na Login i Register (iOS), znika na Androidzie
+- [ ] Pierwsze logowanie nowym kontem Apple: konto powstaje, imię z Apple trafia do profilu, pojawiają się zgody
+- [ ] Logowanie z „Ukryj mój e-mail" (relay `privaterelay.appleid.com`) działa
+- [ ] Drugie logowanie tym samym Apple ID wchodzi na to samo konto (Apple nie podaje wtedy imienia)
+- [ ] Anulowanie okna Apple nie pokazuje błędu
 
 ### `fix/offline-cold-start` — start apki bez sieci nie wylogowuje (zmergowane 2026-11-23, tag `pre-offline-cold-start` = main sprzed merge)
 

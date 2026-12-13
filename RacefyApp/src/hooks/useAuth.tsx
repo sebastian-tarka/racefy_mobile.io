@@ -22,6 +22,7 @@ import {
   signInWithGoogle,
   signOutFromGoogle,
 } from '../services/googleSignIn';
+import { signInWithApple } from '../services/appleSignIn';
 import { IMPERSONATION_SESSION_KEY, useImpersonationActions } from './useImpersonationActions';
 import { revenueCatLogIn, revenueCatLogOut } from '../services/revenuecat';
 import {
@@ -29,7 +30,13 @@ import {
   stopBackgroundLocationTracking,
 } from '../services/backgroundLocation';
 import * as trackingDb from '../services/trackingDb';
-import type { ImpersonationSession, LoginRequest, RegisterRequest, User } from '../types/api';
+import type {
+  GoogleAuthResponse,
+  ImpersonationSession,
+  LoginRequest,
+  RegisterRequest,
+  User,
+} from '../types/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import NetInfo from '@react-native-community/netinfo';
 import { loadCachedUser, saveCachedUser } from '../services/userCache';
@@ -46,6 +53,7 @@ interface AuthContextType {
   login: (data: LoginRequest) => Promise<void>;
   register: (data: RegisterRequest) => Promise<void>;
   googleSignIn: () => Promise<void>;
+  appleSignIn: () => Promise<void>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
   checkConsentStatus: () => Promise<void>;
@@ -411,34 +419,49 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  /** Shared tail of every social sign-in (the token is already stored by `api.*Auth`). */
+  const completeSocialSignIn = useCallback(
+    async (provider: 'Google' | 'Apple', response: GoogleAuthResponse) => {
+      // Check consent BEFORE setUser to avoid briefly showing main app to users who haven't consented
+      let needsConsent = false;
+      if (response.is_new_user) {
+        needsConsent = true;
+      } else {
+        const status = await getConsentStatus();
+        needsConsent = !status.accepted;
+      }
+      // Set both atomically - React 18 batches these (no await between them)
+      setRequiresConsent(needsConsent);
+      setUser(response.user);
+      logger.auth(`${provider} Sign-In successful`, {
+        userId: response.user.id,
+        username: response.user.username,
+        isNewUser: response.is_new_user,
+      });
+      revenueCatLogIn(response.user.id).catch(() => {});
+      syncPreferences();
+      pushNotificationService.registerWithBackend().catch((error) => {
+        logger.warn('auth', `Failed to register for push notifications after ${provider} sign-in`, {
+          error,
+        });
+      });
+    },
+    [],
+  );
+
   const googleSignIn = useCallback(async () => {
     logger.auth('Google Sign-In attempt');
     const idToken = await signInWithGoogle();
     const response = await api.googleAuth(idToken);
-    // Check consent BEFORE setUser to avoid briefly showing main app to users who haven't consented
-    let needsConsent = false;
-    if (response.is_new_user) {
-      needsConsent = true;
-    } else {
-      const status = await getConsentStatus();
-      needsConsent = !status.accepted;
-    }
-    // Set both atomically - React 18 batches these (no await between them)
-    setRequiresConsent(needsConsent);
-    setUser(response.user);
-    logger.auth('Google Sign-In successful', {
-      userId: response.user.id,
-      username: response.user.username,
-      isNewUser: response.is_new_user,
-    });
-    revenueCatLogIn(response.user.id).catch(() => {});
-    syncPreferences();
-    pushNotificationService.registerWithBackend().catch((error) => {
-      logger.warn('auth', 'Failed to register for push notifications after Google sign-in', {
-        error,
-      });
-    });
-  }, []);
+    await completeSocialSignIn('Google', response);
+  }, [completeSocialSignIn]);
+
+  const appleSignIn = useCallback(async () => {
+    logger.auth('Apple Sign-In attempt');
+    const credential = await signInWithApple();
+    const response = await api.appleAuth(credential);
+    await completeSocialSignIn('Apple', response);
+  }, [completeSocialSignIn]);
 
   const logout = useCallback(async () => {
     logger.auth('Logout');
@@ -488,6 +511,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       login,
       register,
       googleSignIn,
+      appleSignIn,
       logout,
       refreshUser,
       checkConsentStatus,
@@ -505,6 +529,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       login,
       register,
       googleSignIn,
+      appleSignIn,
       logout,
       refreshUser,
       checkConsentStatus,

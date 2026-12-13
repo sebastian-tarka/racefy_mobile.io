@@ -99,6 +99,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ios: {
     supportsTablet: true,
     bundleIdentifier: VARIANT.appId,
+    // Sign in with Apple entitlement (App Store guideline 4.8: required next to Google sign-in)
+    usesAppleSignIn: true,
     ...(iosGoogleServicesFile ? { googleServicesFile: iosGoogleServicesFile } : {}),
     associatedDomains: [`applinks:${VARIANT.linkHost}`],
     infoPlist: {
@@ -201,6 +203,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     './plugins/withLargeHeap',
     './plugins/withGradleHeap',
     'expo-sqlite',
+    'expo-apple-authentication',
     // Delivers activities saved offline while the app is closed (services/finishSyncBackgroundTask).
     // iOS: adds the `processing` background mode + BGTaskSchedulerPermittedIdentifiers.
     'expo-background-task',

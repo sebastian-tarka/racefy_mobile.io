@@ -134,6 +134,8 @@
     "registerFailedMessage": "No se pudo completar el registro. Por favor intenta de nuevo.",
     "orContinueWith": "o continúa con",
     "continueWithGoogle": "Continuar con Google",
+    "appleSignInFailed": "Error al iniciar sesión con Apple",
+    "appleSignInFailedMessage": "No se pudo iniciar sesión con Apple. Inténtalo de nuevo.",
     "googleSignInFailed": "Error con Google",
     "googleSignInFailedMessage": "No se pudo iniciar sesión con Google. Por favor intenta de nuevo.",
     "googleSignInCancelled": "Se canceló el inicio de sesión con Google.",
