@@ -97,7 +97,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     backgroundColor: '#000000',
   },
   ios: {
-    supportsTablet: true,
+    // iPhone only: App Store requires 13" iPad screenshots when tablets are supported (decision 2026-12-13)
+    supportsTablet: false,
     bundleIdentifier: VARIANT.appId,
     // Sign in with Apple entitlement (App Store guideline 4.8: required next to Google sign-in)
     usesAppleSignIn: true,
