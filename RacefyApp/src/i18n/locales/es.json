@@ -2637,6 +2637,7 @@
     "purchaseSuccess": "¡Bienvenido a Premium!",
     "purchaseSuccessDesc": "Tu suscripción ya está activa. ¡Disfruta de todas las funciones premium!",
     "purchaseFailed": "No se pudo completar la compra. Por favor intenta de nuevo.",
+    "storeUnavailable": "Las suscripciones no están disponibles en la tienda en este momento. Inténtalo de nuevo más tarde.",
     "impersonationBlocked": "Las compras están desactivadas mientras ves la cuenta de un usuario.",
     "identityMismatch": "No se pudo confirmar la cuenta a la que corresponde la compra. Vuelve a iniciar sesión e inténtalo de nuevo.",
     "restoreSuccess": "Compras restauradas",

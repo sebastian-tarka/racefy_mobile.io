@@ -2682,6 +2682,7 @@
     "purchaseSuccess": "Witaj w Premium!",
     "purchaseSuccessDesc": "Twoja subskrypcja jest aktywna. Korzystaj ze wszystkich funkcji premium!",
     "purchaseFailed": "Zakup nie mógł zostać ukończony. Spróbuj ponownie.",
+    "storeUnavailable": "Subskrypcje są chwilowo niedostępne w sklepie. Spróbuj ponownie później.",
     "impersonationBlocked": "Zakupy są wyłączone podczas podglądu konta użytkownika.",
     "identityMismatch": "Nie udało się potwierdzić konta, na które ma trafić zakup. Zaloguj się ponownie i spróbuj jeszcze raz.",
     "restoreSuccess": "Zakupy Przywrócone",

@@ -212,7 +212,7 @@ export function PaywallScreen() {
 
   const handleSelectPlan = useCallback(
     (plan: SubscriptionPlan) => {
-      if (plan.tier === 'free' || plan.tier === tier) return;
+      if (plan.tier === 'free' || (plan.tier === tier && !isTrial)) return;
       const pkg = findPackageForPlan(plan.tier, billingCycle);
       if (pkg) {
         handlePurchase(pkg);
@@ -221,10 +221,10 @@ export function PaywallScreen() {
           tier: plan.tier,
           cycle: billingCycle,
         });
-        Alert.alert(t('common.error'), t('subscription.purchaseFailed'));
+        Alert.alert(t('common.error'), t('subscription.storeUnavailable'));
       }
     },
-    [tier, billingCycle, findPackageForPlan, handlePurchase, t],
+    [tier, isTrial, billingCycle, findPackageForPlan, handlePurchase, t],
   );
 
   const handleRestore = useCallback(async () => {
@@ -311,6 +311,11 @@ export function PaywallScreen() {
 
   const getPlanPrice = (plan: SubscriptionPlan): string => {
     if (plan.tier === 'free') return t('subscription.free');
+    // The App Store / Google Play price is what the user is actually charged (local
+    // currency, tax included) and what store review expects to see. The backend price
+    // is only a fallback while the store products are not loadable.
+    const storePrice = findPackageForPlan(plan.tier, billingCycle)?.product?.priceString;
+    if (storePrice) return storePrice;
     const rawPrice = billingCycle === 'monthly' ? plan.price_monthly : plan.price_yearly;
     const price = typeof rawPrice === 'string' ? parseFloat(rawPrice) : rawPrice;
     if (price == null || price === 0) return t('subscription.free');
@@ -408,7 +413,8 @@ export function PaywallScreen() {
 
             {/* Plan cards */}
             {sortedPlans.map((plan) => {
-              const isCurrentPlan = plan.tier === tier;
+              // A trial is not a purchase: the trialled plan stays buyable.
+              const isCurrentPlan = plan.tier === tier && !isTrial;
               const isPopular = plan.is_popular || plan.tier === 'plus';
               const keyFeatures = KEY_FEATURES_BY_TIER[plan.tier] || [];
 
