@@ -9,18 +9,34 @@ zielonym `tsc`.
 Rzeczy prywatne/robocze (surowe analizy, prompty do backendu) zostają w `.notes/`,
 które jest w `.gitignore`. Tu trafia tylko to, co ma widzieć każdy, kto klonuje repo.
 
-Stan na: **2026-12-13**
+Stan na: **2026-12-16**
 
 ---
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
-_Pusto (2026-11-23: `fix/offline-cold-start` zmergowane — niżej)._
+_Pusto (2026-12-16: `refactor/simplify-cleanup` zmergowane — niżej)._
 
 ## Na `main`, ale niezweryfikowane runtime
 
 Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
 i nigdy nie zostały obejrzane na urządzeniu.
+
+### `refactor/simplify-cleanup` — porządki: duplikaty, martwy kod, drobna wydajność (zmergowane 2026-12-16, tag `pre-simplify-cleanup` = main sprzed merge)
+
+Bez zmian w GPS i synchronizacji. Usunięta nieużywana zależność natywna `react-native-purchases-ui`,
+więc potrzebny nowy build natywny. `tsc`, eslint (75), knip, jest (953) zielone.
+
+- [ ] Nowy build natywny startuje, paywall otwiera się i pokazuje ceny
+- [ ] Wideo i obrazy w feedzie nadal ładują się / odtwarzają przy przewijaniu, także po powrocie z tła
+- [ ] Home z wydarzeniem live: po powrocie z tła dane się odświeżają
+- [ ] Tapnięcie w push (apka w tle i ubita) prowadzi na właściwy ekran
+- [ ] Ekran nagrywania z mapą: tempo bieżące i średnie wyświetlają się jak dotąd
+- [ ] Daty (szkice, plan treningów, maintenance) w języku aplikacji
+- [ ] Zimny start zalogowanego (online i offline) oraz przywrócenie sesji impersonacji
+- [ ] Ranking: zmiana okresu i zakresu przeładowuje listę
+- [ ] Wyszukiwanie drużyn działa jak dotąd
+- [ ] Przełączenie motywu jasny/ciemny przemalowuje nawigację
 
 ### Sign in with Apple — przycisk „Kontynuuj z Apple" na Login/Register (na `main` 2026-12-13, bez osobnego brancha)
 
