@@ -1,8 +1,6 @@
-import { useCallback } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
 import { api } from '../services/api';
-import { useRefreshOn } from '../services/refreshEvents';
 import { useFetch } from './useFetch';
+import { useRefetchOnFocus } from './useRefetchOnFocus';
 import type { NextWorkoutSession } from '../types/workouts';
 
 /**
@@ -16,10 +14,6 @@ export function useNextWorkoutSession(enabled = true) {
     logCategory: 'api',
   });
   const { refetch } = result;
-  const onRefresh = useCallback(() => {
-    if (enabled) void refetch();
-  }, [enabled, refetch]);
-  useFocusEffect(onRefresh);
-  useRefreshOn('workouts', onRefresh);
+  useRefetchOnFocus(refetch, enabled, 'workouts');
   return { next: result.data, refetch };
 }

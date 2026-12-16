@@ -74,12 +74,6 @@ export function LeaderboardScreen({ navigation }: Props) {
     return rank > 0 ? rank : null;
   }, [stats, period]);
 
-  // Keep the period in sync when the scope flips — the hook owns its own copy.
-  useEffect(() => {
-    board.changePeriod(period);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [period, scope]);
-
   // The window around the athlete. Only the global board is deep enough to
   // need it — the following board is short enough that they are already in it.
   const [neighbours, setNeighbours] = useState<LeaderboardEntry[]>([]);

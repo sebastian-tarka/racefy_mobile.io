@@ -11,7 +11,6 @@ interface UseBlockedUsersReturn {
   isLoadingMore: boolean;
   error: string | null;
   hasMore: boolean;
-  currentPage: number;
   totalUsers: number;
   refresh: () => Promise<void>;
   loadMore: () => Promise<void>;
@@ -119,7 +118,6 @@ export function useBlockedUsers(): UseBlockedUsersReturn {
     isLoadingMore,
     error,
     hasMore,
-    currentPage,
     totalUsers,
     refresh,
     loadMore,

@@ -1,4 +1,3 @@
-import { useCallback, useState } from 'react';
 import { api } from '../services/api';
 import { useFetch } from './useFetch';
 import type { LeaderboardEntry, LeaderboardPeriod } from '../types/api';
@@ -14,21 +13,17 @@ interface UseLeaderboardOptions {
 
 interface UseLeaderboardResult {
   entries: LeaderboardEntry[];
-  period: LeaderboardPeriod;
   isLoading: boolean;
   error: string | null;
   refetch: () => Promise<void>;
-  changePeriod: (period: LeaderboardPeriod) => void;
 }
 
 export function useLeaderboard({
   type,
-  period: initialPeriod = 'all_time',
+  period = 'all_time',
   limit = 50,
   autoLoad = true,
 }: UseLeaderboardOptions): UseLeaderboardResult {
-  const [period, setPeriod] = useState<LeaderboardPeriod>(initialPeriod);
-
   const { data, isLoading, error, refetch } = useFetch<LeaderboardEntry[]>(
     () =>
       (type === 'global'
@@ -42,17 +37,11 @@ export function useLeaderboard({
     },
   );
 
-  const changePeriod = useCallback((newPeriod: LeaderboardPeriod) => {
-    setPeriod(newPeriod);
-  }, []);
-
   return {
     entries: data ?? [],
-    period,
     isLoading,
     error,
     refetch,
-    changePeriod,
   };
 }
 

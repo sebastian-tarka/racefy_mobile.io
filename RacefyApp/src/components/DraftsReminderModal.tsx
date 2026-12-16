@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -24,6 +24,7 @@ import { logger } from '../services/logger';
 import type { Activity, DraftPost } from '../types/api';
 import { formatTime } from '../utils/formatters';
 import { pickRouteMapUrl } from '../utils/imageVariants';
+import { formatIntlDate } from '../utils/dateFormat';
 
 type PostVisibility = 'public' | 'followers' | 'private';
 
@@ -67,7 +68,7 @@ export function DraftsReminderModal({
   onViewAll,
 }: DraftsReminderModalProps) {
   const { colors } = useTheme();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { formatDistance, formatPaceFromDistanceTime, getPaceUnit } = useUnits();
   const [publishingId, setPublishingId] = useState<number | null>(null);
   const [publishingAll, setPublishingAll] = useState(false);
@@ -158,15 +159,12 @@ export function DraftsReminderModal({
 
   const onListLayout = (e: LayoutChangeEvent) => setPageWidth(e.nativeEvent.layout.width);
 
-  const formatDate = useCallback(
-    (iso: string) =>
-      new Date(iso).toLocaleDateString(i18n.language, {
-        weekday: 'short',
-        day: 'numeric',
-        month: 'long',
-      }),
-    [i18n.language],
-  );
+  const formatDate = (iso: string) =>
+    formatIntlDate(iso, {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'long',
+    });
 
   const renderDraft = ({ item }: { item: DraftPost }) => {
     const activityId = item.activity?.id;

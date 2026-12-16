@@ -1,12 +1,10 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { usePaginatedFetch } from './usePaginatedFetch';
 import { api } from '../services/api';
 import type { Team } from '../types/api';
 
 export function useTeams() {
   const [search, setSearch] = useState('');
-  const searchRef = useRef(search);
-  searchRef.current = search;
 
   // Driven by the screen (debounced search, focus refresh). Race-safe: a new search
   // supersedes the one in flight, so a slow answer for "a" cannot replace "ab".
@@ -18,7 +16,7 @@ export function useTeams() {
     refresh,
     loadMore,
   } = usePaginatedFetch<Team>(
-    (page) => api.getTeams({ search: searchRef.current || undefined, page, per_page: 20 }),
+    (page) => api.getTeams({ search: search || undefined, page, per_page: 20 }),
     { autoLoad: false, dedupeBy: (t) => t.id, errorMessage: 'Failed to load teams' },
   );
 

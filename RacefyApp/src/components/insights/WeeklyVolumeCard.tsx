@@ -10,6 +10,7 @@ import { useUnits } from '../../hooks/useUnits';
 import { api } from '../../services/api';
 import { fontSize, fontWeight, spacing } from '../../theme';
 import type { TempoMetric, WeeklyVolume, WeeklyVolumeWeek } from '../../types/insights';
+import { formatDuration } from '../../utils/formatDuration';
 
 const BAR_HEIGHT = 96;
 const TEMPO_HEIGHT = 56;
@@ -19,12 +20,6 @@ function weekLabel(weekStart: string, locale: string): string {
     day: 'numeric',
     month: 'numeric',
   });
-}
-
-/** "4:52" — seconds as minutes:seconds. */
-function mmss(seconds: number): string {
-  const s = Math.round(seconds);
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
 /**
@@ -52,7 +47,7 @@ export function WeeklyVolumeCard() {
 
   const formatTempo = (metric: TempoMetric, value: number): string => {
     if (metric === 'pace_km') return `${formatPaceFromSecPerKm(value)} ${getPaceUnit()}`;
-    if (metric === 'pace_100m') return `${mmss(value)} /100 m`;
+    if (metric === 'pace_100m') return `${formatDuration(Math.round(value))} /100 m`;
     if (metric === 'speed') return formatSpeed(value / 3.6);
     return '';
   };

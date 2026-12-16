@@ -77,10 +77,7 @@ export function PaceChart({ splits, title }: PaceChartProps) {
   // Format Y-axis labels as MM:SS
   const formatYLabel = (value: string): string => {
     const seconds = parseFloat(value);
-    if (isNaN(seconds)) return value;
-    const mins = Math.floor(seconds / 60);
-    const secs = Math.round(seconds % 60);
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
+    return isNaN(seconds) ? value : formatTime(seconds);
   };
 
   const showAllLabels = splits.length <= 10;

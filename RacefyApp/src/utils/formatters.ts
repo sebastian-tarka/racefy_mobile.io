@@ -55,3 +55,8 @@ export const formatShortDate = (dateString?: string): string => {
   if (!dateString) return '';
   return formatIntlDate(dateString, { month: 'short', day: 'numeric' });
 };
+
+/** 950 → "950", 1234 → "1.2k" */
+export function formatCompactNumber(value: number): string {
+  return value >= 1000 ? `${(value / 1000).toFixed(1)}k` : String(value);
+}

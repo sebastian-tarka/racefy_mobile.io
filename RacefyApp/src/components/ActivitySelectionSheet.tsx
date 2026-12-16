@@ -14,7 +14,8 @@ import { useUnits } from '../hooks/useUnits';
 import { spacing, fontSize, borderRadius } from '../theme';
 import type { Activity } from '../types/api';
 import { SheetModal } from './SheetModal';
-import { getAppLocale } from '../utils/dateFormat';
+import { formatIntlDate } from '../utils/dateFormat';
+import { formatMinutes } from '../utils/formatDuration';
 
 interface ActivitySelectionSheetProps {
   visible: boolean;
@@ -37,31 +38,21 @@ export function ActivitySelectionSheet({
   const { colors } = useTheme();
   const { formatDistanceShort } = useUnits();
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString(getAppLocale(), {
+  const formatDate = (dateString: string) =>
+    formatIntlDate(dateString, {
       month: 'short',
       day: 'numeric',
       hour: '2-digit',
       minute: '2-digit',
     });
-  };
 
   const formatActivityDistance = (meters: number | null | undefined): string => {
     if (!meters) return '';
     return formatDistanceShort(meters);
   };
 
-  const formatDuration = (seconds: number | null | undefined): string => {
-    if (!seconds) return '';
-    const totalMinutes = Math.floor(seconds / 60);
-    if (totalMinutes < 60) {
-      return `${totalMinutes} min`;
-    }
-    const hours = Math.floor(totalMinutes / 60);
-    const mins = totalMinutes % 60;
-    return mins > 0 ? `${hours}h ${mins}min` : `${hours}h`;
-  };
+  const formatDuration = (seconds: number | null | undefined): string =>
+    seconds ? formatMinutes(Math.floor(seconds / 60)) : '';
 
   return (
     <SheetModal

@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { api } from '../services/api';
 import type {
@@ -135,7 +135,10 @@ export function useHomeConfig(): UseHomeConfigResult {
   useForegroundInterval(fetchConfig, REFRESH_INTERVAL);
 
   // Sort sections by priority (ascending)
-  const sortedSections = (config?.sections || []).slice().sort((a, b) => a.priority - b.priority);
+  const sortedSections = useMemo(
+    () => (config?.sections || []).slice().sort((a, b) => a.priority - b.priority),
+    [config?.sections],
+  );
 
   // Default to 'legacy' for backwards compatibility if API doesn't return home_version
   const homeVersion: HomeVersion = config?.home_version || 'legacy';

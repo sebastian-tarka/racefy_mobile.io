@@ -11,8 +11,9 @@ import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { useTheme } from '../hooks/useTheme';
 import { spacing, borderRadius } from '../theme/spacing';
 import { formatTime, formatDistance } from '../utils/formatters';
-import { formatPaceDisplay, calculateAveragePace } from '../utils/paceCalculator';
+import { calculateAveragePace } from '../utils/paceCalculator';
 import { fontSize, msFont } from '../theme';
+import { formatPaceFromSecPerKm } from '../utils/unitConversions';
 
 interface RecordingMapControlsProps {
   duration: number;
@@ -137,7 +138,7 @@ export function RecordingMapControls({
 
         <View style={styles.statItem}>
           <Text style={[styles.statValue, { color: colors.textPrimary }]}>
-            {formatPaceDisplay(currentPace)}
+            {formatPaceFromSecPerKm(currentPace, 'metric')}
           </Text>
           <Text style={[styles.statLabel, { color: colors.textMuted }]}>
             {t('recording.currentPace')}
@@ -146,7 +147,7 @@ export function RecordingMapControls({
 
         <View style={styles.statItem}>
           <Text style={[styles.statValue, { color: colors.textPrimary }]}>
-            {formatPaceDisplay(calculateAveragePace(duration, distance))}
+            {formatPaceFromSecPerKm(calculateAveragePace(duration, distance), 'metric')}
           </Text>
           <Text style={[styles.statLabel, { color: colors.textMuted }]}>
             {t('recording.avgPace')}

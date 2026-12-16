@@ -8,7 +8,6 @@ import { useForegroundInterval } from './useForegroundInterval';
 export function useNotifications(pollInterval = 30000) {
   const { isAuthenticated } = useAuth();
   const [unreadCount, setUnreadCount] = useState(0);
-  const [loading, setLoading] = useState(false);
 
   const fetchUnreadCount = useCallback(async () => {
     if (!isAuthenticated) {
@@ -37,21 +36,6 @@ export function useNotifications(pollInterval = 30000) {
     }
   }, []);
 
-  const markAllAsRead = useCallback(async () => {
-    try {
-      setLoading(true);
-      const response = await api.markAllNotificationsAsRead();
-      setUnreadCount(0);
-      // Marked all as read
-      return response.marked_count;
-    } catch (err) {
-      logger.error('api', 'Failed to mark all notifications as read', { error: err });
-      throw err;
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
     fetchUnreadCount();
   }, [fetchUnreadCount]);
@@ -61,10 +45,8 @@ export function useNotifications(pollInterval = 30000) {
 
   return {
     unreadCount,
-    loading,
     refresh: fetchUnreadCount,
     markAsRead,
-    markAllAsRead,
   };
 }
 

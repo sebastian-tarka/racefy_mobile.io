@@ -11,7 +11,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
-import { useTheme, useUnits } from '../../hooks';
+import { useTheme } from '../../hooks';
 import { useTeamsLeaderboard } from '../../hooks/useTeamsLeaderboard';
 import {
   ScreenContainer,
@@ -24,6 +24,7 @@ import {
 import { spacing, fontSize, msFont } from '../../theme';
 import { formatTotalTime } from '../../utils/formatters';
 import type { StatsPeriod, LeaderboardSortBy, TeamLeaderboardEntry } from '../../types/api';
+import { useTeamDistanceFormat } from './useTeamDistanceFormat';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'TeamsLeaderboard'>;
 
@@ -43,7 +44,6 @@ const SORT_OPTIONS: { value: LeaderboardSortBy; labelKey: string }[] = [
 export function TeamsLeaderboardScreen({ navigation }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const { formatDistanceShort, getDistanceValue, getDistanceUnit } = useUnits();
 
   const [period, setPeriod] = useState<StatsPeriod>('this_month');
   const [sortBy, setSortBy] = useState<LeaderboardSortBy>('distance');
@@ -77,16 +77,7 @@ export function TeamsLeaderboardScreen({ navigation }: Props) {
     [navigation],
   );
 
-  const formatDist = useCallback(
-    (meters: number) => {
-      if (meters < 1000) return formatDistanceShort(meters);
-      const value = getDistanceValue(meters).toLocaleString(undefined, {
-        maximumFractionDigits: 0,
-      });
-      return `${value} ${getDistanceUnit()}`;
-    },
-    [formatDistanceShort, getDistanceValue, getDistanceUnit],
-  );
+  const formatDist = useTeamDistanceFormat();
 
   const getSortValue = useCallback(
     (entry: TeamLeaderboardEntry) => {

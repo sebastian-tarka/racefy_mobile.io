@@ -8,6 +8,7 @@ import { useUnits } from '../../hooks/useUnits';
 import { triggerHaptic } from '../../hooks/useHaptics';
 import { spacing, fontSize, borderRadius, type ThemeColors } from '../../theme';
 import type { ActivityMatch, MatchStatus } from '../../types/api';
+import { formatMinutes } from '../../utils/formatDuration';
 
 interface Props {
   match: ActivityMatch;
@@ -39,13 +40,7 @@ export function ActivityMatchCard({ match, onPress }: Props) {
     return formatDistanceShort(meters);
   };
 
-  const formatDuration = (minutes: number | null) => {
-    if (!minutes) return null;
-    if (minutes < 60) return `${minutes} min`;
-    const h = Math.floor(minutes / 60);
-    const m = minutes % 60;
-    return m > 0 ? `${h}h ${m}min` : `${h}h`;
-  };
+  const formatDuration = (minutes: number | null) => (minutes ? formatMinutes(minutes) : null);
 
   const targetDistance = formatMatchDistance(match.suggested.target_distance_meters);
   const targetDuration = formatDuration(match.suggested.target_duration_minutes);

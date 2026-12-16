@@ -7,6 +7,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';
 import { spacing, fontSize, fontWeight, borderRadius } from '../../theme';
 import type { ActivitySummary } from '../../types/insights';
+import { formatCompactNumber } from '../../utils/formatters';
 
 interface SummaryCardProps {
   data: ActivitySummary;
@@ -49,10 +50,7 @@ export function SummaryCard({ data }: SummaryCardProps) {
     return value >= 1000 ? `${(value / 1000).toFixed(1)}k` : value.toFixed(1);
   };
   const formatDuration = (hours: number) => hours.toFixed(1);
-  const formatElevation = (m: number) =>
-    m >= 1000 ? `${(m / 1000).toFixed(1)}k` : Math.round(m).toString();
-  const formatCalories = (cal: number) =>
-    cal >= 1000 ? `${(cal / 1000).toFixed(1)}k` : cal.toString();
+  const formatElevation = (m: number) => formatCompactNumber(m >= 1000 ? m : Math.round(m));
 
   return (
     <InsightCard title={t('insights.summary.title')} icon="stats-chart">
@@ -87,7 +85,7 @@ export function SummaryCard({ data }: SummaryCardProps) {
         />
         <StatBox
           label={t('insights.summary.calories')}
-          value={`${formatCalories(data.total_calories)} kcal`}
+          value={`${formatCompactNumber(data.total_calories)} kcal`}
           icon="flame-outline"
           colors={colors}
           isDark={isDark}

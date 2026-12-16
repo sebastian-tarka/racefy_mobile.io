@@ -2,14 +2,15 @@ import React, { useState, useCallback, useMemo } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { useTheme, useSportTypes, useUnits } from '../../hooks';
+import { useTheme, useSportTypes } from '../../hooks';
 import { useTeamStats } from '../../hooks/useTeamStats';
 import { useTeamRanking } from '../../hooks/useTeamRanking';
 import { useTeamTrends } from '../../hooks/useTeamTrends';
 import { Card, Avatar, OptionSelector, EmptyState } from '../../components';
 import { spacing, fontSize, borderRadius, msFont } from '../../theme';
-import { formatTotalTime } from '../../utils/formatters';
+import { formatCompactNumber, formatTotalTime } from '../../utils/formatters';
 import type { StatsPeriod, RankingSortBy, TrendGranularity } from '../../types/api';
+import { useTeamDistanceFormat } from './useTeamDistanceFormat';
 
 interface TeamStatsTabProps {
   slug: string;
@@ -35,7 +36,6 @@ const RANKING_SORT_OPTIONS: { value: RankingSortBy; labelKey: string }[] = [
 export function TeamStatsTab({ slug, onUserPress }: TeamStatsTabProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const { formatDistanceShort, getDistanceValue, getDistanceUnit } = useUnits();
   const { getSportById } = useSportTypes();
 
   const [period, setPeriod] = useState<StatsPeriod>('this_month');
@@ -56,21 +56,7 @@ export function TeamStatsTab({ slug, onUserPress }: TeamStatsTabProps) {
     [t],
   );
 
-  const formatDist = useCallback(
-    (meters: number) => {
-      if (meters < 1000) return formatDistanceShort(meters);
-      const value = getDistanceValue(meters).toLocaleString(undefined, {
-        maximumFractionDigits: 0,
-      });
-      return `${value} ${getDistanceUnit()}`;
-    },
-    [formatDistanceShort, getDistanceValue, getDistanceUnit],
-  );
-
-  const formatCalories = useCallback((cal: number) => {
-    if (cal >= 1000) return `${(cal / 1000).toFixed(1)}k`;
-    return String(cal);
-  }, []);
+  const formatDist = useTeamDistanceFormat();
 
   const getRankStyle = useCallback(
     (rank: number) => {
@@ -190,7 +176,7 @@ export function TeamStatsTab({ slug, onUserPress }: TeamStatsTabProps) {
           </View>
           <View style={[styles.statCard, { backgroundColor: colors.background }]}>
             <Text style={[styles.statValue, { color: colors.textPrimary }]}>
-              {formatCalories(periodData.total_calories)}
+              {formatCompactNumber(periodData.total_calories)}
             </Text>
             <Text style={[styles.statLabel, { color: colors.textMuted }]}>
               {t('teams.calories')}

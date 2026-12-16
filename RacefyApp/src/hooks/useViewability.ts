@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { Dimensions, View } from 'react-native';
+import { AppState, Dimensions, View } from 'react-native';
 
 interface ViewabilityOptions {
   threshold?: number; // Percentage of view that should be visible (0-100)
@@ -60,6 +60,8 @@ export function useViewability(options: ViewabilityOptions = {}) {
 
     // Poll periodically
     pollIntervalRef.current = setInterval(() => {
+      // No native measurements while nothing is on screen.
+      if (AppState.currentState === 'background') return;
       checkViewability();
     }, pollInterval);
 

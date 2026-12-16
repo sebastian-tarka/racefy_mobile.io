@@ -30,29 +30,19 @@ export function useRoutes() {
   // Route detail deletes/duplicates outside this list.
   useRefreshOn('routes', refresh);
 
-  const changeFilter = useCallback((newFilter: RouteFilter) => setFilter(newFilter), []);
-
   const deleteRoute = useCallback(
     async (routeId: number) => {
-      try {
-        await api.deleteRoute(routeId);
-        setRoutes((prev) => prev.filter((r) => r.id !== routeId));
-      } catch (err) {
-        throw err;
-      }
+      await api.deleteRoute(routeId);
+      setRoutes((prev) => prev.filter((r) => r.id !== routeId));
     },
     [setRoutes],
   );
 
   const duplicateRoute = useCallback(
     async (routeId: number) => {
-      try {
-        const newRoute = await api.duplicateRoute(routeId);
-        setRoutes((prev) => [newRoute, ...prev]);
-        return newRoute;
-      } catch (err) {
-        throw err;
-      }
+      const newRoute = await api.duplicateRoute(routeId);
+      setRoutes((prev) => [newRoute, ...prev]);
+      return newRoute;
     },
     [setRoutes],
   );
@@ -68,7 +58,7 @@ export function useRoutes() {
     filter,
     refresh,
     loadMore,
-    changeFilter,
+    changeFilter: setFilter,
     deleteRoute,
     duplicateRoute,
   };

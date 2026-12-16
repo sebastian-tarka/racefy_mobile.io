@@ -29,7 +29,7 @@ import { ResumeSessionBanner } from './components/ResumeSessionBanner';
 import { ResumeSessionSheet } from './components/ResumeSessionSheet';
 import { SessionConflictDialog, type SessionConflict } from './components/SessionConflictDialog';
 import { getErrorMessage } from '../../utils/errors';
-import { localDateString, parseLocalDate } from '../../utils/dateFormat';
+import { formatIntlDate, localDateString, parseLocalDate } from '../../utils/dateFormat';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'WorkoutSchedule'>;
 
@@ -81,7 +81,7 @@ function plannedSessionKey(item: PlannedSession, index: number): string {
 
 export function WorkoutScheduleScreen({ navigation, route }: Props) {
   const { planId } = route.params;
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { colors } = useTheme();
   const [days, setDays] = useState<PlannedSession[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -132,15 +132,12 @@ export function WorkoutScheduleScreen({ navigation, route }: Props) {
   const [conflict, setConflict] = useState<SessionConflict | null>(null);
   const [isBusy, setIsBusy] = useState(false);
 
-  const formatDay = useCallback(
-    (iso: string) =>
-      parseLocalDate(iso).toLocaleDateString(i18n.language, {
-        weekday: 'short',
-        day: 'numeric',
-        month: 'short',
-      }),
-    [i18n.language],
-  );
+  const formatDay = (iso: string) =>
+    formatIntlDate(iso, {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+    });
 
   /**
    * Which days already hold this workout. Dropping onto one is a guaranteed
@@ -351,7 +348,7 @@ export function WorkoutScheduleScreen({ navigation, route }: Props) {
   const renderDay = ({ item }: { item: PlannedSession }) => {
     const isToday = item.date === today;
     const date = parseLocalDate(item.date);
-    const dateLabel = date.toLocaleDateString(i18n.language, { day: 'numeric', month: 'short' });
+    const dateLabel = formatIntlDate(date, { day: 'numeric', month: 'short' });
     const session = item.session;
     const status = session?.status;
 

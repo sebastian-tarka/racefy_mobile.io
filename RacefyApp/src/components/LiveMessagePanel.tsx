@@ -21,6 +21,7 @@ import { DEFAULT_VOICE_MAX_SECONDS, isVoiceMessage } from '../services/liveCheer
 import { borderRadius, fontSize, spacing } from '../theme';
 import type { LiveMessage } from '../types/api';
 import { LiveVoiceClip } from './LiveVoiceClip';
+import { formatDuration } from '../utils/formatDuration';
 
 interface Props {
   activityId: number;
@@ -39,12 +40,6 @@ interface Props {
   allowVoice?: boolean;
   /** Locally echo a just-sent message so it shows before the next poll. */
   onSent?: (message: LiveMessage) => void;
-}
-
-/** "0:07" for the recording counter. */
-function formatElapsed(ms: number): string {
-  const total = Math.floor(ms / 1000);
-  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
 }
 
 /**
@@ -150,7 +145,7 @@ export function LiveMessagePanel({
           <Text style={[styles.recordingText, { color: colors.textPrimary }]} numberOfLines={1}>
             {t('live.voice.recording')}{' '}
             <Text style={{ color: colors.textSecondary }}>
-              {formatElapsed(recorder.elapsedMs)} / {formatElapsed(maxSeconds * 1000)}
+              {formatDuration(recorder.elapsedMs / 1000)} / {formatDuration(maxSeconds)}
             </Text>
           </Text>
           <TouchableOpacity

@@ -28,7 +28,7 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Notifications'>;
 export function NotificationsScreen({ navigation }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const { refresh: refreshUnreadCount, markAsRead } = useNotifications();
+  const { refresh: refreshUnreadCount, markAsRead } = useNotifications(0); // no polling here, Home owns the badge
 
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(false);

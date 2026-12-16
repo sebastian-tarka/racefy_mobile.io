@@ -12,7 +12,7 @@ import { buildMediaItems, styles } from './FeedCard.utils';
 import { borderRadius, fontSize, spacing, msFont, withAlpha } from '../theme';
 import type { ThemeColors } from '../theme/colors';
 import type { Post, TaggedEvent } from '../types/api';
-import { getAppLocale } from '../utils/dateFormat';
+import { formatIntlDate } from '../utils/dateFormat';
 
 /** Accent of the tagged-event block per post type; the tint and border follow it. */
 function tagEventColors(postType: string, colors: ThemeColors) {
@@ -34,14 +34,8 @@ function TaggedEventBlock({
   const { t } = useTranslation();
   const tc = tagEventColors(postType, colors);
 
-  const formatDate = (dateStr: string) => {
-    const d = new Date(dateStr);
-    return d.toLocaleDateString(getAppLocale(), {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-    });
-  };
+  const formatDate = (dateStr: string) =>
+    formatIntlDate(dateStr, { day: 'numeric', month: 'short', year: 'numeric' });
 
   return (
     <View style={[styles.bodyPadding, { paddingTop: spacing.md }]}>

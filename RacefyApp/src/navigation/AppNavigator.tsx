@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   createNavigationContainerRef,
   DarkTheme,
@@ -508,6 +508,23 @@ export function AppNavigator() {
   // Initialize push notifications with navigation ref for deep linking
   usePushNotifications({ navigationRef });
 
+  // Create custom theme for React Navigation
+  const navigationTheme = useMemo<Theme>(
+    () => ({
+      dark: isDark,
+      colors: {
+        primary: colors.primary,
+        background: colors.background,
+        card: colors.cardBackground,
+        text: colors.textPrimary,
+        border: colors.border,
+        notification: colors.primary,
+      },
+      fonts: isDark ? DarkTheme.fonts : DefaultTheme.fonts,
+    }),
+    [isDark, colors],
+  );
+
   if (isLoading) {
     return <Loading fullScreen message="Loading..." />;
   }
@@ -523,20 +540,6 @@ export function AppNavigator() {
   if (forceUpdate) {
     return <ForceUpdateScreen />;
   }
-
-  // Create custom theme for React Navigation
-  const navigationTheme: Theme = {
-    dark: isDark,
-    colors: {
-      primary: colors.primary,
-      background: colors.background,
-      card: colors.cardBackground,
-      text: colors.textPrimary,
-      border: colors.border,
-      notification: colors.primary,
-    },
-    fonts: isDark ? DarkTheme.fonts : DefaultTheme.fonts,
-  };
 
   // If user is authenticated but hasn't accepted required consents, show ConsentModal
   const showConsentModal = isAuthenticated && requiresConsent;

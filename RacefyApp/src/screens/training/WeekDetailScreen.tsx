@@ -27,6 +27,7 @@ import type { RootStackParamList } from '../../navigation/types';
 import type { TrainingWeek, Activity } from '../../types/api';
 import { getErrorMessage } from '../../utils/errors';
 import { formatIntlDate } from '../../utils/dateFormat';
+import { formatMinutes } from '../../utils/formatDuration';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 type RoutePropType = RouteProp<RootStackParamList, 'TrainingWeekDetail'>;
@@ -239,15 +240,8 @@ export function WeekDetailScreen({ navigation, route }: Props) {
     return formatDistanceShort(meters);
   };
 
-  const formatDuration = (minutes: number | null): string => {
-    if (!minutes) return '';
-    if (minutes < 60) {
-      return `${minutes} min`;
-    }
-    const hours = Math.floor(minutes / 60);
-    const mins = minutes % 60;
-    return mins > 0 ? `${hours}h ${mins}min` : `${hours}h`;
-  };
+  const formatDuration = (minutes: number | null): string =>
+    minutes ? formatMinutes(minutes) : '';
 
   if (loading) {
     return <Loading fullScreen message={t('common.loading')} />;

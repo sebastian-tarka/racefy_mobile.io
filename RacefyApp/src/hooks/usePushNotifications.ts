@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useCallback } from 'react';
 import * as Notifications from 'expo-notifications';
 import { NavigationContainerRefWithCurrent, ParamListBase } from '@react-navigation/native';
-import { pushNotificationService } from '../services/pushNotifications';
 import { logger } from '../services/logger';
 import type { PushNotificationData } from '../types/api';
 import { resolveNotificationTarget } from '../utils/notificationRouting';
@@ -17,74 +16,17 @@ interface UsePushNotificationsOptions {
   navigationRef?: NavigationContainerRefWithCurrent<ParamListBase>;
 }
 
-interface UsePushNotificationsResult {
-  /**
-   * Whether notification permission is granted
-   */
-  hasPermission: boolean;
-  /**
-   * Whether the device is registered with the backend
-   */
-  isRegistered: boolean;
-  /**
-   * The Expo push token (if available)
-   */
-  expoPushToken: string | null;
-  /**
-   * Request notification permissions
-   */
-  requestPermission: () => Promise<boolean>;
-}
-
 /**
  * Hook for managing push notifications
  * Handles:
- * - Permission tracking
  * - Foreground notification listeners
  * - Notification tap handling (deep linking)
  * - Cold start notification handling
  */
-export function usePushNotifications(
-  options: UsePushNotificationsOptions = {},
-): UsePushNotificationsResult {
+export function usePushNotifications(options: UsePushNotificationsOptions = {}): void {
   const { navigationRef } = options;
-  const [hasPermission, setHasPermission] = useState(false);
-  const [isRegistered, setIsRegistered] = useState(false);
-  const [expoPushToken, setExpoPushToken] = useState<string | null>(null);
-
   const notificationListener = useRef<EventSubscription | null>(null);
   const responseListener = useRef<EventSubscription | null>(null);
-
-  // Check initial permission status
-  useEffect(() => {
-    const checkPermission = async () => {
-      const status = await pushNotificationService.getPermissionStatus();
-      setHasPermission(status === 'granted');
-    };
-    checkPermission();
-  }, []);
-
-  // Track registration status and token
-  useEffect(() => {
-    const updateStatus = () => {
-      setIsRegistered(pushNotificationService.isDeviceRegistered());
-      setExpoPushToken(pushNotificationService.getToken());
-    };
-
-    // Initial check
-    updateStatus();
-
-    // Check periodically (in case registration happens elsewhere)
-    const interval = setInterval(updateStatus, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
-  // Request permission
-  const requestPermission = useCallback(async (): Promise<boolean> => {
-    const granted = await pushNotificationService.requestPermissions();
-    setHasPermission(granted);
-    return granted;
-  }, []);
 
   // Handle notification navigation
   const handleNotificationNavigation = useCallback(
@@ -194,11 +136,4 @@ export function usePushNotifications(
 
     handleColdStart();
   }, [navigateWhenReady]);
-
-  return {
-    hasPermission,
-    isRegistered,
-    expoPushToken,
-    requestPermission,
-  };
 }

@@ -29,7 +29,6 @@ export function useHomeData(options: UseHomeDataOptions = {}) {
   const [data, setData] = useState<HomeData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [lastFetchTime, setLastFetchTime] = useState<Date | null>(null);
 
   // Load cached data on mount
   useEffect(() => {
@@ -69,7 +68,6 @@ export function useHomeData(options: UseHomeDataOptions = {}) {
 
       setData(result);
       setError(null);
-      setLastFetchTime(new Date());
 
       // Persist to AsyncStorage for offline support
       try {
@@ -105,6 +103,8 @@ export function useHomeData(options: UseHomeDataOptions = {}) {
     });
 
     const interval = setInterval(() => {
+      // The resume listener below refetches, so nothing is lost by sitting out the background.
+      if (AppState.currentState === 'background') return;
       logger.debug('home', 'Auto-refreshing home data (30s interval)');
       fetchHome();
     }, AUTO_REFRESH_INTERVAL);
@@ -142,7 +142,6 @@ export function useHomeData(options: UseHomeDataOptions = {}) {
     loading,
     error,
     refetch: fetchHome,
-    lastFetchTime,
     // Home version from API (controls which home screen to render)
     homeVersion,
     // Helpers

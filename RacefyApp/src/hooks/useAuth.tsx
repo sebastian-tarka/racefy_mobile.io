@@ -291,9 +291,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   async function restoreSession() {
     try {
       // Check if we have impersonation state (tokens in secure storage, session metadata in AsyncStorage)
-      const impersonationToken = await secureStorage.getImpersonationToken();
-      const originalToken = await secureStorage.getAdminToken();
-      const sessionData = await AsyncStorage.getItem(IMPERSONATION_SESSION_KEY);
+      const [impersonationToken, originalToken, sessionData] = await Promise.all([
+        secureStorage.getImpersonationToken(),
+        secureStorage.getAdminToken(),
+        AsyncStorage.getItem(IMPERSONATION_SESSION_KEY),
+      ]);
 
       if (impersonationToken && originalToken && sessionData) {
         logger.auth('Impersonation state found, validating session');

@@ -7,6 +7,7 @@ import { useUnits } from '../../hooks/useUnits';
 import { fontSize, fontWeight, msFont, spacing } from '../../theme';
 import type { ActiveDay } from '../../types/insights';
 import { getSportIcon } from '../../utils/sportIcon';
+import { localDateString } from '../../utils/dateFormat';
 
 const WEEKS = 12;
 const GAP = 3;
@@ -17,11 +18,6 @@ function iconFor(sport: { name: string; icon: string }): IconName {
   return sport.icon && sport.icon in Ionicons.glyphMap
     ? (sport.icon as IconName)
     : getSportIcon(sport.name);
-}
-
-/** YYYY-MM-DD of a local date. */
-function isoDay(d: Date): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
 interface Props {
@@ -42,7 +38,7 @@ export function ActiveDaysGrid({ days, onOpenActivity }: Props) {
   const [selected, setSelected] = useState<string | null>(null);
 
   const byDate = useMemo(() => new Map(days.map((d) => [d.date, d])), [days]);
-  const today = isoDay(new Date());
+  const today = localDateString(new Date());
 
   // Monday of the current week, then 12 weeks back.
   const columns = useMemo(() => {
@@ -55,7 +51,7 @@ export function ActiveDaysGrid({ days, onOpenActivity }: Props) {
       Array.from({ length: 7 }, (_, d) => {
         const date = new Date(first);
         date.setDate(first.getDate() + w * 7 + d);
-        return isoDay(date);
+        return localDateString(date);
       }),
     );
   }, []);

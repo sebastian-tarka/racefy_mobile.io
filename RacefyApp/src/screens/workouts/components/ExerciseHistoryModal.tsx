@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { parseLocalDate } from '../../../utils/dateFormat';
+import { formatIntlDate } from '../../../utils/dateFormat';
 import {
   ActivityIndicator,
   Modal,
@@ -26,7 +26,7 @@ interface Props {
 
 /** Last sessions of one exercise: date, workout, best weight, every set. */
 export function ExerciseHistoryModal({ exerciseId, exerciseName, onClose }: Props) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { colors } = useTheme();
   const [entries, setEntries] = useState<ExerciseHistoryEntry[]>([]);
   const [loading, setLoading] = useState(false);
@@ -85,7 +85,7 @@ export function ExerciseHistoryModal({ exerciseId, exerciseName, onClose }: Prop
             >
               <View style={styles.cardHeader}>
                 <Text style={[styles.date, { color: colors.textPrimary }]}>
-                  {parseLocalDate(e.date).toLocaleDateString(i18n.language, {
+                  {formatIntlDate(e.date, {
                     day: 'numeric',
                     month: 'short',
                   })}

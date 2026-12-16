@@ -6,7 +6,7 @@ import { useTheme } from '../../../../../hooks/useTheme';
 import { spacing, fontSize, borderRadius } from '../../../../../theme';
 import type { HomeSection } from '../../../../../types/api';
 import { pickEventCoverUrl } from '../../../../../components/event/eventFormat';
-import { getAppLocale } from '../../../../../utils/dateFormat';
+import { formatIntlDate } from '../../../../../utils/dateFormat';
 
 interface UpcomingEventSectionProps {
   section: HomeSection;
@@ -19,8 +19,7 @@ interface UpcomingEventSectionProps {
  */
 function formatEventDate(dateString?: string): string {
   if (!dateString) return '';
-  const date = new Date(dateString);
-  return date.toLocaleDateString(getAppLocale(), {
+  return formatIntlDate(dateString, {
     weekday: 'short',
     month: 'short',
     day: 'numeric',

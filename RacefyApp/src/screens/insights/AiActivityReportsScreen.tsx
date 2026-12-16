@@ -22,11 +22,12 @@ import type { AiActivityReport } from '../../types/reports';
 import { REPORT_STATUS_COLORS } from './reportStatusColors';
 import { getErrorMessage } from '../../utils/errors';
 import { useMarkSectionSeen } from '../../hooks/useNavBadges';
+import { formatIntlDateTime } from '../../utils/dateFormat';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'AiActivityReports'>;
 
 export function AiActivityReportsScreen({ navigation }: Props) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   useMarkSectionSeen('ai_reports');
   const { colors } = useTheme();
   const { tier } = useSubscription();
@@ -74,15 +75,13 @@ export function AiActivityReportsScreen({ navigation }: Props) {
     setIsLoadingMore(false);
   }, [fetchPage, isLoadingMore, page, lastPage]);
 
-  const formatDate = (iso: string) => {
-    const date = new Date(iso);
-    return date.toLocaleString(i18n.language, {
+  const formatDate = (iso: string) =>
+    formatIntlDateTime(iso, {
       day: '2-digit',
       month: 'short',
       hour: '2-digit',
       minute: '2-digit',
     });
-  };
 
   const renderCard = ({ item }: { item: AiActivityReport }) => {
     const statusColor = REPORT_STATUS_COLORS[item.status];
