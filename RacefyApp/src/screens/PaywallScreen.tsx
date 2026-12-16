@@ -8,6 +8,7 @@ import {
   ActivityIndicator,
   Alert,
   Linking,
+  Platform,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -29,17 +30,6 @@ import { formatPrice } from '../utils/formatters';
 import { spacing, fontSize, borderRadius } from '../theme';
 import type { SubscriptionPlan } from '../types/api';
 import type { RootStackParamList } from '../navigation/types';
-// Lazy-loaded — native module not available in Expo Go
-let RevenueCatUI: any = null;
-let PAYWALL_RESULT: any = {};
-try {
-  const ui = require('react-native-purchases-ui');
-  RevenueCatUI = ui.default;
-  PAYWALL_RESULT = ui.PAYWALL_RESULT ?? {};
-} catch {
-  // native module not linked (Expo Go / dev client without rebuild)
-}
-
 // Feature icon mapping (keys match API response from /subscription/features)
 const FEATURE_ICONS: Record<string, string> = {
   events_monthly: 'calendar-outline',
@@ -250,26 +240,6 @@ export function PaywallScreen() {
       setRestoring(false);
     }
   }, [canTransact, refreshUser, navigation, t]);
-
-  const nativePaywallAvailable = !!RevenueCatUI;
-
-  const handlePresentPaywall = useCallback(async () => {
-    if (!RevenueCatUI) return;
-    // The native paywall buys through the same SDK identity.
-    if ((await canTransact()) == null) return;
-    try {
-      const result = await RevenueCatUI.presentPaywallIfNeeded({
-        requiredEntitlementIdentifier: 'Racefy Plus',
-      });
-      logger.info('general', 'RevenueCat paywall result', { result });
-      await refreshUser();
-      if (result === PAYWALL_RESULT.PURCHASED || result === PAYWALL_RESULT.RESTORED) {
-        navigation.goBack();
-      }
-    } catch (error) {
-      logger.error('general', 'RevenueCat paywall failed, using fallback', { error });
-    }
-  }, [canTransact, refreshUser, navigation]);
 
   const renderFeatureValue = (value: boolean | number, featureKey: string) => {
     if (typeof value === 'boolean') {
@@ -517,20 +487,6 @@ export function PaywallScreen() {
               );
             })}
 
-            {/* RevenueCat native paywall button (secondary) */}
-            {nativePaywallAvailable && packages.length > 0 && (
-              <TouchableOpacity
-                style={[styles.nativePaywallButton, { borderColor: colors.primary }]}
-                onPress={handlePresentPaywall}
-                disabled={purchasing}
-              >
-                <Ionicons name="diamond" size={20} color={colors.primary} />
-                <Text style={[styles.nativePaywallButtonText, { color: colors.primary }]}>
-                  {t('subscription.viewPlans')}
-                </Text>
-              </TouchableOpacity>
-            )}
-
             {/* Feature comparison table */}
             {(sortedPlans.length > 0 || Object.keys(featuresPerTier).length > 0) && (
               <View style={styles.comparisonSection}>
@@ -620,6 +576,32 @@ export function PaywallScreen() {
             </Text>
           )}
         </TouchableOpacity>
+
+        {/* Auto-renewal terms, worded for the store that takes the money */}
+        <Text style={[styles.renewalNotice, { color: colors.textMuted }]}>
+          {t(Platform.OS === 'ios' ? 'subscription.autoRenewIos' : 'subscription.autoRenewAndroid')}
+        </Text>
+
+        {/* Terms of Use and Privacy Policy — required next to the purchase (Apple 3.1.2) */}
+        <View style={styles.legalLinks}>
+          <TouchableOpacity
+            accessibilityRole="link"
+            onPress={() => navigation.navigate('LegalDocuments', { documentType: 'terms' })}
+          >
+            <Text style={[styles.legalLink, { color: colors.textSecondary }]}>
+              {t('legal.terms')}
+            </Text>
+          </TouchableOpacity>
+          <Text style={[styles.legalLink, { color: colors.textMuted }]}> • </Text>
+          <TouchableOpacity
+            accessibilityRole="link"
+            onPress={() => navigation.navigate('LegalDocuments', { documentType: 'privacy' })}
+          >
+            <Text style={[styles.legalLink, { color: colors.textSecondary }]}>
+              {t('legal.privacy')}
+            </Text>
+          </TouchableOpacity>
+        </View>
       </ScrollView>
 
       {/* Purchasing overlay */}
@@ -737,22 +719,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 
-  // Native paywall (secondary)
-  nativePaywallButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.sm,
-    paddingVertical: spacing.md,
-    borderRadius: borderRadius.lg,
-    marginBottom: spacing.xl,
-    borderWidth: 1,
-  },
-  nativePaywallButtonText: {
-    fontSize: fontSize.md,
-    fontWeight: '600',
-  },
-
   // Feature comparison
   comparisonSection: {
     marginTop: spacing.lg,
@@ -821,6 +787,22 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
   },
   restoreLinkText: {
+    fontSize: fontSize.sm,
+  },
+
+  // Legal
+  renewalNotice: {
+    fontSize: fontSize.xs,
+    textAlign: 'center',
+    marginBottom: spacing.sm,
+  },
+  legalLinks: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    flexWrap: 'wrap',
+    paddingBottom: spacing.md,
+  },
+  legalLink: {
     fontSize: fontSize.sm,
   },
 

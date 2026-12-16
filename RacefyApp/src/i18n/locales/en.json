@@ -2688,6 +2688,8 @@
       "exclusive_badges": "Unlock exclusive achievement badges for your profile.",
       "points_multiplier": "Earn points faster with a multiplier bonus."
     },
+    "autoRenewIos": "Payment is charged to your Apple Account. The subscription renews automatically at the same price and period unless cancelled at least 24 hours before the current period ends. You can manage or cancel it in your Apple Account settings.",
+    "autoRenewAndroid": "Payment is charged to your Google Play account. The subscription renews automatically at the same price and period until you cancel it. You can manage or cancel it in Google Play → Subscriptions.",
     "tapToUpgrade": "Tap to upgrade"
   },
   "goals": {

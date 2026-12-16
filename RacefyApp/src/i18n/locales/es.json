@@ -2683,6 +2683,8 @@
       "exclusive_badges": "Desbloquea insignias de logros exclusivas para tu perfil.",
       "points_multiplier": "Gana puntos más rápido con un multiplicador de bonificación."
     },
+    "autoRenewIos": "El pago se carga a tu cuenta de Apple. La suscripción se renueva automáticamente por el mismo precio y periodo, salvo que la canceles al menos 24 horas antes de que termine el periodo actual. Puedes gestionarla o cancelarla en los ajustes de tu cuenta de Apple.",
+    "autoRenewAndroid": "El pago se carga a tu cuenta de Google Play. La suscripción se renueva automáticamente por el mismo precio y periodo hasta que la canceles. Puedes gestionarla o cancelarla en Google Play → Suscripciones.",
     "tapToUpgrade": "Toca para mejorar",
     "monthly": "Mensual",
     "yearly": "Anual",

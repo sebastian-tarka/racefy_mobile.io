@@ -2728,6 +2728,8 @@
       "exclusive_badges": "Odblokuj ekskluzywne odznaki na swoim profilu.",
       "points_multiplier": "Zdobywaj punkty szybciej dzięki bonusowi mnożnika."
     },
+    "autoRenewIos": "Płatność jest pobierana z Twojego konta Apple. Subskrypcja odnawia się automatycznie w tej samej cenie i na ten sam okres, jeśli nie anulujesz jej co najmniej 24 godziny przed końcem bieżącego okresu. Zarządzasz nią i anulujesz ją w ustawieniach konta Apple.",
+    "autoRenewAndroid": "Płatność jest pobierana z Twojego konta Google Play. Subskrypcja odnawia się automatycznie w tej samej cenie i na ten sam okres, dopóki jej nie anulujesz. Zarządzasz nią i anulujesz ją w Google Play → Subskrypcje.",
     "tapToUpgrade": "Kliknij, aby ulepszyć"
   },
   "goals": {
