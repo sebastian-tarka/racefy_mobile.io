@@ -2641,6 +2641,7 @@
     "free": "Free",
     "purchaseSuccess": "Welcome to Premium!",
     "purchaseSuccessDesc": "Your subscription is now active. Enjoy all premium features!",
+    "purchasePendingDesc": "Your purchase went through. The new plan should appear on your account in a moment.",
     "purchaseFailed": "Purchase could not be completed. Please try again.",
     "storeUnavailable": "Subscriptions are not available from the store right now. Please try again later.",
     "impersonationBlocked": "Purchases are disabled while you are viewing a user's account.",

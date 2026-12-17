@@ -181,7 +181,7 @@ export async function getOfferings(): Promise<any | null> {
 export async function purchasePackage(
   pkg: any,
   userId: number,
-): Promise<{ customerInfo: any; success: boolean }> {
+): Promise<{ customerInfo: any; success: boolean; cancelled?: boolean; errorCode?: string }> {
   if (!Purchases) return { customerInfo: null, success: false };
   if (!(await ensureRevenueCatIdentity(userId))) {
     logger.error('general', 'Purchase refused — RevenueCat is not on the signed-in account');
@@ -195,12 +195,24 @@ export async function purchasePackage(
     });
     return { customerInfo, success: true };
   } catch (error) {
-    if ((error as { userCancelled?: boolean } | null)?.userCancelled) {
-      logger.info('general', 'Purchase cancelled by user');
-    } else {
-      logger.error('general', 'Purchase failed', { error });
+    const { userCancelled, code, message, userInfo } = (error ?? {}) as {
+      userCancelled?: boolean;
+      code?: string;
+      message?: string;
+      userInfo?: { readableErrorCode?: string };
+    };
+    if (userCancelled) {
+      // Kept as an error so it reaches production logs: the SDK also reports
+      // "cancelled" for sheets the user never dismissed, and the app stays silent.
+      logger.error('general', 'Purchase reported as cancelled', { code, message });
+      return { customerInfo: null, success: false, cancelled: true };
     }
-    return { customerInfo: null, success: false };
+    logger.error('general', 'Purchase failed', { error });
+    return {
+      customerInfo: null,
+      success: false,
+      errorCode: [userInfo?.readableErrorCode ?? message, code].filter(Boolean).join(' '),
+    };
   }
 }
 

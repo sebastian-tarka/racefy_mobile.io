@@ -26,6 +26,7 @@ import {
 } from '../services/revenuecat';
 import { api } from '../services/api';
 import { logger } from '../services/logger';
+import { waitForStorePlan } from '../services/subscriptionSync';
 import { formatPrice } from '../utils/formatters';
 import { spacing, fontSize, borderRadius } from '../theme';
 import type { SubscriptionPlan } from '../types/api';
@@ -184,12 +185,21 @@ export function PaywallScreen() {
       if (userId == null) return;
       setPurchasing(true);
       try {
-        const { success } = await purchasePackage(pkg, userId);
+        const { success, cancelled, errorCode } = await purchasePackage(pkg, userId);
         if (success) {
+          const identifier = String(pkg.identifier ?? '').toLowerCase();
+          const applied = await waitForStorePlan(
+            ['pro', 'plus'].find((name) => identifier.includes(name)),
+          );
           await refreshUser();
-          Alert.alert(t('subscription.purchaseSuccess'), t('subscription.purchaseSuccessDesc'), [
-            { text: t('common.ok'), onPress: () => navigation.goBack() },
-          ]);
+          Alert.alert(
+            t('subscription.purchaseSuccess'),
+            t(applied ? 'subscription.purchaseSuccessDesc' : 'subscription.purchasePendingDesc'),
+            [{ text: t('common.ok'), onPress: () => navigation.goBack() }],
+          );
+        } else if (!cancelled) {
+          const code = errorCode ? ` (${errorCode})` : '';
+          Alert.alert(t('common.error'), `${t('subscription.purchaseFailed')}${code}`);
         }
       } catch {
         Alert.alert(t('common.error'), t('subscription.purchaseFailed'));
@@ -224,8 +234,9 @@ export function PaywallScreen() {
     try {
       const customerInfo = await restorePurchases(userId);
       if (customerInfo) {
-        await refreshUser();
         const hasActive = Object.keys(customerInfo.entitlements.active).length > 0;
+        if (hasActive) await waitForStorePlan();
+        await refreshUser();
         if (hasActive) {
           Alert.alert(t('subscription.restoreSuccess'), t('subscription.restoreSuccessDesc'), [
             { text: t('common.ok'), onPress: () => navigation.goBack() },
@@ -233,6 +244,8 @@ export function PaywallScreen() {
         } else {
           Alert.alert(t('subscription.restoreEmpty'), t('subscription.restoreEmptyDesc'));
         }
+      } else {
+        Alert.alert(t('common.error'), t('subscription.restoreFailed'));
       }
     } catch {
       Alert.alert(t('common.error'), t('subscription.restoreFailed'));

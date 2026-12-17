@@ -94,7 +94,7 @@ class Logger {
       if (this.config.persist) {
         const storedLogs = await AsyncStorage.getItem(LOGS_STORAGE_KEY);
         if (storedLogs) {
-          this.logs = JSON.parse(storedLogs);
+          this.logs = [...JSON.parse(storedLogs), ...this.logs];
         }
       }
 
@@ -177,7 +177,9 @@ class Logger {
 
     // Throttled save to storage
     if (this.config.persist) {
-      this.scheduleSave();
+      // An error may be the last thing before a crash: write it at once.
+      if (level === 'error') this.saveToStorage();
+      else this.scheduleSave();
     }
   }
 

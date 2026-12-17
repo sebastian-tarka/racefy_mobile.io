@@ -1,5 +1,6 @@
 import { registerRootComponent } from 'expo';
 import * as SplashScreen from 'expo-splash-screen';
+import { installGlobalErrorLogging } from './src/services/globalErrorLogging';
 // CRITICAL: Register background location task BEFORE any React components mount
 // This must happen at the earliest point in the app lifecycle for native builds
 import './src/services/backgroundLocation';
@@ -8,6 +9,8 @@ import './src/services/backgroundLocation';
 import './src/services/finishSyncBackgroundTask';
 
 import App from './App';
+
+installGlobalErrorLogging();
 
 // Keep the native splash visible until the animated splash overlay takes over,
 // so there is no flash of an empty screen on cold start.

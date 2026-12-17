@@ -116,6 +116,24 @@ describe('identity before money moves', () => {
     expect(sdk.purchasePackage).toHaveBeenCalledWith(pkg);
   });
 
+  it('tells a cancelled purchase from a failed one', async () => {
+    sdk.getAppUserID.mockResolvedValue('7');
+
+    sdk.purchasePackage.mockRejectedValueOnce({ userCancelled: true, code: '1' });
+    await expect(purchasePackage(pkg, 7)).resolves.toMatchObject({ cancelled: true });
+
+    sdk.purchasePackage.mockRejectedValueOnce({
+      userCancelled: false,
+      code: '2',
+      userInfo: { readableErrorCode: 'STORE_PROBLEM' },
+    });
+    await expect(purchasePackage(pkg, 7)).resolves.toEqual({
+      customerInfo: null,
+      success: false,
+      errorCode: 'STORE_PROBLEM 2',
+    });
+  });
+
   it('does not buy or restore under the wrong account', async () => {
     sdk.getAppUserID.mockResolvedValue('99');
 

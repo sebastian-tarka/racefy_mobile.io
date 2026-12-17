@@ -107,8 +107,8 @@ export function shouldLog(config: LoggerConfig, level: LogLevel, category: LogCa
     return false;
   }
 
-  // Check category
-  if (config.categories !== 'all' && !config.categories.includes(category)) {
+  // Errors are always kept: the category list only narrows the chattier levels.
+  if (level !== 'error' && config.categories !== 'all' && !config.categories.includes(category)) {
     return false;
   }
 

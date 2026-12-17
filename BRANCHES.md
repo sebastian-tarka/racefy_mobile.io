@@ -9,7 +9,7 @@ zielonym `tsc`.
 Rzeczy prywatne/robocze (surowe analizy, prompty do backendu) zostają w `.notes/`,
 które jest w `.gitignore`. Tu trafia tylko to, co ma widzieć każdy, kto klonuje repo.
 
-Stan na: **2026-12-16**
+Stan na: **2026-12-17**
 
 ---
 
@@ -21,6 +21,14 @@ _Pusto (2026-12-16: `refactor/simplify-cleanup` zmergowane — niżej)._
 
 Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
 i nigdy nie zostały obejrzane na urządzeniu.
+
+### `fix/purchase-errors` — błąd zakupu widoczny, synchronizacja planu po zakupie, błędy w logach produkcyjnych (zmergowane 2026-12-17)
+
+Zakup w TestFlight (build 53) kończył się po cichu, a produkcja zapisywała tylko kategorie `gps` i `activity`.
+
+- [ ] Nieudany zakup pokazuje komunikat z przyczyną
+- [ ] Udany zakup w sandboxie zmienia plan na profilu
+- [ ] Ustawienia → logi: po błędzie da się je wysłać i wpis jest na serwerze
 
 ### `refactor/simplify-cleanup` — porządki: duplikaty, martwy kod, drobna wydajność (zmergowane 2026-12-16, tag `pre-simplify-cleanup` = main sprzed merge)
 

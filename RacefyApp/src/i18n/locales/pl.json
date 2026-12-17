@@ -2681,6 +2681,7 @@
     "free": "Darmowy",
     "purchaseSuccess": "Witaj w Premium!",
     "purchaseSuccessDesc": "Twoja subskrypcja jest aktywna. Korzystaj ze wszystkich funkcji premium!",
+    "purchasePendingDesc": "Zakup został przyjęty. Nowy plan powinien za chwilę pojawić się na Twoim koncie.",
     "purchaseFailed": "Zakup nie mógł zostać ukończony. Spróbuj ponownie.",
     "storeUnavailable": "Subskrypcje są chwilowo niedostępne w sklepie. Spróbuj ponownie później.",
     "impersonationBlocked": "Zakupy są wyłączone podczas podglądu konta użytkownika.",

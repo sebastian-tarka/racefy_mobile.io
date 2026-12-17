@@ -33,6 +33,14 @@ export function SubscriptionMixin<TBase extends Constructable<ApiBase>>(Base: TB
     }
 
     /**
+     * Ask the server to read the store subscription from RevenueCat now,
+     * without waiting for the webhook.
+     */
+    async syncSubscription(): Promise<void> {
+      await this.request('/subscription/restore', { method: 'POST' });
+    }
+
+    /**
      * Get current user's subscription features and usage
      */
     async getSubscriptionFeatures(): Promise<{
