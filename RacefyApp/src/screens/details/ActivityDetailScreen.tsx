@@ -34,7 +34,7 @@ import {
   hasStrengthSession,
   StrengthRhythm,
   StrengthSessionCards,
-} from '../../components/strength';
+ VisibilityBadge } from '../../components';
 import { api } from '../../services/api';
 import { logger } from '../../services/logger';
 import { emitRefresh, useRefreshOn } from '../../services/refreshEvents';
@@ -57,7 +57,6 @@ import type { RootStackParamList } from '../../navigation/types';
 import type { Activity, GpsTrack, SingleActivityStats, User } from '../../types/api';
 import { getErrorMessage, isApiError } from '../../utils/errors';
 import { formatDate, formatIntlDate } from '../../utils/dateFormat';
-import { VisibilityBadge } from '../../components/VisibilityBadge';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'ActivityDetail'>;
 

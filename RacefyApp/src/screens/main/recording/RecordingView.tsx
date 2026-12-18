@@ -13,7 +13,7 @@ import { calculateAveragePace } from '../../../utils/paceCalculator';
 import { formatTime } from '../../../utils/formatters';
 import { LivePulse, MapboxLiveMap, NavBanner, StatBlock } from '../../../components';
 import type { NavBannerState } from '../../../utils/navigationCues';
-import type { MapStyleType } from '../../../components/MapboxLiveMap';
+import type { MapStyleType } from '../../../components';
 import { WorkoutProgressCard } from './WorkoutProgressCard';
 import type { GuidedWorkout } from '../../../types/workout';
 import type { SegmentProgress, WorkoutEngineState } from '../../../services/workout/engine';

@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Avatar } from '../Avatar';
+import { Avatar } from '../ui/Avatar';
 import { useTheme } from '../../hooks/useTheme';
 import { heroColors, msFont } from '../../theme';
 import type { LeaderboardEntry } from '../../types/api';

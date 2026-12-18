@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import type { TFunction } from 'i18next';
-import { Avatar } from '../Avatar';
+import { Avatar } from '../ui/Avatar';
 import { LivePulse } from '../recording/LivePulse';
 import { useTheme } from '../../hooks/useTheme';
 import type { useUnits } from '../../hooks/useUnits';

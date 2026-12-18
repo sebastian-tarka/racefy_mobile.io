@@ -31,9 +31,7 @@ import {
   OptionList,
   ScreenContainer,
   ScreenHeader,
-} from '../../components';
-import { TrainingPlansSheet } from '../../components/Training/TrainingPlansSheet';
-import { PlanWarningsBanner } from '../../components/Training/PlanWarningsBanner';
+ TrainingPlansSheet , PlanWarningsBanner } from '../../components';
 import { ProgramSettingsModal } from './components/ProgramSettingsModal';
 import { SessionRow, WeekTile } from './components/WeekListItems';
 import { HintStatusRow } from './components/HintStatusRow';

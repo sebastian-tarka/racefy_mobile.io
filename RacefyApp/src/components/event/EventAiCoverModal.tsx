@@ -26,8 +26,8 @@ import type {
   EventCoverPreview,
 } from '../../types/api';
 import { getErrorMessage, getErrorStatus, isApiError } from '../../utils/errors';
-import { Button } from '../Button';
-import { Input } from '../Input';
+import { Button } from '../ui/Button';
+import { Input } from '../ui/Input';
 
 interface EventAiCoverModalProps {
   visible: boolean;

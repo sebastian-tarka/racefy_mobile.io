@@ -13,10 +13,10 @@ jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null }));
 jest.mock('../../../components', () => {
   const RN = jest.requireActual('react-native');
   return {
-    Button: jest.requireActual('../../../components/Button').Button,
-    Card: jest.requireActual('../../../components/Card').Card,
-    EmptyState: jest.requireActual('../../../components/EmptyState').EmptyState,
-    FilterChip: jest.requireActual('../../../components/FilterChip').FilterChip,
+    Button: jest.requireActual('../../../components/ui/Button').Button,
+    Card: jest.requireActual('../../../components/ui/Card').Card,
+    EmptyState: jest.requireActual('../../../components/ui/EmptyState').EmptyState,
+    FilterChip: jest.requireActual('../../../components/ui/FilterChip').FilterChip,
     TeamActivityRow: ({ activity }: { activity: { title: string } }) => (
       <RN.Text>{activity.title}</RN.Text>
     ),

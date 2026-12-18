@@ -14,7 +14,7 @@ import {
   formatPrimaryMetric,
   primaryMetricLabel,
   rankedRowToModel,
-} from '../../components/event';
+} from '../../components';
 import { useAuth } from '../../hooks/useAuth';
 import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';

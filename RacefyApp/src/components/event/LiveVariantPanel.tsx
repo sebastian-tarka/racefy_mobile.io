@@ -1,8 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Avatar } from '../Avatar';
-import { Card } from '../Card';
+import { Avatar } from '../ui/Avatar';
+import { Card } from '../ui/Card';
 import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';
 import { fixStorageUrl } from '../../config/api';

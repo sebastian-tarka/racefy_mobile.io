@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Card } from '../Card';
+import { Card } from '../ui/Card';
 import { useTheme } from '../../hooks/useTheme';
 import { fontFamily, fontSize, fontWeight, spacing } from '../../theme';
 import type { StrengthSessionSummary } from '../../types/api';

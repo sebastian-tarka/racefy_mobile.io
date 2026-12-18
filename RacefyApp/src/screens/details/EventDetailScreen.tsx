@@ -13,8 +13,7 @@ import {
   ScreenHeader,
   SocialShareModal,
   ErrorState,
-} from '../../components';
-import { RoutePreview } from '../../components/LeafletMap';
+ RoutePreview } from '../../components';
 import {
   CommentaryPreviewCard,
   EventActionSection,
@@ -28,7 +27,7 @@ import {
   EventRegistrationProgress,
   type OwnerAction,
   SponsorRow,
-} from '../../components/event';
+} from '../../components';
 import { useAuth } from '../../hooks/useAuth';
 import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';

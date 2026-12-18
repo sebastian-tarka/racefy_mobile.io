@@ -10,3 +10,5 @@ export {
   strengthMetrics,
   weightUnit,
 } from './strengthSession';
+export * from './StrengthExerciseCards';
+export * from './StrengthProgressCard';

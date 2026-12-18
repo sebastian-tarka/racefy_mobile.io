@@ -29,7 +29,7 @@ import {
   ScreenHeader,
   SportTypeSelector,
   TimeZonePickerModal,
-} from '../../components';
+ EventAiCoverModal, EventSeriesCard, RecurrenceSection , EventRankingModeSelector } from '../../components';
 import { api } from '../../services/api';
 import { logger } from '../../services/logger';
 import { emitRefresh } from '../../services/refreshEvents';
@@ -69,7 +69,6 @@ import {
   eventToFormData,
   mapEventApiErrors,
 } from './eventFormPayload';
-import { EventAiCoverModal, EventSeriesCard, RecurrenceSection } from '../../components/event';
 import {
   buildRecurrenceInput,
   initialRecurrenceForm,
@@ -77,7 +76,6 @@ import {
   validateRecurrence,
 } from '../../utils/recurrence';
 import { formatTimeZone } from '../../utils/timezone';
-import { EventRankingModeSelector } from '../../components/EventRankingModeSelector';
 import { formatDate } from '../../utils/dateFormat';
 
 export function EventFormScreen({ navigation, route }: Props) {

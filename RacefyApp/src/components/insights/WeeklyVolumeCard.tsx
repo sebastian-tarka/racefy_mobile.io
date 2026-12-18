@@ -3,7 +3,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-nat
 import Svg, { Circle, Polyline } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 import { InsightCard } from './InsightCard';
-import { FilterChip } from '../FilterChip';
+import { FilterChip } from '../ui/FilterChip';
 import { useFetch } from '../../hooks/useFetch';
 import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';

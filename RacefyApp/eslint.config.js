@@ -82,9 +82,9 @@ module.exports = defineConfig([
       '**/__tests__/**', // fixtures
       'src/utils/sportColor.ts', // one stable colour per sport, charts depend on it
       'src/screens/main/home/components/PrimaryCTA.tsx', // weather gradients
-      'src/components/brandLogoFallbacks.ts', // third-party brand colours
-      'src/components/Mapbox*.tsx', // map layer paint, matches the map style not the app
-      'src/components/LeafletMap.tsx',
+      'src/components/ui/brandLogoFallbacks.ts', // third-party brand colours
+      'src/components/map/Mapbox*.tsx', // map layer paint, matches the map style not the app
+      'src/components/map/LeafletMap.tsx',
       'src/hooks/useNotifications.ts', // Android notification channel LED/accent
       'src/services/pushNotifications.ts',
       'src/services/backgroundLocation.ts',

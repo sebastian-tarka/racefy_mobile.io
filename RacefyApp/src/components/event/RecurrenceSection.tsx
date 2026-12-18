@@ -13,9 +13,9 @@ import {
   RecurrenceFrequency,
   weekOfMonth,
 } from '../../utils/recurrence';
-import { DatePickerSheet } from '../DatePickerSheet';
-import { Input } from '../Input';
-import { SegmentedControl } from '../SegmentedControl';
+import { DatePickerSheet } from '../ui/DatePickerSheet';
+import { Input } from '../ui/Input';
+import { SegmentedControl } from '../ui/SegmentedControl';
 
 interface RecurrenceSectionProps {
   value: RecurrenceForm;

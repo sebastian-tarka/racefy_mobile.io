@@ -496,3 +496,16 @@ navigation.reset({
   routes: [{ name: 'Home' }],
 });
 ```
+
+## Component folder layout
+
+`src/components/` is grouped by domain: `ui/` (primitives), `layout/`, `feed/`, `comments/`,
+`media/`, `map/`, `live/`, `activity/`, `event/`, `profile/`, `settings/`, `rewards/`,
+`notifications/`, `system/`, `premium/`, `training/`, `insights/`, `strength/`, `recording/`, `admin/`.
+
+- Every folder has an `index.ts`; `components/index.ts` re-exports the folders. Import from
+  `../components`, never from a folder's internals.
+- Exceptions: `map/MapboxRouteMap` / `MapboxRoutePlanner` (lazy-loaded, kept out of the barrel),
+  `event/eventFormat` (pure helper — importing the barrel would pull native modules into unit tests),
+  and `media/ImageViewer` where a test mocks it as a file.
+- Tests live in the `__tests__/` of the folder they cover.

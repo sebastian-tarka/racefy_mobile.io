@@ -19,9 +19,8 @@ import {
   MapboxLiveMap,
   ScreenContainer,
   ScreenHeader,
-} from '../../components';
+ LiveMessagePanel } from '../../components';
 import type { RootStackParamList } from '../../navigation/types';
-import { LiveMessagePanel } from '../../components/LiveMessagePanel';
 import type { GpsPoint, LiveMessage } from '../../types/api';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;

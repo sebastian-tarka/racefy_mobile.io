@@ -8,7 +8,7 @@ jest.mock('expo-image', () => {
   const ReactLib = require('react');
   return { Image: (props: object) => ReactLib.createElement('ExpoImage', props) };
 });
-jest.mock('../../../components/ImageViewer', () => {
+jest.mock('../../../components/media/ImageViewer', () => {
   const ReactLib = require('react');
   return {
     ImageViewer: ({ uri, visible }: { uri: string; visible: boolean }) =>

@@ -62,7 +62,7 @@ import {
   Loading,
   ScreenContainer,
 } from '../../components';
-import { UnsyncedActivitiesBanner } from '../../components/UnsyncedActivitiesBanner';
+import { UnsyncedActivitiesBanner } from '../../components';
 
 type Props = BottomTabScreenProps<MainTabParamList, 'Home'>;
 

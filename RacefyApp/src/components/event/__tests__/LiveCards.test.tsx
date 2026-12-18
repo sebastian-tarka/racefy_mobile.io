@@ -26,7 +26,7 @@ jest.mock('../../../hooks/useUnits', () => ({
 }));
 jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null }));
 jest.mock('../../recording/LivePulse', () => ({ LivePulse: () => null }));
-jest.mock('../../Avatar', () => ({ Avatar: () => null }));
+jest.mock('../../ui/Avatar', () => ({ Avatar: () => null }));
 jest.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string, opts?: Record<string, unknown>) => {

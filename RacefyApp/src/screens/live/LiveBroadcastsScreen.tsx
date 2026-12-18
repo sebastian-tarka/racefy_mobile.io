@@ -6,8 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { useLiveBroadcasts } from '../../hooks/useLiveBroadcasts';
 import { spacing } from '../../theme';
-import { EmptyState, Loading, ScreenContainer, ScreenHeader } from '../../components';
-import { LiveBroadcastCard } from '../../components/LiveBroadcastCard';
+import { EmptyState, Loading, ScreenContainer, ScreenHeader , LiveBroadcastCard } from '../../components';
 import type { RootStackParamList } from '../../navigation/types';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;

@@ -10,7 +10,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
-import { Card } from '../Card';
+import { Card } from '../ui/Card';
 import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';
 import { borderRadius, fontSize, spacing } from '../../theme';

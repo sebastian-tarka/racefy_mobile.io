@@ -10,12 +10,11 @@ import {
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { CommonActions } from '@react-navigation/native';
-import { Input, Avatar, ScreenHeader, ScreenContainer } from '../../components';
+import { Input, Avatar, ScreenHeader, ScreenContainer , AdminTwoFactorDialog } from '../../components';
 import { useAuth } from '../../hooks/useAuth';
 import { useTheme } from '../../hooks/useTheme';
 import { api } from '../../services/api';
 import { getErrorCode, getErrorMessage } from '../../utils/errors';
-import { AdminTwoFactorDialog } from '../../components/admin/AdminTwoFactorDialog';
 import { spacing, fontSize } from '../../theme';
 import type { User } from '../../types/api';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';

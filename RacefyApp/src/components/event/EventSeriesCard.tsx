@@ -9,7 +9,7 @@ import { borderRadius, fontSize, spacing } from '../../theme';
 import type { EventSeriesStatus, EventSeriesSummary } from '../../types/api';
 import { formatDate } from '../../utils/dateFormat';
 import { getErrorMessage } from '../../utils/errors';
-import { Button } from '../Button';
+import { Button } from '../ui/Button';
 
 interface EventSeriesCardProps {
   series: EventSeriesSummary;
