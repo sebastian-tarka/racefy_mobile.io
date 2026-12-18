@@ -6,7 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';
 import { spacing, fontSize, borderRadius } from '../../theme';
-import { Card } from '..';
+import { Card } from '../ui';
 import type { Highlights } from '../../types/api';
 
 interface Props {

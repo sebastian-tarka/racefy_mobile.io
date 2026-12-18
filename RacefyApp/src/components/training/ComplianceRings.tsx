@@ -6,7 +6,7 @@ import Svg, { Circle } from 'react-native-svg';
 import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';
 import { spacing, fontSize, type ThemeColors } from '../../theme';
-import { Card } from '..';
+import { Card } from '../ui';
 import type { ComplianceData } from '../../types/api';
 
 interface Props {

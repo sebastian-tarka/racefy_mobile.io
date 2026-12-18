@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 
 import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize, borderRadius, type ThemeColors } from '../../theme';
-import { Card } from '..';
+import { Card } from '../ui';
 import type { OverallRating } from '../../types/api';
 
 interface Props {
