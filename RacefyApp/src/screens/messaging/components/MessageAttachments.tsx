@@ -4,7 +4,7 @@ import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { openExternalUrl } from '../../../utils/externalLinks';
-import { ImageViewer } from '../../../components/ImageViewer';
+import { ImageViewer } from '../../../components/media/ImageViewer';
 import { useTheme } from '../../../hooks/useTheme';
 import { borderRadius, fontSize, spacing } from '../../../theme';
 import type { MessageAttachment } from '../../../types/api';

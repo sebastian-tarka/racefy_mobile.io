@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../services/api';
 import { logger } from '../services/logger';
-import type { InteractionTargetType, InteractionVariant } from '../components/InteractionButton';
+import type { InteractionTargetType, InteractionVariant } from '../components';
 import type { PaginatedResponse, UserInteractor } from '../types/api';
 import { getErrorMessage } from '../utils/errors';
 

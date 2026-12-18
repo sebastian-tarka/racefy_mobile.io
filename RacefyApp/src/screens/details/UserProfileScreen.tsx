@@ -15,7 +15,7 @@ import {
   UserListModal,
   UserProfileHeader,
 } from '../../components';
-import type { TabType } from '../../components/ProfileTabs';
+import type { TabType } from '../../components';
 import { useAuth } from '../../hooks/useAuth';
 import { useTheme } from '../../hooks/useTheme';
 import { useUserProfile } from '../../hooks/useUserProfile';

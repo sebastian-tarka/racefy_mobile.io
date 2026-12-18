@@ -20,8 +20,7 @@ import {
   Button,
   ActivitySelectionSheet,
   ScreenContainer,
-} from '../../components';
-import { CoachingHintPanel } from '../../components/Training/CoachingHintPanel';
+ CoachingHintPanel } from '../../components';
 import { HintStatusRow } from './components/HintStatusRow';
 import type { RootStackParamList } from '../../navigation/types';
 import type { TrainingWeek, Activity } from '../../types/api';

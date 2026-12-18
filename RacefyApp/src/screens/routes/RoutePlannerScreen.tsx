@@ -18,7 +18,7 @@ import {
   MapboxRoutePlanner,
   type MapboxRoutePlannerHandle,
   type RoutePlannerMapStyle,
-} from '../../components/MapboxRoutePlanner';
+} from '../../components/map/MapboxRoutePlanner';
 import { useRoutePlanner } from '../../hooks/useRoutePlanner';
 import { useTheme } from '../../hooks/useTheme';
 import { formatDistance, formatTotalTime } from '../../utils/formatters';

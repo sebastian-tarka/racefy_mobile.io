@@ -3,7 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../../hooks/useTheme';
 import { spacing, borderRadius, fontSize, fontWeight } from '../../../../theme';
-import { AnimatedNumber } from '../../../../components/AnimatedNumber';
+import { AnimatedNumber } from '../../../../components';
 
 interface StatCardProps {
   icon: keyof typeof Ionicons.glyphMap;

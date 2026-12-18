@@ -3,7 +3,7 @@ import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'rea
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { Card, EventPinDialog, Loading, ScreenContainer } from '../../components';
+import { Card, EventPinDialog, Loading, ScreenContainer , CountdownTimer } from '../../components';
 import {
   EventRewardsCard,
   EventScoreboard,
@@ -18,8 +18,7 @@ import {
   formatPrimaryMetric,
   primaryMetricLabel,
   rankedRowToModel,
-} from '../../components/event';
-import { CountdownTimer } from '../../components/CountdownTimer';
+} from '../../components';
 import { useAuth } from '../../hooks/useAuth';
 import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';

@@ -15,7 +15,13 @@ Stan na: **2026-12-17**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
-_Pusto (2026-12-16: `refactor/simplify-cleanup` zmergowane — niżej)._
+### `refactor/components-structure` — `src/components` pogrupowane w katalogi domenowe
+
+Czysto strukturalny refaktor (git mv + przepisane importy, bez zmian logiki). tsc/lint/knip/jest zielone.
+
+- [ ] Aplikacja startuje, Feed i szczegóły aktywności renderują się
+- [ ] Mapa (LeafletMap → lazy MapboxRouteMap), nagrywanie aktywności z mapą, planer trasy
+- [ ] Ekrany treningu (Training*) i insights otwierają się bez błędu "Unable to resolve module"
 
 ## Na `main`, ale niezweryfikowane runtime
 

@@ -25,7 +25,7 @@ import type {
 import type { SportTypeWithIcon } from '../../../hooks/useSportTypes';
 import type { TrackingStatus } from '../../../hooks/useLiveActivity';
 import { EventBar, LivePulse, MapboxLiveMap, NavPreview } from '../../../components';
-import type { MapStyleType } from '../../../components/MapboxLiveMap';
+import type { MapStyleType } from '../../../components';
 
 /** The route layer paints planned routes in blue — the design's own accent. */
 

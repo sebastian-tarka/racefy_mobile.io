@@ -51,7 +51,7 @@ VITE_MAPBOX_ENABLED=true
 
 ### Map Component
 
-**Mobile:** `RacefyApp/src/components/MapboxRouteMap.tsx`
+**Mobile:** `RacefyApp/src/components/map/MapboxRouteMap.tsx`
 ```typescript
 import MapboxGL from '@rnmapbox/maps';
 
@@ -82,7 +82,7 @@ import Map, { Source, Layer } from 'react-map-gl';
 
 ### Route Preview (with Fallbacks)
 
-**Mobile:** `RacefyApp/src/components/LeafletMap.tsx` (wraps MapboxRouteMap)
+**Mobile:** `RacefyApp/src/components/map/LeafletMap.tsx` (wraps MapboxRouteMap)
 ```typescript
 // Priority: Mapbox → Static Image → SVG
 if (MAPBOX_ACCESS_TOKEN && trackData) {
@@ -548,7 +548,7 @@ npm run build
 ## Support
 
 For questions or issues:
-1. Check mobile implementation: `RacefyApp/src/components/MapboxRouteMap.tsx`
+1. Check mobile implementation: `RacefyApp/src/components/map/MapboxRouteMap.tsx`
 2. Check web guide: `MAPBOX_SPA_IMPLEMENTATION_GUIDE.md`
 3. Review API docs: `RacefyApp/docs/api/`
 4. Check Mapbox account dashboard for usage/costs

@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
 import { useTranslation } from 'react-i18next';
 import { openExternalUrl } from '../../utils/externalLinks';
-import { SheetModal } from '../SheetModal';
+import { SheetModal } from '../ui/SheetModal';
 import { useTheme } from '../../hooks/useTheme';
 import { borderRadius, fontSize, msFont, spacing } from '../../theme';
 import type { EventCoupon, EventPrize } from '../../types/api';

@@ -5,7 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { Badge } from '../Badge';
+import { Badge } from '../ui/Badge';
 import { useTheme } from '../../hooks/useTheme';
 import { getSportIcon } from '../../utils/sportIcon';
 import { borderRadius, fontSize, spacing } from '../../theme';

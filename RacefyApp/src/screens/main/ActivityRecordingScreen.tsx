@@ -55,7 +55,7 @@ import {
   RecordingMapControls,
   ScreenContainer,
 } from '../../components';
-import { NavigationOverlay } from '../../components/NavigationOverlay';
+import { NavigationOverlay } from '../../components';
 import { useLiveNavigation } from '../../hooks/useLiveNavigation';
 import { useRouteApproachPath } from '../../hooks/useRouteApproachPath';
 import { useNavigationAnnouncer } from '../../hooks/useNavigationAnnouncer';

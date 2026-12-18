@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';
 import { formatDurationCompact } from '../../utils/formatDuration';
-import { SegmentedControl } from '../SegmentedControl';
+import { SegmentedControl } from '../ui/SegmentedControl';
 import { borderRadius, fontSize, msFont, spacing, FONT_CAP } from '../../theme';
 import type { ActivityStats } from '../../types/api';
 

@@ -9,8 +9,8 @@ import {
   View,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Input } from '../Input';
-import { Button } from '../Button';
+import { Input } from '../ui/Input';
+import { Button } from '../ui/Button';
 import { useTheme } from '../../hooks/useTheme';
 import { api } from '../../services/api';
 import { getErrorMessage } from '../../utils/errors';

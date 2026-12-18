@@ -10,8 +10,7 @@ import {
   Loading,
   EmptyState,
   SegmentedControl,
-} from '../../components';
-import {
+
   SummaryCard,
   ComparisonCard,
   StreakCard,
@@ -21,8 +20,7 @@ import {
   WeatherCard,
   RoutesCard,
   LockedInsightCard,
-  WeeklyVolumeCard,
-} from '../../components/insights';
+  WeeklyVolumeCard} from '../../components';
 import { useTheme } from '../../hooks/useTheme';
 import { api } from '../../services/api';
 import { logger } from '../../services/logger';

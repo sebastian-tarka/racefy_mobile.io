@@ -5,7 +5,7 @@
     "plugins/*.js",
     "scripts/*.js",
     "src/**/__tests__/**/*.{ts,tsx}",
-    "src/components/MapboxRouteMap.tsx"
+    "src/components/map/MapboxRouteMap.tsx"
   ],
   "project": ["*.{ts,tsx}", "src/**/*.{ts,tsx}", "plugins/**/*.js"],
   "ignoreDependencies": ["lint-staged", "expo-updates", "expo-asset"]
