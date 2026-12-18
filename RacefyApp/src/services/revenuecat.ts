@@ -205,7 +205,12 @@ export async function purchasePackage(
       // Kept as an error so it reaches production logs: the SDK also reports
       // "cancelled" for sheets the user never dismissed, and the app stays silent.
       logger.error('general', 'Purchase reported as cancelled', { code, message });
-      return { customerInfo: null, success: false, cancelled: true };
+      return {
+        customerInfo: null,
+        success: false,
+        cancelled: true,
+        errorCode: [userInfo?.readableErrorCode ?? message, code].filter(Boolean).join(' '),
+      };
     }
     logger.error('general', 'Purchase failed', { error });
     return {

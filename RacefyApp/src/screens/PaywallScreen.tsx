@@ -197,9 +197,16 @@ export function PaywallScreen() {
             t(applied ? 'subscription.purchaseSuccessDesc' : 'subscription.purchasePendingDesc'),
             [{ text: t('common.ok'), onPress: () => navigation.goBack() }],
           );
-        } else if (!cancelled) {
+        } else {
+          // A "cancelled" result is shown too: the store also reports it for sheets the user
+          // never dismissed (2026-12-18, build 55: confirmed, then silence), so say what happened.
           const code = errorCode ? ` (${errorCode})` : '';
-          Alert.alert(t('common.error'), `${t('subscription.purchaseFailed')}${code}`);
+          Alert.alert(
+            cancelled ? t('subscription.purchaseNotCompleted') : t('common.error'),
+            cancelled
+              ? `${t('subscription.purchaseNotCompletedDesc')}${code}`
+              : `${t('subscription.purchaseFailed')}${code}`,
+          );
         }
       } catch {
         Alert.alert(t('common.error'), t('subscription.purchaseFailed'));

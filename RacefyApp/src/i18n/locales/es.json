@@ -2638,6 +2638,8 @@
     "purchaseSuccessDesc": "Tu suscripción ya está activa. ¡Disfruta de todas las funciones premium!",
     "purchasePendingDesc": "La compra se ha realizado. El nuevo plan debería aparecer en tu cuenta en unos instantes.",
     "purchaseFailed": "No se pudo completar la compra. Por favor intenta de nuevo.",
+    "purchaseNotCompleted": "Compra no completada",
+    "purchaseNotCompletedDesc": "La tienda no confirmó la compra. Si no la cancelaste, inténtalo de nuevo.",
     "storeUnavailable": "Las suscripciones no están disponibles en la tienda en este momento. Inténtalo de nuevo más tarde.",
     "impersonationBlocked": "Las compras están desactivadas mientras ves la cuenta de un usuario.",
     "identityMismatch": "No se pudo confirmar la cuenta a la que corresponde la compra. Vuelve a iniciar sesión e inténtalo de nuevo.",

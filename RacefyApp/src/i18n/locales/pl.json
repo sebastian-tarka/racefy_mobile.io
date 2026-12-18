@@ -2683,6 +2683,8 @@
     "purchaseSuccessDesc": "Twoja subskrypcja jest aktywna. Korzystaj ze wszystkich funkcji premium!",
     "purchasePendingDesc": "Zakup został przyjęty. Nowy plan powinien za chwilę pojawić się na Twoim koncie.",
     "purchaseFailed": "Zakup nie mógł zostać ukończony. Spróbuj ponownie.",
+    "purchaseNotCompleted": "Zakup nie został ukończony",
+    "purchaseNotCompletedDesc": "Sklep nie potwierdził zakupu. Jeśli go nie anulowałeś, spróbuj ponownie.",
     "storeUnavailable": "Subskrypcje są chwilowo niedostępne w sklepie. Spróbuj ponownie później.",
     "impersonationBlocked": "Zakupy są wyłączone podczas podglądu konta użytkownika.",
     "identityMismatch": "Nie udało się potwierdzić konta, na które ma trafić zakup. Zaloguj się ponownie i spróbuj jeszcze raz.",
