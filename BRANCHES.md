@@ -9,24 +9,27 @@ zielonym `tsc`.
 Rzeczy prywatne/robocze (surowe analizy, prompty do backendu) zostają w `.notes/`,
 które jest w `.gitignore`. Tu trafia tylko to, co ma widzieć każdy, kto klonuje repo.
 
-Stan na: **2026-12-17**
+Stan na: **2026-12-18**
 
 ---
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
-### `refactor/components-structure` — `src/components` pogrupowane w katalogi domenowe
-
-Czysto strukturalny refaktor (git mv + przepisane importy, bez zmian logiki). tsc/lint/knip/jest zielone.
-
-- [ ] Aplikacja startuje, Feed i szczegóły aktywności renderują się
-- [ ] Mapa (LeafletMap → lazy MapboxRouteMap), nagrywanie aktywności z mapą, planer trasy
-- [ ] Ekrany treningu (Training*) i insights otwierają się bez błędu "Unable to resolve module"
+_Pusto (2026-12-18: `refactor/components-structure` zmergowane — niżej)._
 
 ## Na `main`, ale niezweryfikowane runtime
 
 Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
 i nigdy nie zostały obejrzane na urządzeniu.
+
+### `refactor/components-structure` — `src/components` pogrupowane w katalogi domenowe (zmergowane 2026-12-18, tag `pre-components-structure` = main sprzed merge)
+
+Czysto strukturalny refaktor: 143 pliki `git mv` do `ui/ layout/ feed/ comments/ media/ map/ live/ activity/ event/ profile/ settings/ rewards/ notifications/ system/ premium/ training/`, importy przez barrel (wyjątki w `docs/UI_PATTERNS.md`), testy obok kodu. tsc/lint/knip/jest zielone.
+
+Sprawdzone na emulatorze (2026-12-18; nie telefon, więc nie liczy się jako weryfikacja release'u):
+- [x] Start apki, logowanie, Home, Feed, lista i szczegóły eventu, profil, ekran nagrywania renderują się, w logu Metro brak „Unable to resolve" i cykli importów
+- [ ] Mapa na żywo (MapboxLiveMap), nagrywanie z mapą, planer trasy, `LeafletMap` → lazy `MapboxRouteMap` — emulator nie dał fixa GPS, sprawdzić na telefonie
+- [ ] Ekrany treningu (`training/`) i insights otwierają się bez błędu (importy się rozwiązują, ekranów nie otwierano)
 
 ### `fix/purchase-errors` — błąd zakupu widoczny, synchronizacja planu po zakupie, błędy w logach produkcyjnych (zmergowane 2026-12-17)
 
