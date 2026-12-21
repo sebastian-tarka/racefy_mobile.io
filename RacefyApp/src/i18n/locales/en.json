@@ -3828,7 +3828,8 @@
     "max": "Max"
   },
   "activityCard": {
-    "viewRoute": "View Route"
+    "viewRoute": "View Route",
+    "mapGenerating": "Generating map…"
   },
   "video": {
     "loadFailed": "Failed to load video"

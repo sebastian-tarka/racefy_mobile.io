@@ -16,6 +16,7 @@ import { mapboxAnalytics } from '../../services/mapboxAnalytics';
 import { useTheme } from '../../hooks/useTheme';
 import { useViewability } from '../../hooks/useViewability';
 import type { GeoJSONLineString, LiveMessagePin } from '../../types/api';
+import { RouteMapPlaceholder } from './RouteMapPlaceholder';
 
 // Lazy load MapboxRouteMap to avoid import errors if @rnmapbox/maps is not installed
 let MapboxRouteMap: any = null;
@@ -29,6 +30,8 @@ interface RoutePreviewProps {
   routePreviewUrl?: string | null;
   routeMapUrl?: string | null;
   routeSvg?: string | null;
+  /** The API is still drawing the map: shown as a placeholder when nothing else can be. */
+  pending?: boolean;
   trackData?: GeoJSONLineString | null;
   activityId?: number;
   height?: number;
@@ -59,6 +62,7 @@ export function RoutePreview({
   routePreviewUrl,
   routeMapUrl,
   routeSvg,
+  pending = false,
   trackData,
   activityId,
   height = 250,
@@ -378,7 +382,9 @@ export function RoutePreview({
     );
   }
 
-  return null;
+  return pending ? (
+    <RouteMapPlaceholder height={height} style={{ backgroundColor: bgColor }} />
+  ) : null;
 }
 
 /**

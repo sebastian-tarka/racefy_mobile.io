@@ -15,6 +15,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { LazyRoutePreview as RoutePreview } from '../map/LeafletMap';
+import { isRouteMapPending } from '../../utils/routeMap';
 import { fixStorageUrl } from '../../config/api';
 import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';
@@ -170,7 +171,9 @@ export function DraftsReminderModal({
     const activityId = item.activity?.id;
     const activity = (activityId != null ? details[activityId] : null) ?? item.activity;
     const loadingDetails = activityId != null && !(activityId in details);
+    const mapPending = isRouteMapPending(activity);
     const hasRoute = !!(
+      mapPending ||
       activity?.route_preview_url ||
       activity?.route_map_url ||
       activity?.route_svg
@@ -204,6 +207,7 @@ export function DraftsReminderModal({
                 routePreviewUrl={fixStorageUrl(activity.route_preview_url)}
                 routeMapUrl={fixStorageUrl(pickRouteMapUrl(activity))}
                 routeSvg={activity.route_svg}
+                pending={mapPending}
                 trackData={undefined}
                 activityId={activity.id}
                 height={168}

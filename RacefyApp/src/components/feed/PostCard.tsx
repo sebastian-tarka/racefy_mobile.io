@@ -6,6 +6,7 @@ import { Card } from '../ui/Card';
 import { Avatar } from '../ui/Avatar';
 import { MediaGallery } from '../media/MediaGallery';
 import { RoutePreview } from '../map/LeafletMap';
+import { isRouteMapPending } from '../../utils/routeMap';
 import { InteractionButton } from '../ui/InteractionButton';
 import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';
@@ -105,7 +106,9 @@ function PostCardBase({
     const activity = post.activity;
 
     // Check if activity has route map or SVG
-    const hasRouteMap = activity.route_preview_url || activity.route_map_url || activity.route_svg;
+    const mapPending = isRouteMapPending(activity);
+    const hasRouteMap =
+      mapPending || activity.route_preview_url || activity.route_map_url || activity.route_svg;
 
     return (
       <TouchableOpacity
@@ -131,6 +134,7 @@ function PostCardBase({
               routePreviewUrl={fixStorageUrl(activity.route_preview_url)}
               routeMapUrl={fixStorageUrl(pickRouteMapUrl(activity))}
               routeSvg={activity.route_svg}
+              pending={mapPending}
               trackData={activity.gps_track?.simplified_track}
               activityId={activity.id}
               height={150}

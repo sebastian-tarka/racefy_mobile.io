@@ -3837,7 +3837,8 @@
     "max": "Máx."
   },
   "activityCard": {
-    "viewRoute": "Ver ruta"
+    "viewRoute": "Ver ruta",
+    "mapGenerating": "Generando el mapa…"
   },
   "video": {
     "loadFailed": "No se pudo cargar el video"

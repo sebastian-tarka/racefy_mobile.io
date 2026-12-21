@@ -28,6 +28,7 @@ import {
   SocialShareModal,
   ErrorState,
 } from '../../components';
+import { isRouteMapPending } from '../../utils/routeMap';
 import { api } from '../../services/api';
 import { logger } from '../../services/logger';
 import { emitRefresh, useRefreshOn } from '../../services/refreshEvents';
@@ -188,7 +189,8 @@ export function PostDetailScreen({ route, navigation }: Props) {
       ? pickRouteMapUrl(gpsTrack)
       : pickRouteMapUrl(activity);
     const routeSvg = gpsTrack?.route_svg || activity.route_svg;
-    const hasRouteMap = routePreviewUrl || routeMapUrl || routeSvg;
+    const mapPending = isRouteMapPending(activity);
+    const hasRouteMap = mapPending || routePreviewUrl || routeMapUrl || routeSvg;
 
     return (
       <TouchableOpacity
@@ -206,6 +208,7 @@ export function PostDetailScreen({ route, navigation }: Props) {
               routePreviewUrl={fixStorageUrl(routePreviewUrl)}
               routeMapUrl={fixStorageUrl(routeMapUrl)}
               routeSvg={routeSvg}
+              pending={mapPending}
               trackData={gpsTrack?.simplified_track}
               activityId={activity.id}
               height={180}

@@ -11,6 +11,8 @@ import { formatTimeAgo } from '../../utils/dateFormat';
 import { formatTotalTime } from '../../utils/formatters';
 import { borderRadius, fontSize, spacing } from '../../theme';
 import type { TeamBoardActivity } from '../../types/api';
+import { isRouteMapPending } from '../../utils/routeMap';
+import { RouteMapPlaceholder } from '../map/RouteMapPlaceholder';
 
 interface TeamActivityRowProps {
   activity: TeamBoardActivity;
@@ -142,6 +144,9 @@ export const TeamActivityRow = React.memo(function TeamActivityRow({
           cachePolicy="memory-disk"
           accessibilityIgnoresInvertColors
         />
+      )}
+      {isRouteMapPending(activity) && (
+        <RouteMapPlaceholder height={PREVIEW_SIZE} compact style={styles.preview} />
       )}
     </TouchableOpacity>
   );
