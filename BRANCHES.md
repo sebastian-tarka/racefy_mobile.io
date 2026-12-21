@@ -9,13 +9,20 @@ zielonym `tsc`.
 Rzeczy prywatne/robocze (surowe analizy, prompty do backendu) zostają w `.notes/`,
 które jest w `.gitignore`. Tu trafia tylko to, co ma widzieć każdy, kto klonuje repo.
 
-Stan na: **2026-12-18**
+Stan na: **2026-12-21**
 
 ---
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
-_Pusto (2026-12-18: `refactor/components-structure` zmergowane — niżej)._
+### `feat/route-map-placeholder` — „Mapa się generuje…” zamiast pustego miejsca po mapie (od 2026-12-21)
+
+Build TestFlight (profil `production`) zbudowany z tej gałęzi, przed mergem.
+
+- [ ] Tuż po zakończeniu aktywności z GPS placeholder widać w feedzie (także ze zdjęciami, jako pierwszy slajd), na karcie posta, na profilu i tablicy drużyny
+- [ ] Po wygenerowaniu mapy i pull-to-refresh placeholder zastępuje mapa
+- [ ] Trening siłowy i aktywność bez GPS wyglądają jak dotąd
+- [ ] Motyw jasny i ciemny: etykieta i plakietka dystansu na placeholderze czytelne
 
 ## Na `main`, ale niezweryfikowane runtime
 
