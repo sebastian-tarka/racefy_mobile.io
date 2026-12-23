@@ -661,15 +661,22 @@ export function WorkoutSessionScreen({ navigation, route }: Props) {
 
             {next ? (
               <TouchableOpacity
+                // Outlined while sets remain: the set's own button is the main
+                // action, moving on early should not compete with it.
                 style={[
                   styles.footerPrimary,
-                  { backgroundColor: currentDone ? colors.primary : colors.textPrimary },
+                  currentDone
+                    ? { backgroundColor: colors.primary }
+                    : [styles.footerSecondary, { borderColor: colors.border }],
                 ]}
                 onPress={() => setCurrentOrder(next.exercise_order)}
                 activeOpacity={0.85}
               >
                 <Text
-                  style={[styles.footerPrimaryText, { color: colors.cardBackground }]}
+                  style={[
+                    styles.footerPrimaryText,
+                    { color: currentDone ? colors.onPrimary : colors.textPrimary },
+                  ]}
                   numberOfLines={1}
                 >
                   {t(
@@ -679,7 +686,11 @@ export function WorkoutSessionScreen({ navigation, route }: Props) {
                     { name: next.exercise?.name ?? '' },
                   )}
                 </Text>
-                <Ionicons name="chevron-forward" size={17} color={colors.cardBackground} />
+                <Ionicons
+                  name="chevron-forward"
+                  size={17}
+                  color={currentDone ? colors.onPrimary : colors.textPrimary}
+                />
               </TouchableOpacity>
             ) : (
               <TouchableOpacity
@@ -918,6 +929,9 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.3,
     shadowRadius: 12,
     elevation: 6,
+  },
+  footerSecondary: {
+    borderWidth: 1,
   },
   footerPrimaryText: {
     fontSize: fontSize.md,

@@ -9,13 +9,22 @@
 import React, { useRef, useEffect, useState, useMemo, useCallback } from 'react';
 import { routeKey, type RouteSource } from '../../utils/routeKey';
 import { routeFeature, settledBoundary } from '../../utils/routeChunks';
-import { View, StyleSheet, ActivityIndicator, Animated, Text } from 'react-native';
+import {
+  View,
+  StyleSheet,
+  ActivityIndicator,
+  Animated,
+  Linking,
+  Text,
+  TouchableOpacity,
+} from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
 import { logger } from '../../services/logger';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import type { GpsPoint, GeoJSONLineString, ImageVariants } from '../../types/api';
-import { fontSize } from '../../theme';
+import { borderRadius, fontSize, spacing } from '../../theme';
 import { Avatar } from '../ui/Avatar';
 
 // Conditional import - only loads if @rnmapbox/maps is installed
@@ -161,9 +170,35 @@ function MapboxLiveMapBase({
     }
   }, [isFollowing, onFollowUserChanged]);
 
+  // Without the permission no position will ever come, so say that instead of
+  // spinning. Re-checked while waiting (never prompts): it is granted or refused
+  // outside this component, by the parent's prompt or in system settings.
+  const [locationDenied, setLocationDenied] = useState(false);
+  const waiting = !currentPosition && !previewLocation;
+
+  useEffect(() => {
+    // A spectator is waiting for the athlete's position, not their own.
+    if (!mapboxAvailable || !waiting || athlete) return;
+    let alive = true;
+    const check = async () => {
+      try {
+        const { status } = await Location.getForegroundPermissionsAsync();
+        if (alive) setLocationDenied(status === 'denied');
+      } catch (error) {
+        logger.debug('gps', 'Location permission check failed', { error });
+      }
+    };
+    check();
+    const timer = setInterval(check, 2000);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+    };
+  }, [mapboxAvailable, waiting, athlete]);
+
   // Fetch current location for preview when currentPosition is null (idle state)
   useEffect(() => {
-    if (!mapboxAvailable) return;
+    if (!mapboxAvailable || locationDenied) return;
     if (!currentPosition && !previewLocation) {
       Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced })
         .then((loc) => {
@@ -180,7 +215,7 @@ function MapboxLiveMapBase({
           logger.warn('gps', 'Failed to get preview location', { error: err?.message });
         });
     }
-  }, [currentPosition, previewLocation, mapboxAvailable]);
+  }, [currentPosition, previewLocation, mapboxAvailable, locationDenied]);
 
   // Use preview location if tracking hasn't started, otherwise use live position
   const displayPosition = currentPosition || previewLocation;
@@ -307,10 +342,33 @@ function MapboxLiveMapBase({
       >
         {/* Full screen, the recording sheet covers the lower half: keep the message above it. */}
         <View style={[styles.loadingOverlay, !height && styles.loadingAboveSheet]}>
-          <ActivityIndicator size="large" color={colors.primary} />
-          <Text style={[styles.loadingText, { color: colors.textMuted }]}>
-            {t('recording.fetchingLocation')}
-          </Text>
+          {locationDenied ? (
+            <>
+              <Ionicons name="location-outline" size={32} color={colors.textMuted} />
+              <Text style={[styles.loadingText, { color: colors.textPrimary }]}>
+                {t('permissions.settings.locationTitle')}
+              </Text>
+              <Text style={[styles.deniedMessage, { color: colors.textMuted }]}>
+                {t('permissions.settings.locationMessage')}
+              </Text>
+              <TouchableOpacity
+                style={[styles.deniedButton, { borderColor: colors.primary }]}
+                onPress={() => Linking.openSettings()}
+                accessibilityRole="button"
+              >
+                <Text style={[styles.deniedButtonText, { color: colors.primary }]}>
+                  {t('permissions.settings.open')}
+                </Text>
+              </TouchableOpacity>
+            </>
+          ) : (
+            <>
+              <ActivityIndicator size="large" color={colors.primary} />
+              <Text style={[styles.loadingText, { color: colors.textMuted }]}>
+                {t('recording.fetchingLocation')}
+              </Text>
+            </>
+          )}
         </View>
       </View>
     );
@@ -630,5 +688,23 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 12,
     fontSize: fontSize.md,
+  },
+  deniedMessage: {
+    marginTop: spacing.xs,
+    paddingHorizontal: spacing.xl,
+    textAlign: 'center',
+    fontSize: fontSize.sm,
+  },
+  deniedButton: {
+    marginTop: spacing.md,
+    minHeight: 44,
+    justifyContent: 'center',
+    paddingHorizontal: spacing.lg,
+    borderWidth: 1,
+    borderRadius: borderRadius.lg,
+  },
+  deniedButtonText: {
+    fontSize: fontSize.md,
+    fontWeight: '600',
   },
 });
