@@ -20,7 +20,8 @@ import {
   Button,
   ActivitySelectionSheet,
   ScreenContainer,
- CoachingHintPanel } from '../../components';
+  CoachingHintPanel,
+} from '../../components';
 import { HintStatusRow } from './components/HintStatusRow';
 import type { RootStackParamList } from '../../navigation/types';
 import type { TrainingWeek, Activity } from '../../types/api';
@@ -271,6 +272,9 @@ export function WeekDetailScreen({ navigation, route }: Props) {
     totalActivities > 0 ? (completedActivities / totalActivities) * 100 : 0;
   const isCompleted = week.status === 'completed';
   const isSkipped = week.status === 'skipped';
+  const doneSessions = new Set(
+    activities.map((a) => (a as unknown as Activity).training_session_order),
+  );
 
   // Use suggested activities if available, otherwise fall back to old activities
   const useSuggestedActivities = suggestedActivities.length > 0;
@@ -453,6 +457,26 @@ export function WeekDetailScreen({ navigation, route }: Props) {
                   </Text>
                 </View>
               )}
+
+              {/* Strength sessions have their own flow, outside the GPS recording. */}
+              {week.status === 'active' &&
+                !doneSessions.has(activity.session_order) &&
+                activity.sport_slug !== 'strength-training' && (
+                  <Button
+                    title={t('training.weekDetail.startSession')}
+                    onPress={() =>
+                      navigation.navigate('Main', {
+                        screen: 'Record',
+                        params: {
+                          preselectedSession: {
+                            weekId: week.id,
+                            sessionOrder: activity.session_order,
+                          },
+                        },
+                      })
+                    }
+                  />
+                )}
             </Card>
           ))}
 

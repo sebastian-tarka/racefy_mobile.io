@@ -32,6 +32,8 @@ export interface ActivityLocationResponse {
 }
 
 export interface Activity {
+  /** Set when the activity was matched to a session of a training week. */
+  training_session_order?: number | null;
   id: number;
   user_id: number;
   post_id: number | null;

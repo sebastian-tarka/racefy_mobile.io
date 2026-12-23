@@ -2362,6 +2362,7 @@
       "planRegeneratedMessage": "Your break was long enough that the old plan would have finished after your race, so it was rebuilt for the time you have left. Your previous weeks are kept as history."
     },
     "weekDetail": {
+      "startSession": "Start",
       "title": "Week {{number}}",
       "progress": "Progress",
       "completed": "completed",

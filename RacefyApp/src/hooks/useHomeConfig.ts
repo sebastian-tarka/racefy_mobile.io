@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback, useMemo, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { api } from '../services/api';
 import type {
@@ -59,6 +60,7 @@ interface UseHomeConfigResult {
 }
 
 export function useHomeConfig(): UseHomeConfigResult {
+  const { i18n } = useTranslation();
   const [config, setConfig] = useState<HomeConfigData | null>(null);
   const [meta, setMeta] = useState<HomeConfigMeta | null>(null);
   const [loading, setLoading] = useState(true);
@@ -126,10 +128,10 @@ export function useHomeConfig(): UseHomeConfigResult {
     }
   }, []); // No dependencies - stable callback
 
-  // Initial load (runs once)
+  // Initial load, and again after a language change: the server writes the cards.
   useEffect(() => {
     fetchConfig();
-  }, [fetchConfig]);
+  }, [fetchConfig, i18n.language]);
 
   // Periodic refresh, foreground only; refreshes at once when the app comes back.
   useForegroundInterval(fetchConfig, REFRESH_INTERVAL);
