@@ -974,6 +974,10 @@
     "strength": {
       "sets": "Serie",
       "skippedSet": "Pominięta seria",
+      "skippedExercises_one": "{{count}} ćwiczenie pominięte",
+      "skippedExercises_few": "{{count}} ćwiczenia pominięte",
+      "skippedExercises_many": "{{count}} ćwiczeń pominiętych",
+      "skippedExercises_other": "{{count}} ćwiczenia pominięte",
       "legendDone": "objętość serii",
       "legendHeavier": "więcej niż ostatnio",
       "legendSkipped": "pominięta",

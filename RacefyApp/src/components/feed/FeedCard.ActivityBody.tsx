@@ -93,12 +93,7 @@ function ActivityStatsBar({ activity }: { activity: Activity }) {
   ];
 
   return (
-    <View
-      style={[
-        actStyles.statsBar,
-        { backgroundColor: colors.cardBackground, borderTopColor: colors.border },
-      ]}
-    >
+    <View style={[actStyles.statsBar, { borderTopColor: colors.border }]}>
       {stats.map((stat, i) => (
         <React.Fragment key={i}>
           {i > 0 && <View style={[actStyles.statsDivider, { backgroundColor: colors.border }]} />}
@@ -475,7 +470,7 @@ export function ActivityBody({
       </View>
 
       {/* Strength session: where a run shows its map */}
-      {strength && <StrengthFeedPanel session={strength} onPress={onActivityPress} />}
+      {strength && <StrengthFeedPanel session={strength} onPress={onActivityPress} inCard />}
 
       {/* Hero visual area — padded with rounded corners to match content */}
       {hasRouteMap && hasMedia ? (

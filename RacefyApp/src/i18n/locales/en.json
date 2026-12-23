@@ -940,6 +940,8 @@
     "strength": {
       "sets": "Sets",
       "skippedSet": "Skipped set",
+      "skippedExercises_one": "{{count}} exercise skipped",
+      "skippedExercises_other": "{{count}} exercises skipped",
       "legendDone": "set volume",
       "legendHeavier": "heavier than last time",
       "legendSkipped": "skipped",

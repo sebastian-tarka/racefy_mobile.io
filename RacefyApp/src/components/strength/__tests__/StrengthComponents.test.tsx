@@ -65,6 +65,16 @@ describe('StrengthFeedPanel', () => {
     ).toBeTruthy();
   });
 
+  it('counts skipped exercises instead of drawing them inside a feed card', () => {
+    render(<StrengthFeedPanel session={makeSession()} inCard />);
+    expect(screen.queryByLabelText(new RegExp(`^${facePulls.name}:`))).toBeNull();
+    expect(screen.getByText('activities.strength.skippedExercises:{"count":1}')).toBeTruthy();
+    // A set skipped within a trained exercise is still shown, so the legend stays.
+    expect(
+      screen.getByText('activities.strength.legendSkipped', { includeHiddenElements: true }),
+    ).toBeTruthy();
+  });
+
   it('opens the activity on press', () => {
     const onPress = jest.fn();
     render(<StrengthFeedPanel session={makeSession()} onPress={onPress} />);

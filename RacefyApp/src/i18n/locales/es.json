@@ -946,6 +946,8 @@
     "strength": {
       "sets": "Series",
       "skippedSet": "Serie omitida",
+      "skippedExercises_one": "{{count}} ejercicio omitido",
+      "skippedExercises_other": "{{count}} ejercicios omitidos",
       "legendDone": "volumen de la serie",
       "legendHeavier": "más peso que la última vez",
       "legendSkipped": "omitida",
