@@ -173,10 +173,12 @@ export function MessagingMixin<TBase extends Constructable<ApiBase>>(Base: TBase
     /**
      * Unregister device from push notifications
      * Called on logout to remove the device token
+     * @param fcmToken - this phone's token; without it the API forgets every device of the account
      */
-    async unregisterDevice(): Promise<Types.DeviceUnregisterResponse> {
+    async unregisterDevice(fcmToken?: string | null): Promise<Types.DeviceUnregisterResponse> {
       return this.request<Types.DeviceUnregisterResponse>('/device/unregister', {
         method: 'POST',
+        body: JSON.stringify(fcmToken ? { fcm_token: fcmToken } : {}),
       });
     }
   };

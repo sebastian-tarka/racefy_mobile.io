@@ -298,7 +298,7 @@ class PushNotificationService {
     }
 
     try {
-      await api.unregisterDevice();
+      await api.unregisterDevice(this.pushToken);
       this.isRegistered = false;
 
       logger.info('general', 'Device unregistered from push notifications');
