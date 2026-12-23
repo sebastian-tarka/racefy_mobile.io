@@ -53,7 +53,7 @@ import { ActivityDetailedStats, ActivityMainStats } from './activity/ActivitySta
 import { ActivityPhotoGallery } from './activity/ActivityPhotoGallery';
 import { ActivityTechnicalInfo } from './activity/ActivityTechnicalInfo';
 import { borderRadius, fontSize, spacing } from '../../theme';
-import { getSportIcon } from '../../utils/sportIcon';
+import { SportWatermark } from '../../components/activity/SportWatermark';
 import { exportGpxAndShare } from '../../utils/gpxExport';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
@@ -411,6 +411,7 @@ export function ActivityDetailScreen({ route, navigation }: Props) {
 
             {/* Header Section: Title + User Info Combined */}
             <View style={[styles.headerSection, { backgroundColor: colors.cardBackground }]}>
+              <SportWatermark sport={activity.sport_type?.name} />
               {/* User Info */}
               {activity.user && (
                 <TouchableOpacity
@@ -438,12 +439,6 @@ export function ActivityDetailScreen({ route, navigation }: Props) {
 
               {/* Title and Sport */}
               <View style={styles.titleRow}>
-                <Ionicons
-                  name={getSportIcon(activity?.sport_type?.name)}
-                  size={24}
-                  color={colors.primary}
-                  style={styles.sportIcon}
-                />
                 <View style={styles.titleContent}>
                   <Text style={[styles.title, { color: colors.textPrimary }]}>
                     {activity.title}
@@ -696,6 +691,7 @@ const styles = StyleSheet.create({
   headerSection: {
     padding: spacing.lg,
     paddingBottom: spacing.md,
+    overflow: 'hidden',
   },
   userRow: {
     flexDirection: 'row',
@@ -718,9 +714,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: spacing.xs,
-  },
-  sportIcon: {
-    marginRight: spacing.xs,
   },
   titleContent: {
     flex: 1,
