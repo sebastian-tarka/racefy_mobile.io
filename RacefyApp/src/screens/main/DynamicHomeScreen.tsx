@@ -317,9 +317,16 @@ export function DynamicHomeScreen({ navigation }: Props) {
           config.primary_cta.label,
         );
       }
+      const planned = todaysSession?.action;
+      const weekId = planned?.payload?.training_week_id;
+      const sessionOrder = planned?.payload?.session_order;
+      if (planned?.type === 'start_planned_training' && weekId && sessionOrder) {
+        navigation.navigate('Record', { preselectedSession: { weekId, sessionOrder } });
+        return;
+      }
       navigation.navigate('Record');
     },
-    [config, navigation],
+    [config, navigation, todaysSession],
   );
 
   const handlePrimaryCtaLongPress = useCallback(() => {
