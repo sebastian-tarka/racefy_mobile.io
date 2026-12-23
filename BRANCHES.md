@@ -15,7 +15,7 @@ Stan na: **2026-12-23**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
-### `feat/type-scale` → `feat/barlow` → `feat/scroll-fade` (od 2026-12-23, tylko lokalnie)
+### `feat/type-scale` → `feat/barlow` → `feat/scroll-fade` (zmergowane 2026-12-23)
 
 Kolejne gałęzie jedna na drugiej: merge `feat/scroll-fade` wnosi wszystkie trzy.
 Większa skala tekstu, krój Barlow (nowy natywny build, `expo-font`), rozmycie
