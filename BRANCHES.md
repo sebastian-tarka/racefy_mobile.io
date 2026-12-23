@@ -15,6 +15,14 @@ Stan na: **2026-12-23**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
+### `fix/ux-small` — pola dotyku, ucięte napisy, status GPS, zaproszenie (od 2026-12-23, tylko lokalnie)
+
+Obejrzane na emulatorze (Android, ciemny motyw, EN).
+
+- [ ] telefon: karty w Aktualnościach nie są za wysokie po powiększeniu przycisków
+- [ ] po polsku: „Trasa porównawcza” i nazwy sportów bez ucięć
+- [ ] iOS: status GPS przed pierwszą pozycją
+
 ## Na `main`, ale niezweryfikowane runtime
 
 Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
