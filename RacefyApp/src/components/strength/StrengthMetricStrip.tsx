@@ -24,7 +24,8 @@ export function StrengthMetricStrip({
         styles.row,
         variant === 'bar' && [
           styles.bar,
-          { backgroundColor: colors.cardBackground, borderTopColor: colors.border },
+          // No fill of its own: the card is the only surface, the line separates.
+          { borderTopColor: colors.border },
         ],
       ]}
     >

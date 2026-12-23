@@ -9,22 +9,38 @@ import { isHeavierThanLastTime, isSkippedExercise } from './strengthSession';
 import { useStrengthFormat } from './useStrengthFormat';
 
 const TILE_HEIGHT = ms(26);
-const TILE_MIN_WIDTH = ms(52);
+// Tiles share the row, so the usual 3–5 sets stay on one line; more wrap.
+const TILE_MIN_WIDTH = ms(38);
+const TILE_MAX_WIDTH = ms(52);
 
 /**
  * One row per exercise, one tile per set — the strength workout's "map" on the
  * feed card. Accent = done, amber = heavier than last time, dashed = skipped.
  * Tiles are visual only: each row reads out as one accessibility label.
+ *
+ * `hideSkipped` (feed) leaves out exercises without a single done set and only
+ * counts them, so the card shows what was trained rather than what was not.
  */
-export function StrengthSetMosaic({ session }: { session: StrengthSessionSummary }) {
+export function StrengthSetMosaic({
+  session,
+  hideSkipped = false,
+}: {
+  session: StrengthSessionSummary;
+  hideSkipped?: boolean;
+}) {
   const { t } = useTranslation();
   const fmt = useStrengthFormat();
   const { colors } = useTheme();
+  const exercises = hideSkipped
+    ? session.exercises.filter((e) => !isSkippedExercise(e))
+    : session.exercises;
+  const hidden = session.exercises.length - exercises.length;
+  const hasDashed = exercises.some((e) => e.sets.some((s) => !s.is_completed));
 
   return (
     <View style={styles.container}>
       <StrengthSectionLabel>{t('activities.strength.sets')}</StrengthSectionLabel>
-      {session.exercises.map((exercise) => {
+      {exercises.map((exercise) => {
         const skipped = isSkippedExercise(exercise);
         const spoken = exercise.sets
           .map((s) => (s.is_completed ? fmt.set(s) : t('activities.strength.skippedSet')))
@@ -56,7 +72,11 @@ export function StrengthSetMosaic({ session }: { session: StrengthSessionSummary
                       },
                     ]}
                   >
-                    <Text style={[styles.tileText, { color: colors.onAccent }]} numberOfLines={1}>
+                    <Text
+                      style={[styles.tileText, { color: colors.onAccent }]}
+                      numberOfLines={1}
+                      adjustsFontSizeToFit
+                    >
                       {fmt.set(set)}
                     </Text>
                   </View>
@@ -71,6 +91,11 @@ export function StrengthSetMosaic({ session }: { session: StrengthSessionSummary
           </View>
         );
       })}
+      {hidden > 0 && (
+        <Text style={[styles.legendText, { color: colors.textMuted }]}>
+          {t('activities.strength.skippedExercises', { count: hidden })}
+        </Text>
+      )}
       <View
         style={styles.legend}
         accessibilityElementsHidden
@@ -78,11 +103,13 @@ export function StrengthSetMosaic({ session }: { session: StrengthSessionSummary
       >
         <LegendItem color={colors.primary} label={t('activities.strength.legendDone')} />
         <LegendItem color={colors.warning} label={t('activities.strength.legendHeavier')} />
-        <LegendItem
-          dashed
-          color={colors.textMuted}
-          label={t('activities.strength.legendSkipped')}
-        />
+        {hasDashed && (
+          <LegendItem
+            dashed
+            color={colors.textMuted}
+            label={t('activities.strength.legendSkipped')}
+          />
+        )}
       </View>
     </View>
   );
@@ -127,14 +154,16 @@ const styles = StyleSheet.create({
   },
   tile: {
     height: TILE_HEIGHT,
+    flexGrow: 1,
+    flexBasis: 0,
     minWidth: TILE_MIN_WIDTH,
-    paddingHorizontal: spacing.xs,
+    maxWidth: TILE_MAX_WIDTH,
+    paddingHorizontal: 2,
     borderRadius: borderRadius.sm,
     alignItems: 'center',
     justifyContent: 'center',
   },
   tileSkipped: {
-    width: TILE_MIN_WIDTH,
     borderWidth: 1.5,
     borderStyle: 'dashed',
   },
