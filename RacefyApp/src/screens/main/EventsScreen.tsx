@@ -184,8 +184,8 @@ export function EventsScreen({ navigation, route }: Props) {
               onPress={() => navigation.navigate('EventForm', {})}
               activeOpacity={0.85}
             >
-              <Ionicons name="add" size={16} color={colors.white} />
-              <Text style={[styles.createButtonText, { color: colors.white }]}>
+              <Ionicons name="add" size={16} color={colors.background} />
+              <Text style={[styles.createButtonText, { color: colors.background }]}>
                 {t('events.create')}
               </Text>
             </TouchableOpacity>
@@ -235,7 +235,8 @@ export function EventsScreen({ navigation, route }: Props) {
                   style={[
                     styles.filterText,
                     {
-                      color: activeFilter === filter.value ? colors.white : colors.textSecondary,
+                      color:
+                        activeFilter === filter.value ? colors.background : colors.textSecondary,
                     },
                   ]}
                 >

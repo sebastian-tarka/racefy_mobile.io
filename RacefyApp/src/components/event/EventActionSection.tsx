@@ -133,9 +133,13 @@ function RegistrationActions(props: EventActionSectionProps & { stage: Stage }) 
     event.entry_fee == null || event.entry_fee === 0
       ? t('eventDetail.free', 'Free')
       : `$${event.entry_fee}`;
-  const registerLabel = isAuthenticated
-    ? `${t('eventDetail.register', 'Register')} · ${feeLabel}`
-    : t('eventDetail.signInToRegister', 'Sign in to register');
+  // A disabled "Register" says nothing: the button carries the reason instead.
+  const blocked = isAuthenticated && !canRegister;
+  const registerLabel = !isAuthenticated
+    ? t('eventDetail.signInToRegister', 'Sign in to register')
+    : blocked
+      ? props.registrationClosedMessage
+      : `${t('eventDetail.register', 'Register')} · ${feeLabel}`;
 
   return (
     <View>
@@ -160,7 +164,15 @@ function RegistrationActions(props: EventActionSectionProps & { stage: Stage }) 
           {isRegistering ? (
             <ActivityIndicator color={colors.onPrimary} />
           ) : (
-            <Text style={[styles.registerText, { color: colors.onPrimary }]}>{registerLabel}</Text>
+            <Text
+              style={[
+                styles.registerText,
+                { color: blocked ? colors.textSecondary : colors.onPrimary },
+              ]}
+              numberOfLines={2}
+            >
+              {registerLabel}
+            </Text>
           )}
         </TouchableOpacity>
         <WatchButton {...props} />

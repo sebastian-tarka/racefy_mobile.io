@@ -96,7 +96,7 @@ export function EventInvitationScreen({ navigation, route }: Props) {
         )
       ) : (
         <ScrollView contentContainerStyle={styles.content}>
-          <Card>
+          <Card style={styles.card}>
             {event.cover_image_url && (
               <Image source={{ uri: event.cover_image_url }} style={styles.cover} />
             )}
@@ -163,6 +163,7 @@ const styles = StyleSheet.create({
   cover: { width: '100%', aspectRatio: 16 / 9, marginBottom: spacing.md },
   title: { fontSize: fontSize.xl, fontWeight: '700', marginBottom: spacing.sm },
   line: { fontSize: fontSize.md, marginBottom: spacing.xs },
-  actions: { gap: spacing.sm },
+  card: { marginBottom: spacing.md },
+  actions: { gap: spacing.sm, marginTop: spacing.sm },
   status: { fontSize: fontSize.md, textAlign: 'center', marginBottom: spacing.sm },
 });

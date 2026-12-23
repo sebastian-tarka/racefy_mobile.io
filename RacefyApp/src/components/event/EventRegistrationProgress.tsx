@@ -80,9 +80,12 @@ export function EventRegistrationProgress({ event }: { event: Event }) {
                 defaultValue: `${taken} of ${max} spots`,
               })}
             </Text>
-            <Text style={[styles.spotsLeft, { color: colors.primary }]}>
-              {t('eventDetail.spotsLeft', { count: left ?? 0, defaultValue: `${left} left` })}
-            </Text>
+            {/* Free spots nobody can take any more are noise. */}
+            {isOpen && (
+              <Text style={[styles.spotsLeft, { color: colors.primary }]}>
+                {t('eventDetail.spotsLeft', { count: left ?? 0, defaultValue: `${left} left` })}
+              </Text>
+            )}
           </View>
           <View style={[styles.track, { backgroundColor: colors.borderLight }]}>
             <View style={[styles.fill, { width: `${pct}%`, backgroundColor: colors.primary }]} />

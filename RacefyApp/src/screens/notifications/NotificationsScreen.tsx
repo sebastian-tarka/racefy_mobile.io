@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   View,
   Text,
@@ -33,29 +33,39 @@ export function NotificationsScreen({ navigation }: Props) {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-  const [page, setPage] = useState(1);
-  const [hasMore, setHasMore] = useState(true);
   const [markingAllAsRead, setMarkingAllAsRead] = useState(false);
+  // The server's count: the loaded pages are only part of the list.
+  const [unreadCount, setUnreadCount] = useState(0);
+  // Refs, not state: the list asks for more while still empty, before a re-render could tell it
+  // that the first page is already on its way — that appended page 1 to itself.
+  const loadingRef = useRef(false);
+  const requestRef = useRef(0);
+  const nextPageRef = useRef(1);
+  const hasMoreRef = useRef(false);
 
   const loadNotifications = useCallback(
     async (refresh = false) => {
-      if (loading && !refresh) return;
+      if (!refresh && (loadingRef.current || !hasMoreRef.current)) return;
 
+      const request = ++requestRef.current;
+      const currentPage = refresh ? 1 : nextPageRef.current;
+      loadingRef.current = true;
       setLoading(true);
-      const currentPage = refresh ? 1 : page;
 
       try {
         const response = await api.getNotifications(currentPage, 20);
+        // A refresh started in the meantime; this page belongs to the old list.
+        if (request !== requestRef.current) return;
 
-        if (refresh) {
-          setNotifications(response.data);
-          setPage(2);
-        } else {
-          setNotifications((prev) => [...prev, ...response.data]);
-          setPage(currentPage + 1);
-        }
-
-        setHasMore(response.meta.current_page < response.meta.last_page);
+        setNotifications((prev) => {
+          if (refresh) return response.data;
+          // A notification that arrived between two pages shifts one item onto the next.
+          const seen = new Set(prev.map((n) => n.id));
+          return [...prev, ...response.data.filter((n) => !seen.has(n.id))];
+        });
+        nextPageRef.current = currentPage + 1;
+        hasMoreRef.current = response.meta.current_page < response.meta.last_page;
+        setUnreadCount(response.meta.unread_count);
         logger.info('navigation', 'Loaded notifications', {
           page: currentPage,
           count: response.data.length,
@@ -65,11 +75,14 @@ export function NotificationsScreen({ navigation }: Props) {
         logger.error('navigation', 'Failed to load notifications', { error });
         Alert.alert(t('common.error'), t('notifications.loadError'));
       } finally {
-        setLoading(false);
-        setRefreshing(false);
+        if (request === requestRef.current) {
+          loadingRef.current = false;
+          setLoading(false);
+          setRefreshing(false);
+        }
       }
     },
-    [loading, page, t],
+    [t],
   );
 
   useEffect(() => {
@@ -83,10 +96,8 @@ export function NotificationsScreen({ navigation }: Props) {
   }, [loadNotifications, refreshUnreadCount]);
 
   const handleLoadMore = useCallback(() => {
-    if (hasMore && !loading) {
-      loadNotifications(false);
-    }
-  }, [hasMore, loading, loadNotifications]);
+    loadNotifications(false);
+  }, [loadNotifications]);
 
   /**
    * Open whatever a notification points at.
@@ -164,6 +175,7 @@ export function NotificationsScreen({ navigation }: Props) {
         try {
           await markAsRead(notification.id);
           // Update local state
+          setUnreadCount((count) => Math.max(0, count - 1));
           setNotifications((prev) =>
             prev.map((n) =>
               n.id === notification.id ? { ...n, read_at: new Date().toISOString() } : n,
@@ -203,6 +215,7 @@ export function NotificationsScreen({ navigation }: Props) {
             setNotifications((prev) =>
               prev.map((n) => ({ ...n, read_at: n.read_at || new Date().toISOString() })),
             );
+            setUnreadCount(0);
             refreshUnreadCount();
             // Emit refresh event so badge updates immediately
             emitRefresh('notifications');
@@ -217,8 +230,6 @@ export function NotificationsScreen({ navigation }: Props) {
       },
     ]);
   }, [t, refreshUnreadCount]);
-
-  const unreadCount = notifications.filter((n) => !n.read_at).length;
 
   return (
     <ScreenContainer>
@@ -298,16 +309,21 @@ const styles = StyleSheet.create({
   unreadText: {
     fontSize: fontSize.md,
     fontWeight: '500',
+    marginRight: spacing.sm,
   },
   markAllButton: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
+    // The Polish label is longer than the space left of the count.
+    flexShrink: 1,
   },
   markAllText: {
     fontSize: fontSize.md,
     fontWeight: '600',
     marginLeft: 4,
+    flexShrink: 1,
+    textAlign: 'right',
   },
   listContent: {
     padding: spacing.md,

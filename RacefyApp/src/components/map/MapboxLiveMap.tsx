@@ -12,6 +12,7 @@ import { routeFeature, settledBoundary } from '../../utils/routeChunks';
 import { View, StyleSheet, ActivityIndicator, Animated, Text } from 'react-native';
 import * as Location from 'expo-location';
 import { logger } from '../../services/logger';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import type { GpsPoint, GeoJSONLineString, ImageVariants } from '../../types/api';
 import { fontSize } from '../../theme';
@@ -121,6 +122,7 @@ function MapboxLiveMapBase({
   athlete = null,
 }: MapboxLiveMapProps) {
   const { colors, isDark } = useTheme();
+  const { t } = useTranslation();
   const cameraRef = useRef<any>(null);
   const mapReadyRef = useRef(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -303,10 +305,11 @@ function MapboxLiveMapBase({
           { backgroundColor: colors.cardBackground },
         ]}
       >
-        <View style={styles.loadingOverlay}>
+        {/* Full screen, the recording sheet covers the lower half: keep the message above it. */}
+        <View style={[styles.loadingOverlay, !height && styles.loadingAboveSheet]}>
           <ActivityIndicator size="large" color={colors.primary} />
           <Text style={[styles.loadingText, { color: colors.textMuted }]}>
-            Getting your location...
+            {t('recording.fetchingLocation')}
           </Text>
         </View>
       </View>
@@ -328,6 +331,8 @@ function MapboxLiveMapBase({
         logoEnabled={false}
         attributionEnabled={false}
         compassEnabled={false}
+        // Mapbox draws it in feet by default, whatever the app's units are.
+        scaleBarEnabled={false}
         onDidFinishLoadingMap={onMapReadyInternal}
         onTouchStart={handleUserInteraction}
       >
@@ -618,6 +623,9 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  loadingAboveSheet: {
+    paddingBottom: '45%',
   },
   loadingText: {
     marginTop: 12,

@@ -97,7 +97,7 @@ export class ApiBase {
    * - Adds Authorization, Accept, Accept-Language, X-Timezone headers
    * - Appends Xdebug trigger when enabled
    * - Parses JSON response and throws on error
-   * - Deduplicates concurrent GET requests (same endpoint → shared Promise)
+   * - Deduplicates concurrent GET requests (same endpoint and language → shared Promise)
    */
   async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
     const method = options.method || 'GET';
@@ -105,16 +105,19 @@ export class ApiBase {
     // Deduplicate concurrent GET requests — if the same endpoint is already in-flight,
     // return the existing Promise instead of issuing a second network call.
     if (method === 'GET') {
-      const existing = this.inflightRequests.get(endpoint);
+      // The language is part of the key: at startup the saved language is applied while the first
+      // requests are still out, and the refetch must not be handed the English answer.
+      const key = `${getCurrentLanguage()} ${endpoint}`;
+      const existing = this.inflightRequests.get(key);
       if (existing) {
         logger.debug('api', `Deduplicating GET ${endpoint}`);
         return existing as Promise<T>;
       }
       const promise = this.doRequest<T>(endpoint, options);
-      this.inflightRequests.set(endpoint, promise);
+      this.inflightRequests.set(key, promise);
       // `.finally()` returns a new promise that rejects along with `promise`;
       // swallow it here - the caller handles the rejection of `promise` itself.
-      promise.finally(() => this.inflightRequests.delete(endpoint)).catch(() => {});
+      promise.finally(() => this.inflightRequests.delete(key)).catch(() => {});
       return promise;
     }
 

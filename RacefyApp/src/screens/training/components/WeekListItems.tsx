@@ -27,7 +27,7 @@ export const WeekTile = React.memo(function WeekTile({
       : week.status === 'skipped'
         ? colors.textMuted
         : isCurrent
-          ? colors.white
+          ? colors.background
           : 'transparent';
 
   return (

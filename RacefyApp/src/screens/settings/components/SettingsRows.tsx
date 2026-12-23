@@ -205,24 +205,31 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     borderBottomWidth: 1,
   },
+  // Label and value share the row and wrap; with a zero-basis label a long value ran over it.
   rowLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    flex: 1,
+    flexGrow: 1,
+    flexShrink: 1,
+    marginRight: spacing.sm,
   },
   rowIcon: {
     marginRight: spacing.md,
   },
   rowLabel: {
     fontSize: fontSize.md,
+    flexShrink: 1,
   },
   rowRight: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
+    flexShrink: 1,
   },
   rowValue: {
     fontSize: fontSize.md,
+    flexShrink: 1,
+    textAlign: 'right',
   },
   notificationRow: {
     paddingVertical: spacing.md,

@@ -109,7 +109,7 @@ export function BadgeSheet({ reward, onClose }: Props) {
                     onPress={onClose}
                     activeOpacity={0.85}
                   >
-                    <Text style={[styles.closeText, { color: colors.white }]}>
+                    <Text style={[styles.closeText, { color: colors.background }]}>
                       {t('common.close')}
                     </Text>
                   </TouchableOpacity>
