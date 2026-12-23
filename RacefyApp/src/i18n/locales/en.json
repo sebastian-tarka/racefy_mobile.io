@@ -1027,6 +1027,8 @@
     }
   },
   "recording": {
+    "myRoutes": "My routes",
+    "noSavedRoutes": "You don't have any saved routes yet",
     "title": "Record Activity",
     "selectSport": "Select Sport",
     "audioCoach": "Audio Coach",
@@ -3169,6 +3171,8 @@
     }
   },
   "routes": {
+    "openLibrary": "Library →",
+    "selectRoute": "Select Route",
     "title": "Routes",
     "subtitle": "Plan and discover running & cycling routes",
     "noRoutes": "No routes found",

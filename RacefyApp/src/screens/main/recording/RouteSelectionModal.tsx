@@ -94,7 +94,7 @@ export function RouteSelectionModal({
             <View style={styles.listHeader}>
               <View style={styles.sectionRow}>
                 <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>
-                  {t('recording.myRoutes', 'My routes')} ({myRoutes.length})
+                  {t('recording.myRoutes')} ({myRoutes.length})
                 </Text>
                 <TouchableOpacity
                   onPress={() => {
@@ -103,7 +103,7 @@ export function RouteSelectionModal({
                   }}
                 >
                   <Text style={[styles.libraryLink, { color: colors.primary }]}>
-                    {t('routes.openLibrary', 'Library →')}
+                    {t('routes.openLibrary')}
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -116,7 +116,7 @@ export function RouteSelectionModal({
                   ]}
                 >
                   <Text style={[styles.emptyText, { color: colors.textMuted }]}>
-                    {t('recording.noSavedRoutes', "You don't have any saved routes yet")}
+                    {t('recording.noSavedRoutes')}
                   </Text>
                 </View>
               )}

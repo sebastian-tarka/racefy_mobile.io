@@ -1033,6 +1033,8 @@
     }
   },
   "recording": {
+    "myRoutes": "Mis rutas",
+    "noSavedRoutes": "Todavía no tienes rutas guardadas",
     "title": "Grabar actividad",
     "selectSport": "Seleccionar deporte",
     "audioCoach": "Entrenador de audio",
@@ -3177,6 +3179,8 @@
     }
   },
   "routes": {
+    "openLibrary": "Biblioteca →",
+    "selectRoute": "Seleccionar ruta",
     "title": "Rutas",
     "subtitle": "Planifica y descubre rutas para correr y ciclismo",
     "noRoutes": "No se encontraron rutas",

@@ -1063,6 +1063,8 @@
     }
   },
   "recording": {
+    "myRoutes": "Moje trasy",
+    "noSavedRoutes": "Nie masz jeszcze zapisanych tras",
     "title": "Zapisz aktywność",
     "selectSport": "Wybierz sport",
     "audioCoach": "Trener głosowy",
@@ -3219,6 +3221,8 @@
     }
   },
   "routes": {
+    "openLibrary": "Biblioteka →",
+    "selectRoute": "Wybierz trasę",
     "title": "Trasy",
     "subtitle": "Planuj i odkrywaj trasy biegowe i rowerowe",
     "noRoutes": "Nie znaleziono tras",
