@@ -15,7 +15,13 @@ Stan na: **2026-12-23**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
-_Pusto (2026-12-23: `feat/route-map-placeholder` zmergowane — niżej)._
+### `fix/notification-tap-routes` — tapnięcie w powiadomienie prowadzi na ekran (od 2026-12-23)
+
+W API gałąź o tej samej nazwie (ustawienia domyślne `activity_report_ready`, link wzmianki w komentarzu pod aktywnością).
+
+- [ ] Tapnięcie w push (apka w tle i ubita) i na liście: drużyna, odpowiedź na zgłoszenie, koniec okresu próbnego (Paywall), przypomnienie o treningu, nagroda (ekran Nagrody)
+- [ ] Wyścigi, moderacja i zaproszenie wymagające akceptacji organizatora otwierają listę powiadomień bez błędu
+- [ ] Po wdrożeniu API: push o gotowym raporcie AI przychodzi i otwiera raport
 
 ## Na `main`, ale niezweryfikowane runtime
 
