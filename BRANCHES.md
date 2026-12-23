@@ -24,7 +24,12 @@ Para do API `feat/multi-device-push` (tabela `user_devices`, migracja). Najpierw
 - [ ] wylogowanie i logowanie na inne konto → nie przychodzą powiadomienia poprzedniego
 - [ ] po zmianie hasła telefon, na którym ją zmieniono, dalej dostaje powiadomienia (bez restartu); drugi przestaje
 
-### `feat/start-from-plan` — „Start” z planu na dziś ustawia sport i cel (od 2026-12-23, tylko lokalnie)
+## Na `main`, ale niezweryfikowane runtime
+
+Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
+i nigdy nie zostały obejrzane na urządzeniu.
+
+### `feat/start-from-plan` — „Start” z planu na dziś ustawia sport i cel (zmergowane 2026-12-23)
 
 Na emulatorze (Android): po zimnym starcie i przy drugim wejściu bieg + cel 9 km.
 
@@ -32,15 +37,10 @@ Na emulatorze (Android): po zimnym starcie i przy drugim wejściu bieg + cel 9 k
 - [ ] po nagraniu aktywność przypina się do sesji, a karta pokazuje następną
 - [ ] przypięte wydarzenie nie jest nadpisywane przez plan
 
-## Na `main`, ale niezweryfikowane runtime
-
-Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
-i nigdy nie zostały obejrzane na urządzeniu.
-
 ### `fix/ux-audit` — poprawki z przeglądu UX (zmergowane 2026-12-23)
 
 Sprawdzone częściowo na emulatorze (Android). Para w API: `fix/goal-notification-units`
-(kwoty w powiadomieniach o celach), niezależna — kolejność dowolna.
+(kwoty w powiadomieniach o celach), na `main` API, czeka na deploy.
 
 - [ ] ciemny i jasny motyw: Wydarzenia (Utwórz, filtry), arkusz odznaki, bieżący tydzień planu
 - [ ] powiadomienia: przewinięcie do kolejnej strony bez duplikatów, licznik zgodny z serwerem
