@@ -169,7 +169,7 @@ export function WorkoutScheduleScreen({ navigation, route }: Props) {
       return true;
     }
     // 409s without a reason, and 429s, are already phrased by the server.
-    Alert.alert('', error?.message || t('common.error'));
+    Alert.alert('', getErrorMessage(error, t('common.error')));
     return false;
   };
 

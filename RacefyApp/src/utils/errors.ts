@@ -1,3 +1,4 @@
+import i18n from 'i18next';
 import type { ApiError } from '../types/api';
 
 /**
@@ -20,7 +21,10 @@ export function isApiError(error: unknown): error is ApiErrorBody {
 export function getErrorMessage(error: unknown, fallback = ''): string {
   if (typeof error === 'string') return error || fallback;
   if (typeof error === 'object' && error !== null) {
+    // fetch's own messages are untranslated and mean nothing to a person.
+    if (isTimeoutError(error)) return i18n.t('network.timeout');
     const message = (error as { message?: unknown }).message;
+    if (message === 'Network request failed') return i18n.t('network.requestFailed');
     if (typeof message === 'string' && message) return message;
   }
   return fallback;

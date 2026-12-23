@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { DependencyList, Dispatch, SetStateAction } from 'react';
 import { logger } from '../services/logger';
 import type { LogCategory } from '../services/logger';
+import { getErrorMessage } from '../utils/errors';
 
 /**
  * Generic single-resource fetch hook. Replaces the repeated
@@ -100,7 +101,7 @@ export function useFetch<T>(
     } catch (err) {
       if (!isMountedRef.current || requestId !== requestIdRef.current) return;
       logger.error(logCategory, 'useFetch request failed', { error: err });
-      setError(err instanceof Error ? err.message || errorMessage : errorMessage);
+      setError(err instanceof Error ? getErrorMessage(err, errorMessage) : errorMessage);
       onErrorRef.current?.(err);
     } finally {
       if (isMountedRef.current && requestId === requestIdRef.current) {

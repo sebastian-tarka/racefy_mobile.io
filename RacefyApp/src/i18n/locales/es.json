@@ -308,7 +308,9 @@
   },
   "network": {
     "offline": "Sin conexión a internet",
-    "backOnline": "Conexión restablecida"
+    "backOnline": "Conexión restablecida",
+    "requestFailed": "No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.",
+    "timeout": "El servidor tardó demasiado en responder. Inténtalo de nuevo."
   },
   "feed": {
     "title": "Feed",
@@ -761,9 +763,7 @@
     "eventFull": "Este evento está lleno",
     "registrationClosed": "La inscripción ha cerrado",
     "registrationNotAvailable": "Inscripción no disponible",
-    "registrationSuccess": "¡Te has inscrito en este evento!",
     "registrationFailed": "Error al inscribirse en el evento",
-    "cancelSuccess": "Tu inscripción ha sido cancelada.",
     "cancelFailed": "Error al cancelar la inscripción",
     "startActivity": "Iniciar actividad",
     "deleteEvent": "Eliminar evento",

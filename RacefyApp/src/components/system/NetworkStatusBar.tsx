@@ -8,6 +8,8 @@ import { useTheme } from '../../hooks/useTheme';
 import { msFont } from '../../theme';
 
 const ONLINE_DISMISS_DELAY = 2500;
+// The bar lies over the screen header, so it announces the outage and leaves.
+const OFFLINE_DISMISS_DELAY = 4000;
 const BAR_CONTENT_HEIGHT = 32;
 
 export function NetworkStatusBar() {
@@ -49,9 +51,15 @@ export function NetworkStatusBar() {
         setIsOnline(false);
         setVisible(true);
         slideIn();
+        dismissTimer.current = setTimeout(() => {
+          slideOut(() => setVisible(false));
+        }, OFFLINE_DISMISS_DELAY);
       } else if (online && wasOfflineRef.current) {
         wasOfflineRef.current = false;
         setIsOnline(true);
+        if (dismissTimer.current) clearTimeout(dismissTimer.current);
+        setVisible(true);
+        slideIn();
         dismissTimer.current = setTimeout(() => {
           slideOut(() => setVisible(false));
         }, ONLINE_DISMISS_DELAY);
@@ -72,6 +80,7 @@ export function NetworkStatusBar() {
 
   return (
     <Animated.View
+      pointerEvents="none"
       style={[
         styles.container,
         {

@@ -5,6 +5,7 @@ import { api } from '../services/api';
 import { emitRefresh, useRefreshOn } from '../services/refreshEvents';
 import type { Event, EventRegistration, Activity, LeaderboardEntry } from '../types/api';
 import { SHORT_DATE_TIME, formatIntlDateTime } from '../utils/dateFormat';
+import { getErrorMessage } from '../utils/errors';
 
 interface UseEventDetailParams {
   eventId: number;
@@ -153,9 +154,8 @@ export function useEventDetail({
           : null,
       );
       fetchEvent();
-      Alert.alert(t('common.success'), t('eventDetail.registrationSuccess'));
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : t('eventDetail.registrationFailed');
+      const message = getErrorMessage(err, t('eventDetail.registrationFailed'));
       Alert.alert(t('common.error'), message);
     } finally {
       setIsRegistering(false);
@@ -184,9 +184,8 @@ export function useEventDetail({
                 : null,
             );
             fetchEvent();
-            Alert.alert(t('common.success'), t('eventDetail.cancelSuccess'));
           } catch (err: unknown) {
-            const message = err instanceof Error ? err.message : t('eventDetail.cancelFailed');
+            const message = getErrorMessage(err, t('eventDetail.cancelFailed'));
             Alert.alert(t('common.error'), message);
           } finally {
             setIsRegistering(false);

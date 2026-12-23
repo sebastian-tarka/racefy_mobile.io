@@ -10,7 +10,6 @@ import {
   Loading,
   EmptyState,
   SegmentedControl,
-
   SummaryCard,
   ComparisonCard,
   StreakCard,
@@ -20,7 +19,8 @@ import {
   WeatherCard,
   RoutesCard,
   LockedInsightCard,
-  WeeklyVolumeCard} from '../../components';
+  WeeklyVolumeCard,
+} from '../../components';
 import { useTheme } from '../../hooks/useTheme';
 import { api } from '../../services/api';
 import { logger } from '../../services/logger';
@@ -28,6 +28,7 @@ import { spacing, fontSize } from '../../theme';
 import type { RootStackParamList } from '../../navigation/types';
 import type { InsightsRangeKey, InsightsResponse, LockedSection } from '../../types/insights';
 import { formatIntlDate } from '../../utils/dateFormat';
+import { getErrorMessage } from '../../utils/errors';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Insights'>;
 
@@ -59,7 +60,7 @@ export function InsightsScreen({ navigation }: Props) {
         setData(response.data);
         setError(null);
       } catch (err: unknown) {
-        const message = err instanceof Error ? err.message : t('common.error');
+        const message = getErrorMessage(err, t('common.error'));
         logger.error('api', 'Failed to load insights', { error: err });
         setError(message);
       } finally {

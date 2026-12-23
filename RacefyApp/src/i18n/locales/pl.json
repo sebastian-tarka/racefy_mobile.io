@@ -320,7 +320,9 @@
   },
   "network": {
     "offline": "Brak połączenia z internetem",
-    "backOnline": "Połączono ponownie"
+    "backOnline": "Połączono ponownie",
+    "requestFailed": "Nie udało się połączyć z serwerem. Sprawdź połączenie i spróbuj ponownie.",
+    "timeout": "Serwer zbyt długo nie odpowiada. Spróbuj ponownie."
   },
   "feed": {
     "title": "Aktualności",
@@ -790,9 +792,7 @@
     "registrationClosed": "Rejestracja została zamknięta",
     "joinOngoing": "Wydarzenie trwa — możesz jeszcze dołączyć",
     "registrationNotAvailable": "Rejestracja niedostępna",
-    "registrationSuccess": "Zostałeś zarejestrowany na to wydarzenie!",
     "registrationFailed": "Nie udało się zarejestrować na wydarzenie",
-    "cancelSuccess": "Twoja rejestracja została anulowana.",
     "cancelFailed": "Nie udało się anulować rejestracji",
     "startActivity": "Rozpocznij aktywność",
     "deleteEvent": "Usuń wydarzenie",

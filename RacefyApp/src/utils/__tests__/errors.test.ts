@@ -1,3 +1,4 @@
+import i18n from 'i18next';
 import { getErrorMessage, getErrorStatus, isApiError, isTimeoutError } from '../errors';
 
 describe('errors', () => {
@@ -25,6 +26,18 @@ describe('errors', () => {
     expect(getErrorMessage(new Error('offline'))).toBe('offline');
     expect(getErrorMessage(apiError)).toBe('Forbidden');
     expect(getErrorMessage('boom')).toBe('boom');
+  });
+
+  it("translates fetch's own offline and timeout messages", async () => {
+    await i18n.init({
+      lng: 'en',
+      resources: {
+        en: { translation: { network: { requestFailed: 'No server', timeout: 'Slow' } } },
+      },
+    });
+
+    expect(getErrorMessage(new TypeError('Network request failed'))).toBe('No server');
+    expect(getErrorMessage({ message: 'Aborted' })).toBe('Slow');
   });
 
   it('falls back when there is no usable message', () => {

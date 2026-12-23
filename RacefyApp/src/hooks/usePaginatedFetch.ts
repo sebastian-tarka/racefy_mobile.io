@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { DependencyList, Dispatch, SetStateAction } from 'react';
 import { logger } from '../services/logger';
 import type { LogCategory } from '../services/logger';
+import { getErrorMessage } from '../utils/errors';
 
 /**
  * Minimal page shape the hook needs. A Laravel `PaginatedResponse<T>` satisfies
@@ -149,7 +150,7 @@ export function usePaginatedFetch<T>(
         logger.error(logCategory, 'usePaginatedFetch request failed', { err, targetPage });
         setError(
           err instanceof Error
-            ? err.message || (errorMessage ?? 'Failed to load data')
+            ? getErrorMessage(err, errorMessage ?? 'Failed to load data')
             : (errorMessage ?? 'Failed to load data'),
         );
       } finally {
