@@ -35,8 +35,9 @@ Plan: `RacefyApp/docs/REDESIGN_PLAN.md`. Zrobione kroki 0 (ikony sportu), 1 (dol
       ostatniej aktywności i motywacji (wcale)
 - [ ] karta aktywności: prawdziwy bieg i jazda z trasą i zdjęciami (na emulatorze tylko
       przykładowe posty), iOS
-- [ ] szczegóły aktywności: własna aktywność z trasą (opcje nad mapą), konto darmowe (jeden
-      teaser), tętno i ponad 10 odcinków na prawdziwych danych, klawiatura przy komentarzach, iOS
+- [ ] szczegóły aktywności: prawdziwa własna aktywność z trasą, tętno i ponad 10 odcinków
+      z prawdziwych danych (na emulatorze tylko podstawione), prawdziwe konto darmowe, pole
+      komentarza nad pełną klawiaturą (emulator ma pływającą), iOS
 - [ ] dolne menu: nagrywanie, pauza i siłowy (pierścień, glify), redukcja ruchu, jasny motyw, iOS
 
 ### `feat/type-scale` → `feat/barlow` → `feat/scroll-fade` (zmergowane 2026-12-23)
