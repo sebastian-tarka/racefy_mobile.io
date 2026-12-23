@@ -700,6 +700,24 @@
       "hint": "Las fechas de arriba son la hora local de esta zona (donde se celebra el evento; si es en línea, la tuya). Los participantes las verán en su propia hora."
     }
   },
+  "eventInvitation": {
+    "title": "Invitación",
+    "organizer": "Organiza: {{name}}",
+    "needsApproval": "Este evento no es público. Podrás verlo cuando el organizador acepte tu solicitud.",
+    "askToJoin": "Solicitar unirme",
+    "openEvent": "Abrir evento",
+    "unavailable": "Esta invitación no está disponible.",
+    "loadFailed": "No se pudo cargar la invitación.",
+    "status": {
+      "requested": "Solicitud enviada. Esperando al organizador.",
+      "approved": "Solicitud aceptada. Te inscribiremos cuando se abra la inscripción.",
+      "accepted": "Tienes la inscripción hecha.",
+      "declined": "Invitación rechazada.",
+      "rejected": "El organizador no aceptó tu solicitud.",
+      "expired": "La invitación ha caducado.",
+      "revoked": "La invitación fue retirada."
+    }
+  },
   "eventDetail": {
     "title": "Detalles del evento",
     "loading": "Cargando evento...",

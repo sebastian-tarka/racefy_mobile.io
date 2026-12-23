@@ -25,6 +25,7 @@ type NotificationTarget =
   | { screen: 'ActivityDetail'; params: { activityId: number } }
   | { screen: 'LiveSpectator'; params: { activityId: number } }
   | { screen: 'EventDetail'; params: { eventId: number } }
+  | { screen: 'EventInvitation'; params: { invitationId: number } }
   | { screen: 'Chat'; params: { conversationId: number } }
   | { screen: 'ConversationsList' }
   | { screen: 'GoalDetail'; params: { goalId: number } }
@@ -129,9 +130,11 @@ function targetFromUrl(url: string): NotificationTarget | null {
 
   if (url === '/pricing') return { screen: 'Paywall' };
   if (url === '/profile/prizes') return { screen: 'Rewards' };
-  // An invitation awaiting the organiser's approval: the event itself is still
-  // hidden from the invitee, and the app has no invitation preview screen.
-  if (url.startsWith('/event-invitations/')) return { screen: 'Notifications' };
+  // Awaiting the organiser's approval: the event itself is still hidden from the invitee.
+  const invitation = url.match(/^\/event-invitations\/(\d+)/);
+  if (invitation) {
+    return { screen: 'EventInvitation', params: { invitationId: Number(invitation[1]) } };
+  }
 
   return null;
 }

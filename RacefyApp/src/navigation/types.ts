@@ -28,6 +28,7 @@ export type RootStackParamList = {
   LegalDocuments: { documentType?: LegalDocumentType };
   PostDetail: { postId: number; focusComments?: boolean };
   EventDetail: { eventId: number };
+  EventInvitation: { invitationId: number };
   ActivityDetail: { activityId: number };
   ActivityShare: {
     activityId: number;

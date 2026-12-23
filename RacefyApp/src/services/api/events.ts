@@ -42,6 +42,26 @@ export function EventsMixin<TBase extends Constructable<ApiBase>>(Base: TBase) {
       return response.data;
     }
 
+    async getEventInvitation(id: number): Promise<Types.EventInvitation> {
+      const response = await this.request<Types.ApiResponse<Types.EventInvitation>>(
+        `/event-invitations/${id}`,
+      );
+      return response.data;
+    }
+
+    /** A direct invitation signs up; one needing approval becomes a join request. */
+    async acceptEventInvitation(id: number): Promise<Types.EventInvitation> {
+      const response = await this.request<Types.ApiResponse<Types.EventInvitation>>(
+        `/event-invitations/${id}/accept`,
+        { method: 'POST' },
+      );
+      return response.data;
+    }
+
+    async declineEventInvitation(id: number): Promise<void> {
+      await this.request(`/event-invitations/${id}/decline`, { method: 'POST' });
+    }
+
     async getEventRankingModes(): Promise<Types.RankingModeOption[]> {
       const response =
         await this.request<Types.ApiResponse<Types.RankingModeOption[]>>('/events/ranking-modes');

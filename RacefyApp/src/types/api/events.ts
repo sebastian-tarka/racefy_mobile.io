@@ -722,3 +722,32 @@ export interface ApplyEventCoverResponse {
   cover_ai_generated: boolean;
   accent_color: string | null;
 }
+
+export type EventInvitationStatus =
+  | 'pending'
+  | 'requested'
+  | 'approved'
+  | 'accepted'
+  | 'declined'
+  | 'rejected'
+  | 'expired'
+  | 'revoked';
+
+/**
+ * An invitation as its invitee sees it. `event` is a preview that is readable even
+ * when the event itself is hidden from them — never the place or the description.
+ */
+export interface EventInvitation {
+  id: number;
+  kind: 'direct' | 'needs_approval';
+  status: EventInvitationStatus;
+  event: {
+    id: number;
+    title: string | null;
+    cover_image_url: string | null;
+    starts_at: string | null;
+    ends_at: string | null;
+    sport_type: { id: number; name: string; slug: string } | null;
+    organizer: { id: number; name: string; username: string; avatar: string | null } | null;
+  };
+}

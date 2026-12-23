@@ -694,6 +694,24 @@
     },
     "create": "Create"
   },
+  "eventInvitation": {
+    "title": "Invitation",
+    "organizer": "Organised by {{name}}",
+    "needsApproval": "This event is not public. The organiser has to accept your request before you can see it.",
+    "askToJoin": "Ask to join",
+    "openEvent": "Open event",
+    "unavailable": "This invitation is not available.",
+    "loadFailed": "Couldn't load the invitation.",
+    "status": {
+      "requested": "Request sent. Waiting for the organiser.",
+      "approved": "Approved. You will be signed up when registration opens.",
+      "accepted": "You are signed up.",
+      "declined": "Invitation declined.",
+      "rejected": "The organiser did not accept your request.",
+      "expired": "This invitation has expired.",
+      "revoked": "This invitation was withdrawn."
+    }
+  },
   "eventDetail": {
     "title": "Event Details",
     "loading": "Loading event...",
