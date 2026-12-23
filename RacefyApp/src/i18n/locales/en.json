@@ -712,6 +712,17 @@
       "revoked": "This invitation was withdrawn."
     }
   },
+  "race": {
+    "title": "Race",
+    "register": "Sign up",
+    "interested": "I'm interested",
+    "notInterested": "Remove from my races",
+    "website": "Race website",
+    "youAreRegistered": "You are registered for this race.",
+    "cancelled": "This edition has been cancelled.",
+    "unavailable": "This race is not available.",
+    "loadFailed": "Couldn't load the race."
+  },
   "eventDetail": {
     "title": "Event Details",
     "loading": "Loading event...",

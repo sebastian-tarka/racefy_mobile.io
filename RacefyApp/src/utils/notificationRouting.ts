@@ -15,6 +15,7 @@ interface NotificationRouteData {
   commentable_id?: number | string;
   actor_username?: string;
   team_slug?: string;
+  race_edition_id?: number | string;
   feedback_id?: number | string;
 }
 
@@ -26,6 +27,7 @@ type NotificationTarget =
   | { screen: 'LiveSpectator'; params: { activityId: number } }
   | { screen: 'EventDetail'; params: { eventId: number } }
   | { screen: 'EventInvitation'; params: { invitationId: number } }
+  | { screen: 'RaceDetail'; params: { slug: string; editionId?: number } }
   | { screen: 'Chat'; params: { conversationId: number } }
   | { screen: 'ConversationsList' }
   | { screen: 'GoalDetail'; params: { goalId: number } }
@@ -75,6 +77,15 @@ export function resolveNotificationTarget({ type, url, data }: Input): Notificat
   }
   if (type === 'weekly_summary') {
     return { screen: 'Main', params: { screen: 'Profile', params: { initialTab: 'stats' } } };
+  }
+
+  // A race link names the race; which edition changed is only in the payload.
+  const race = url?.match(/^\/races\/([\w-]+)/);
+  if (race) {
+    return {
+      screen: 'RaceDetail',
+      params: { slug: race[1], editionId: pushId(d.race_edition_id) },
+    };
   }
 
   // ── 2. The URL the backend sent ────────────────────────────────────────
@@ -240,8 +251,8 @@ function targetFromType(
     case 'prize_won':
       return { screen: 'Rewards' };
 
-    // The app has no screen for races or moderation: the list at least shows
-    // what the push said.
+    // Several suggested races (`/races`) and moderation have no screen: the list
+    // at least shows what the push said.
     case 'race_updates':
     case 'race_suggestions':
     case 'moderation':

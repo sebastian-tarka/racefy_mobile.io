@@ -17,6 +17,7 @@ import { ReportsMixin } from './reports';
 import { GoalsMixin } from './goals';
 import { LiveMixin } from './live';
 import { WorkoutsMixin } from './workouts';
+import { RacesMixin } from './races';
 
 class ApiService extends WorkoutsMixin(
   LiveMixin(
@@ -32,7 +33,9 @@ class ApiService extends WorkoutsMixin(
                       ActivitiesMixin(
                         EventsMixin(
                           UsersMixin(
-                            TrainingMixin(MessagingMixin(SubscriptionMixin(MiscMixin(ApiBase)))),
+                            TrainingMixin(
+                              MessagingMixin(SubscriptionMixin(RacesMixin(MiscMixin(ApiBase)))),
+                            ),
                           ),
                         ),
                       ),

@@ -59,6 +59,7 @@ export interface NotificationData {
   commentable_id?: number;
   team_slug?: string;
   feedback_id?: number;
+  race_edition_id?: number;
   // Training week feedback fields
   week_id?: number;
   week_number?: number;

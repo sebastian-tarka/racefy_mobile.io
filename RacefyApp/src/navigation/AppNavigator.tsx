@@ -78,6 +78,7 @@ import { ConsentModalScreen, LegalDocumentsScreen } from '../screens/legal';
 import { ImpersonateUserScreen } from '../screens/admin/ImpersonateUserScreen';
 import { NotificationsScreen } from '../screens/notifications';
 import { EventInvitationScreen } from '../screens/events/EventInvitationScreen';
+import { RaceDetailScreen } from '../screens/races/RaceDetailScreen';
 import { LandingScreen } from '../screens/landing';
 import { LeaderboardScreen, PointHistoryScreen } from '../screens/leaderboard';
 import { RewardsScreen } from '../screens/rewards/RewardsScreen';
@@ -641,6 +642,7 @@ export function AppNavigator() {
               <RootStack.Screen name="Notifications" component={NotificationsScreen} />
               <RootStack.Screen name="LegalDocuments" component={LegalDocumentsScreen} />
               <RootStack.Screen name="EventInvitation" component={EventInvitationScreen} />
+              <RootStack.Screen name="RaceDetail" component={RaceDetailScreen} />
               <RootStack.Screen name="Leaderboard" component={LeaderboardScreen} />
               <RootStack.Screen name="PointHistory" component={PointHistoryScreen} />
               <RootStack.Screen name="Rewards" component={RewardsScreen} />

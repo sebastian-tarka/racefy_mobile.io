@@ -718,6 +718,17 @@
       "revoked": "La invitación fue retirada."
     }
   },
+  "race": {
+    "title": "Carrera",
+    "register": "Inscribirme",
+    "interested": "Me interesa",
+    "notInterested": "Quitar de mis carreras",
+    "website": "Web de la carrera",
+    "youAreRegistered": "Tienes la inscripción en esta carrera.",
+    "cancelled": "Esta edición se ha cancelado.",
+    "unavailable": "Esta carrera no está disponible.",
+    "loadFailed": "No se pudo cargar la carrera."
+  },
   "eventDetail": {
     "title": "Detalles del evento",
     "loading": "Cargando evento...",

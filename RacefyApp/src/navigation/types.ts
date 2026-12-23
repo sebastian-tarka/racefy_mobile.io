@@ -29,6 +29,7 @@ export type RootStackParamList = {
   PostDetail: { postId: number; focusComments?: boolean };
   EventDetail: { eventId: number };
   EventInvitation: { invitationId: number };
+  RaceDetail: { slug: string; editionId?: number };
   ActivityDetail: { activityId: number };
   ActivityShare: {
     activityId: number;

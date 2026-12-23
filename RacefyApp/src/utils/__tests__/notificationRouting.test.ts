@@ -131,7 +131,12 @@ describe('resolveNotificationTarget', () => {
         { screen: 'EventInvitation', params: { invitationId: 4 } },
       ],
       // No screen for these in the app: the list at least shows what the push said.
-      ['race_updates', '/races/bieg-rzeznika', {}, { screen: 'Notifications' }],
+      [
+        'race_updates',
+        '/races/bieg-rzeznika',
+        { race_edition_id: '5' },
+        { screen: 'RaceDetail', params: { slug: 'bieg-rzeznika', editionId: 5 } },
+      ],
       ['race_suggestions', '/races', {}, { screen: 'Notifications' }],
       ['prize_won', '/profile/prizes', {}, { screen: 'Rewards' }],
       ['moderation', '/admin/reports/3', {}, { screen: 'Notifications' }],
