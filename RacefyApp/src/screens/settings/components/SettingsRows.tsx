@@ -211,7 +211,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     flexGrow: 1,
-    flexShrink: 1,
+    flexShrink: 0,
+    maxWidth: '60%',
     marginRight: spacing.sm,
   },
   rowIcon: {

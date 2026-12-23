@@ -56,11 +56,7 @@ function LiveEventCardBase({ event, onPress, onBoostComplete }: LiveEventCardPro
             />
           ) : (
             <View style={[styles.iconPlaceholder, { backgroundColor: colors.primaryLight + '20' }]}>
-              <Ionicons
-                name={getSportIcon(event.sport_type?.name)}
-                size={48}
-                color={colors.primary}
-              />
+              <Ionicons name={getSportIcon(event.sport_type)} size={48} color={colors.primary} />
             </View>
           )}
         </View>

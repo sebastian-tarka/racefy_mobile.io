@@ -1,5 +1,12 @@
 import React from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import {
+  ActivityIndicator,
+  PixelRatio,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -7,7 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../../hooks/useTheme';
 import { getSportTile, hasSportTile } from '../../../config/sportTiles';
-import { borderRadius, fontSize, msFont, spacing } from '../../../theme';
+import { borderRadius, fontSize, msFont, spacing, FONT_CAP } from '../../../theme';
 import type {
   Event,
   GeoJSONLineString,
@@ -815,7 +822,8 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.md,
   },
   sportChip: {
-    width: 78,
+    // Grows with the system font, so a sport name is not split mid-word.
+    width: Math.round(78 * Math.min(PixelRatio.getFontScale(), FONT_CAP.text)),
     paddingVertical: spacing.sm + 1,
     paddingHorizontal: spacing.xs + 2,
     borderRadius: borderRadius.xl,

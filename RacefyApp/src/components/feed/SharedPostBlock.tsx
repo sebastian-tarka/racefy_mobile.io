@@ -98,7 +98,7 @@ export function SharedPostBlock({ sharedPost, onPress, onUserPress }: SharedPost
       {sharedPost.activity && (
         <View style={[styles.activityRow, { borderTopColor: colors.borderLight }]}>
           <Ionicons
-            name={getSportIcon(sharedPost.activity.sport_type?.name)}
+            name={getSportIcon(sharedPost.activity.sport_type)}
             size={14}
             color={colors.textSecondary}
           />

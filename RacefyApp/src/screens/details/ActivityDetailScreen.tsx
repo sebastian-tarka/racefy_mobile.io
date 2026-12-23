@@ -404,7 +404,7 @@ export function ActivityDetailScreen({ route, navigation }: Props) {
 
             {/* Header Section: Title + User Info Combined */}
             <View style={[styles.headerSection, { backgroundColor: colors.cardBackground }]}>
-              <SportWatermark sport={activity.sport_type?.name} />
+              <SportWatermark sport={activity.sport_type?.slug || activity.sport_type?.name} />
               {/* User Info */}
               {activity.user && (
                 <TouchableOpacity

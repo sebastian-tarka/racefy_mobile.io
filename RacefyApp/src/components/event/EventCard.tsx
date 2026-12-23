@@ -77,11 +77,7 @@ function EventCardBase({ event, onPress }: EventCardProps) {
               {event.post?.title || t('eventDetail.untitled')}
             </Text>
             <View style={styles.metaRow}>
-              <Ionicons
-                name={getSportIcon(event.sport_type?.name)}
-                size={13}
-                color={colors.primary}
-              />
+              <Ionicons name={getSportIcon(event.sport_type)} size={13} color={colors.primary} />
               <Text style={[styles.meta, { color: colors.textSecondary }]} numberOfLines={1}>
                 {meta}
               </Text>

@@ -74,7 +74,7 @@ function RouteCardBase({ route, sport, onPress, onLongPress }: RouteCardProps) {
               </>
             ) : (
               <>
-                <Ionicons name={getSportIcon(routeSport?.name)} size={28} color={colors.primary} />
+                <Ionicons name={getSportIcon(routeSport)} size={28} color={colors.primary} />
                 <Text style={[styles.profileBadge, { color: colors.primary }]}>{profileLabel}</Text>
               </>
             )}

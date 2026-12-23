@@ -448,11 +448,7 @@ export function ActivityBody({
         {/* Compact tag pills row */}
         <View style={actStyles.tagRow}>
           <View style={[actStyles.sportBadge, { backgroundColor: colors.primary + '15' }]}>
-            <Ionicons
-              name={getSportIcon(activity.sport_type?.name)}
-              size={14}
-              color={colors.primary}
-            />
+            <Ionicons name={getSportIcon(activity.sport_type)} size={14} color={colors.primary} />
             <Text style={[actStyles.sportBadgeText, { color: colors.primary }]}>
               {activity.sport_type?.name || t('sports.other')}
             </Text>

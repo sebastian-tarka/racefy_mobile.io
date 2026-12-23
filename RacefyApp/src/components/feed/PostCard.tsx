@@ -150,11 +150,7 @@ function PostCardBase({
 
         <View style={styles.activityHeader}>
           <View style={[styles.sportBadge, { backgroundColor: colors.primary + '20' }]}>
-            <Ionicons
-              name={getSportIcon(activity.sport_type?.name)}
-              size={18}
-              color={colors.primary}
-            />
+            <Ionicons name={getSportIcon(activity.sport_type)} size={18} color={colors.primary} />
           </View>
           <View style={styles.activityTitleContainer}>
             <Text style={[styles.activityTitle, { color: colors.textPrimary }]} numberOfLines={1}>

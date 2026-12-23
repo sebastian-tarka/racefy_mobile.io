@@ -18,7 +18,7 @@ type IconName = keyof typeof Ionicons.glyphMap;
 function iconFor(sport: { name: string; icon: string }): IconName {
   return sport.icon && sport.icon in Ionicons.glyphMap
     ? (sport.icon as IconName)
-    : getSportIcon(sport.name);
+    : getSportIcon(sport);
 }
 
 interface Props {

@@ -122,12 +122,11 @@ export function RewardsScreen({ navigation }: Props) {
           </View>
 
           {!isEmpty && (
-            <HorizontalFade>
+            <HorizontalFade style={styles.filtersScroll}>
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
                 contentContainerStyle={styles.filters}
-                style={styles.filtersScroll}
               >
                 {FILTERS.map((id) => (
                   <FilterChip

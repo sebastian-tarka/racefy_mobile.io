@@ -54,11 +54,7 @@ function FeaturedEventCardBase({ event, onPress, onRegister }: FeaturedEventCard
             />
           ) : (
             <View style={[styles.placeholder, { backgroundColor: colors.primaryLight + '20' }]}>
-              <Ionicons
-                name={getSportIcon(event.sport_type?.name)}
-                size={56}
-                color={colors.primary}
-              />
+              <Ionicons name={getSportIcon(event.sport_type)} size={56} color={colors.primary} />
             </View>
           )}
           <LinearGradient

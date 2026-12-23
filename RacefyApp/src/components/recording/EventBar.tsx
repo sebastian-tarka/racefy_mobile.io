@@ -52,7 +52,7 @@ export function EventBar({
         <View style={[styles.iconSm, { backgroundColor: colors.cardBackground }]}>
           <Ionicons name="calendar-outline" size={15} color={colors.textMuted} />
         </View>
-        <Text style={[styles.mutedText, { color: colors.textSecondary }]} numberOfLines={1}>
+        <Text style={[styles.mutedText, { color: colors.textSecondary }]} numberOfLines={2}>
           {t('eventPin.noEvents')}
         </Text>
         {onBrowse && (

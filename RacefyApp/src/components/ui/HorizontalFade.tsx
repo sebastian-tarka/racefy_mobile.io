@@ -4,8 +4,10 @@ import {
   type NativeScrollEvent,
   type NativeSyntheticEvent,
   type ScrollViewProps,
+  type StyleProp,
   StyleSheet,
   View,
+  type ViewStyle,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../../hooks/useTheme';
@@ -23,9 +25,12 @@ const SLACK = 2;
 export function HorizontalFade({
   children,
   color,
+  style,
 }: {
   children: React.ReactElement<ScrollViewProps>;
   color?: string;
+  /** Margins of the list belong here, so the fades stay on its real edges. */
+  style?: StyleProp<ViewStyle>;
 }) {
   const { colors } = useTheme();
   const solid = color ?? colors.background;
@@ -43,7 +48,7 @@ export function HorizontalFade({
   const { onScroll, onLayout, onContentSizeChange } = children.props;
 
   return (
-    <View>
+    <View style={style}>
       {React.cloneElement(children, {
         scrollEventThrottle: 16,
         onScroll: (e: NativeSyntheticEvent<NativeScrollEvent>) => {

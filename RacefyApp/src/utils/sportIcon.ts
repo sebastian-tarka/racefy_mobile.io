@@ -1,14 +1,18 @@
 import { Ionicons } from '@expo/vector-icons';
 
 /**
- * Returns an Ionicons outline icon name for a given sport type name.
- * Used in EventCard, EventDetailScreen, etc.
+ * Returns an Ionicons outline icon name for a sport type.
+ *
+ * Pass the sport type itself: the match is on English words, so it has to read
+ * the slug — `name` is translated by the API ("Trening siłowy" matched nothing).
  */
-export function getSportIcon(sportName?: string): keyof typeof Ionicons.glyphMap {
-  const name = sportName?.toLowerCase() || '';
+export function getSportIcon(
+  sport?: string | { slug?: string; name?: string } | null,
+): keyof typeof Ionicons.glyphMap {
+  const name = (typeof sport === 'string' ? sport : sport?.slug || sport?.name || '').toLowerCase();
 
-  if (name.includes('run') || name.includes('jog')) return 'walk-outline';
-  if (name.includes('cycling') || name.includes('bike')) return 'bicycle-outline';
+  if (name.includes('run') || name.includes('jog') || name.includes('walk')) return 'walk-outline';
+  if (name.includes('cycling') || name.includes('bik')) return 'bicycle-outline';
   if (name.includes('swim')) return 'water-outline';
   if (
     name.includes('gym') ||

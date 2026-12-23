@@ -318,7 +318,8 @@ const TAB_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
 const styles = StyleSheet.create({
   tabLabel: {
     fontFamily: fontFamily.base,
-    fontSize: msFont(11),
+    // Cap 1: five labels share the width, and larger ones only get truncated.
+    fontSize: msFont(11, 1),
     fontWeight: '600',
   },
 });
