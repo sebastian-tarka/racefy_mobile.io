@@ -187,7 +187,7 @@ export function ConsentModalScreen() {
               <View style={styles.docInfo}>
                 <Text style={[styles.docTitle, { color: colors.textPrimary }]}>
                   {getDocumentTitle(doc.type, t)}
-                  {doc.is_required && (
+                  {!!doc.is_required && (
                     <Text style={[styles.required, { color: colors.error }]}> *</Text>
                   )}
                 </Text>

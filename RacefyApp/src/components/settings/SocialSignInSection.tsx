@@ -47,11 +47,11 @@ export function SocialSignInSection() {
     try {
       await googleSignIn();
     } catch (error) {
-      logger.error('auth', 'Google Sign-In error', { error });
       if (getErrorCode(error) === statusCodes.SIGN_IN_CANCELLED) {
         // User cancelled - no alert needed
         return;
       }
+      logger.error('auth', 'Google Sign-In error', { error });
       const message = getErrorMessage(error) || t('auth.googleSignInFailedMessage');
       Alert.alert(t('auth.googleSignInFailed'), message);
     } finally {
@@ -64,10 +64,10 @@ export function SocialSignInSection() {
     try {
       await appleSignIn();
     } catch (error) {
-      logger.error('auth', 'Apple Sign-In error', { error });
       if (getErrorCode(error) === APPLE_SIGN_IN_CANCELLED) {
         return;
       }
+      logger.error('auth', 'Apple Sign-In error', { error });
       const message = getErrorMessage(error) || t('auth.appleSignInFailedMessage');
       Alert.alert(t('auth.appleSignInFailed'), message);
     } finally {

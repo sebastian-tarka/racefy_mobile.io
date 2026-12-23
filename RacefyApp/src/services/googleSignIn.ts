@@ -45,7 +45,8 @@ export function configureGoogleSignIn(): void {
 
 /**
  * Perform Google Sign-In and return the ID token.
- * Throws if sign-in fails or is cancelled.
+ * Throws if sign-in fails or is cancelled; a cancellation carries
+ * `code: statusCodes.SIGN_IN_CANCELLED` so callers can stay silent.
  */
 export async function signInWithGoogle(): Promise<string> {
   if (!isNativeAvailable) {
@@ -58,6 +59,13 @@ export async function signInWithGoogle(): Promise<string> {
 
   await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
   const response = await GoogleSignin.signIn();
+
+  // Since v13 a dismissed account picker resolves instead of throwing.
+  if (response.type === 'cancelled') {
+    throw Object.assign(new Error('Google Sign-In cancelled'), {
+      code: nativeStatusCodes.SIGN_IN_CANCELLED,
+    });
+  }
 
   const idToken = response.data?.idToken;
   if (!idToken) {

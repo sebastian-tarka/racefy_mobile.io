@@ -25,6 +25,9 @@ export function ResetPasswordScreen({ route, navigation }: Props) {
   const [isDone, setIsDone] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  const clearError = (field: string) =>
+    setErrors((current) => (current[field] ? { ...current, [field]: '' } : current));
+
   const validate = () => {
     const next: Record<string, string> = {};
     if (!password) next.password = t('auth.validation.passwordRequired');
@@ -105,7 +108,10 @@ export function ResetPasswordScreen({ route, navigation }: Props) {
                   label={t('auth.newPassword')}
                   placeholder={t('auth.createPasswordPlaceholder')}
                   value={password}
-                  onChangeText={setPassword}
+                  onChangeText={(value) => {
+                    setPassword(value);
+                    clearError('password');
+                  }}
                   secureTextEntry
                   autoComplete="password-new"
                   leftIcon="lock-closed-outline"
@@ -116,7 +122,10 @@ export function ResetPasswordScreen({ route, navigation }: Props) {
                   label={t('auth.confirmPassword')}
                   placeholder={t('auth.confirmPasswordPlaceholder')}
                   value={passwordConfirmation}
-                  onChangeText={setPasswordConfirmation}
+                  onChangeText={(value) => {
+                    setPasswordConfirmation(value);
+                    clearError('passwordConfirmation');
+                  }}
                   secureTextEntry
                   autoComplete="password-new"
                   leftIcon="lock-closed-outline"
@@ -133,7 +142,7 @@ export function ResetPasswordScreen({ route, navigation }: Props) {
 
                 <Button
                   title={t('auth.backToLogin')}
-                  onPress={() => navigation.navigate('Login')}
+                  onPress={() => navigation.popTo('Login')}
                   variant="ghost"
                   fullWidth
                 />

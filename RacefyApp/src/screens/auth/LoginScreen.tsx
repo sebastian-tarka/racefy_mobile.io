@@ -11,6 +11,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { AuthStackParamList, RootStackParamList } from '../../navigation/types';
 import type { CompositeScreenProps } from '@react-navigation/native';
 import { getErrorMessage } from '../../utils/errors';
+import { AuthBackButton } from './AuthBackButton';
 
 type Props = CompositeScreenProps<
   NativeStackScreenProps<AuthStackParamList, 'Login'>,
@@ -28,6 +29,9 @@ export function LoginScreen({ navigation }: Props) {
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const clearError = (field: string) =>
+    setErrors((current) => (current[field] ? { ...current, [field]: '' } : current));
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
@@ -66,6 +70,7 @@ export function LoginScreen({ navigation }: Props) {
 
   return (
     <ScreenContainer>
+      <AuthBackButton />
       <KeyboardAvoidingView behavior="padding" style={styles.keyboardView}>
         <ScrollView
           contentContainerStyle={styles.scrollContent}
@@ -90,7 +95,10 @@ export function LoginScreen({ navigation }: Props) {
               label={t('auth.email')}
               placeholder={t('auth.emailPlaceholder')}
               value={email}
-              onChangeText={setEmail}
+              onChangeText={(value) => {
+                setEmail(value);
+                clearError('email');
+              }}
               keyboardType="email-address"
               autoCapitalize="none"
               autoComplete="email"
@@ -102,7 +110,10 @@ export function LoginScreen({ navigation }: Props) {
               label={t('auth.password')}
               placeholder={t('auth.passwordPlaceholder')}
               value={password}
-              onChangeText={setPassword}
+              onChangeText={(value) => {
+                setPassword(value);
+                clearError('password');
+              }}
               secureTextEntry
               autoComplete="password"
               leftIcon="lock-closed-outline"

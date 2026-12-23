@@ -9,7 +9,8 @@ import { spacing, fontSize } from '../../theme';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { AuthStackParamList, RootStackParamList } from '../../navigation/types';
 import type { CompositeScreenProps } from '@react-navigation/native';
-import { getErrorMessage } from '../../utils/errors';
+import { getErrorMessage, isApiError } from '../../utils/errors';
+import { AuthBackButton } from './AuthBackButton';
 
 type Props = CompositeScreenProps<
   NativeStackScreenProps<AuthStackParamList, 'Register'>,
@@ -26,6 +27,9 @@ export function RegisterScreen({ navigation }: Props) {
   const [passwordConfirmation, setPasswordConfirmation] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const clearError = (field: string) =>
+    setErrors((current) => (current[field] ? { ...current, [field]: '' } : current));
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
@@ -70,6 +74,12 @@ export function RegisterScreen({ navigation }: Props) {
         password_confirmation: passwordConfirmation,
       });
     } catch (error) {
+      // "Email already taken" and friends belong under the field, not in a dialog.
+      const fieldErrors = isApiError(error) ? error.errors : undefined;
+      if (fieldErrors && (fieldErrors.name || fieldErrors.email || fieldErrors.password)) {
+        setErrors(fieldErrors as unknown as Record<string, string>);
+        return;
+      }
       const message = getErrorMessage(error) || t('auth.registerFailedMessage');
       Alert.alert(t('auth.registerFailed'), message);
     } finally {
@@ -79,6 +89,7 @@ export function RegisterScreen({ navigation }: Props) {
 
   return (
     <ScreenContainer>
+      <AuthBackButton />
       <KeyboardAvoidingView behavior="padding" style={styles.keyboardView}>
         <ScrollView
           contentContainerStyle={styles.scrollContent}
@@ -105,7 +116,10 @@ export function RegisterScreen({ navigation }: Props) {
               label={t('auth.name')}
               placeholder={t('auth.namePlaceholder')}
               value={name}
-              onChangeText={setName}
+              onChangeText={(value) => {
+                setName(value);
+                clearError('name');
+              }}
               autoCapitalize="words"
               autoComplete="name"
               leftIcon="person-outline"
@@ -116,7 +130,10 @@ export function RegisterScreen({ navigation }: Props) {
               label={t('auth.email')}
               placeholder={t('auth.emailPlaceholder')}
               value={email}
-              onChangeText={setEmail}
+              onChangeText={(value) => {
+                setEmail(value);
+                clearError('email');
+              }}
               keyboardType="email-address"
               autoCapitalize="none"
               autoComplete="email"
@@ -128,7 +145,10 @@ export function RegisterScreen({ navigation }: Props) {
               label={t('auth.password')}
               placeholder={t('auth.createPasswordPlaceholder')}
               value={password}
-              onChangeText={setPassword}
+              onChangeText={(value) => {
+                setPassword(value);
+                clearError('password');
+              }}
               secureTextEntry
               autoComplete="password-new"
               leftIcon="lock-closed-outline"
@@ -139,7 +159,10 @@ export function RegisterScreen({ navigation }: Props) {
               label={t('auth.confirmPassword')}
               placeholder={t('auth.confirmPasswordPlaceholder')}
               value={passwordConfirmation}
-              onChangeText={setPasswordConfirmation}
+              onChangeText={(value) => {
+                setPasswordConfirmation(value);
+                clearError('passwordConfirmation');
+              }}
               secureTextEntry
               autoComplete="password-new"
               leftIcon="lock-closed-outline"
@@ -160,7 +183,7 @@ export function RegisterScreen({ navigation }: Props) {
               <Text style={[styles.footerText, { color: colors.textSecondary }]}>
                 {t('auth.haveAccount')}{' '}
               </Text>
-              <TouchableOpacity onPress={() => navigation.goBack()}>
+              <TouchableOpacity onPress={() => navigation.popTo('Login')}>
                 <Text style={[styles.footerLink, { color: colors.primary }]}>
                   {t('auth.signIn')}
                 </Text>

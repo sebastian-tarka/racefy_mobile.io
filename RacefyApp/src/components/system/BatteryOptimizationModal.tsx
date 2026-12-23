@@ -20,17 +20,18 @@ const STEPS = [
 export function BatteryOptimizationModal() {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, requiresConsent } = useAuth();
   const insets = useSafeAreaInsets();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (!isAuthenticated || Platform.OS !== 'android') return;
+    // Never on top of the consent screen a new account lands on.
+    if (!isAuthenticated || requiresConsent || Platform.OS !== 'android') return;
 
     AsyncStorage.getItem(STORAGE_KEY).then((value) => {
       if (!value) setVisible(true);
     });
-  }, [isAuthenticated]);
+  }, [isAuthenticated, requiresConsent]);
 
   const dismiss = async () => {
     await AsyncStorage.setItem(STORAGE_KEY, '1');
@@ -42,7 +43,7 @@ export function BatteryOptimizationModal() {
     Linking.openSettings();
   };
 
-  if (!visible) return null;
+  if (!visible || requiresConsent) return null;
 
   return (
     <Modal
