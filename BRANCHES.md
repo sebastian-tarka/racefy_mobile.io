@@ -15,7 +15,14 @@ Stan na: **2026-12-23**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
-_Pusto (2026-12-23: powiadomienia, zaproszenie, zawody i App Links zmergowane — niżej)._
+### `fix/push-per-device` — wylogowanie usuwa tylko ten telefon (od 2026-12-23)
+
+Para do API `feat/multi-device-push` (tabela `user_devices`, migracja). Najpierw deploy API; aplikacja działa też ze starym API (pole jest ignorowane).
+
+- [ ] dwa telefony na jednym koncie → powiadomienie dochodzi na oba
+- [ ] wylogowanie na jednym → drugi dalej dostaje
+- [ ] wylogowanie i logowanie na inne konto → nie przychodzą powiadomienia poprzedniego
+- [ ] po zmianie hasła i ponownym uruchomieniu aplikacji powiadomienia wracają
 
 ## Na `main`, ale niezweryfikowane runtime
 
