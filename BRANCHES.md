@@ -15,6 +15,18 @@ Stan na: **2026-12-23**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
+### `feat/type-scale` → `feat/barlow` → `feat/scroll-fade` (od 2026-12-23, tylko lokalnie)
+
+Kolejne gałęzie jedna na drugiej: merge `feat/scroll-fade` wnosi wszystkie trzy.
+Większa skala tekstu, krój Barlow (nowy natywny build, `expo-font`), rozmycie
+na końcach poziomych list, podpisy wykresu trendu. Na emulatorze (Android, EN,
+ciemny motyw) oglądane tylko Home, Feed i Profil.
+
+- [ ] PL i ES oraz powiększona czcionka systemowa: ucięte lub złamane napisy
+- [ ] iOS: Barlow i jego grubości (tylko z nowego builda)
+- [ ] nagrywanie aktywności, sesja siłowa, formularze, ustawienia
+- [ ] rozmycie: jasny motyw i listy poza profilem
+
 ## Na `main`, ale niezweryfikowane runtime
 
 Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
