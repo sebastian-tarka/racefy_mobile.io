@@ -15,6 +15,22 @@ Stan na: **2026-12-23**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
+### `feat/live-pusher` — Pusher w transmisjach na żywo i czacie (2026-12-23)
+
+Razem z gałęzią API `feat/racefy-pusher`. Domyślnie wyłączone; bez kluczy aplikacja odpytuje.
+Nie sprawdzone z prawdziwym Pusherem ani na urządzeniu.
+
+- [ ] osobna aplikacja Pusher dla Racefy, klucze w `.env` stage’a, `BROADCAST_CONNECTION=pusher`
+- [ ] czat na dwóch kontach: nowa wiadomość pojawia się od razu; po trybie samolotowym wraca
+- [ ] Admin → Realtime → Pusher: kibic widzi pozycję i wiadomości; po wyłączeniu wraca odpytywanie
+- [ ] polityka prywatności wymienia Pushera (przed produkcją)
+
+### `feat/redesign` — nowy wygląd ekran po ekranie (w trakcie)
+
+Plan: `RacefyApp/docs/REDESIGN_PLAN.md`. Zrobiony krok 0 (ikony sportu).
+
+- [ ] nowe ikony sportu na emulatorze (feed, wydarzenia, nagrywanie, GPX)
+
 ### `feat/type-scale` → `feat/barlow` → `feat/scroll-fade` (zmergowane 2026-12-23)
 
 Kolejne gałęzie jedna na drugiej: merge `feat/scroll-fade` wnosi wszystkie trzy.
