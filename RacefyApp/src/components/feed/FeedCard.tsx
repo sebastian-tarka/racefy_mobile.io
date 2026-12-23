@@ -18,9 +18,17 @@ import {
   getTypeColors,
 } from './FeedCard.utils';
 import { useTheme } from '../../hooks/useTheme';
-import { spacing } from '../../theme';
+import { borderRadius } from '../../theme';
+import { LinearGradient } from 'expo-linear-gradient';
 
-const ACCENT_WIDTH = 3;
+// Stops short of the rounded corners, so the card needs no clipping.
+const accentStyle = {
+  position: 'absolute',
+  left: -1,
+  top: borderRadius.xl,
+  bottom: borderRadius.xl,
+  width: 2,
+} as const;
 
 // Re-export types for backward compatibility
 const BODY_COMPONENTS: Record<FeedPostType, React.ComponentType<any>> = {
@@ -79,17 +87,17 @@ export const FeedCard = React.memo(function FeedCard({
       style={{
         marginBottom,
         ...(type === 'challenge' && { overflow: 'hidden' }),
-        // The type of the post, as a coloured left edge. The padding makes up
-        // for the wider border so both content edges stay equal.
-        ...(type !== 'challenge' &&
-          typeColors.accent && {
-            borderLeftWidth: ACCENT_WIDTH,
-            borderLeftColor: typeColors.accent,
-            paddingLeft: spacing.lg - (ACCENT_WIDTH - 1),
-          }),
       }}
       noPadding={type === 'challenge'}
     >
+      {/* The type of the post: a thin colour line on the left, fading out at both ends */}
+      {type !== 'challenge' && typeColors.accent && (
+        <LinearGradient
+          colors={[`${typeColors.accent}00`, `${typeColors.accent}B3`, `${typeColors.accent}00`]}
+          style={accentStyle}
+          pointerEvents="none"
+        />
+      )}
       {type !== 'challenge' && (
         <FeedCardHeader
           post={post}
