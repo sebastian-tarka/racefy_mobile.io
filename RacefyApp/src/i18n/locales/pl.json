@@ -729,6 +729,7 @@
     "create": "Utwórz"
   },
   "eventInvitation": {
+    "browseEvents": "Przeglądaj wydarzenia",
     "title": "Zaproszenie",
     "organizer": "Organizator: {{name}}",
     "needsApproval": "To wydarzenie nie jest publiczne. Zobaczysz je, gdy organizator przyjmie Twoją prośbę.",

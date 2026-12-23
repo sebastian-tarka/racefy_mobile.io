@@ -84,6 +84,14 @@ export function EventInvitationScreen({ navigation, route }: Props) {
       {!invitation || !event ? (
         failure ? (
           <ErrorState
+            action={
+              failure === 'unavailable'
+                ? {
+                    title: t('eventInvitation.browseEvents'),
+                    onPress: () => navigation.navigate('Main', { screen: 'Events' }),
+                  }
+                : undefined
+            }
             message={t(
               failure === 'unavailable'
                 ? 'eventInvitation.unavailable'

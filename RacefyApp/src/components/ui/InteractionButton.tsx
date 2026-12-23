@@ -360,6 +360,9 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 44,
+    minWidth: 44,
     paddingVertical: spacing.xs,
     paddingHorizontal: spacing.sm,
   },

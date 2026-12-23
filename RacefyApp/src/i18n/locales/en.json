@@ -695,6 +695,7 @@
     "create": "Create"
   },
   "eventInvitation": {
+    "browseEvents": "Browse events",
     "title": "Invitation",
     "organizer": "Organised by {{name}}",
     "needsApproval": "This event is not public. The organiser has to accept your request before you can see it.",
@@ -1198,7 +1199,7 @@
       "adjustTitle": "Adjust goal",
       "adjustSubtitle": "Activity keeps running",
       "goalType": "Goal type",
-      "typeOpen": "Open",
+      "typeOpen": "No goal",
       "typeOpenHint": "Just record — no target",
       "typeDistanceHint": "Finish at a set distance",
       "typeTimeHint": "Move for a set duration",

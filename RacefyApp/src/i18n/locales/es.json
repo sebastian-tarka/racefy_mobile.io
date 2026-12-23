@@ -701,6 +701,7 @@
     }
   },
   "eventInvitation": {
+    "browseEvents": "Ver eventos",
     "title": "Invitación",
     "organizer": "Organiza: {{name}}",
     "needsApproval": "Este evento no es público. Podrás verlo cuando el organizador acepte tu solicitud.",
