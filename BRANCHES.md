@@ -41,6 +41,15 @@ w Nagrodach, dolne menu, kafelki sportów, pasek eventu, strefa czasowa.
 Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
 i nigdy nie zostały obejrzane na urządzeniu.
 
+### `fix/translations` — tłumaczenia i polskie formy liczby mnogiej (od 2026-12-23, tylko lokalnie)
+
+Na emulatorze (Android, PL): licznik nagród („6 nagród”), cele na profilu („4 aktywne”),
+nazwy sportów w profilu treningowym.
+
+- [ ] podpis „Autor: …” na karcie aktywności i na liście pobliskich tras
+- [ ] karta tygodniowa i podział na sporty na profilu po polsku
+- [ ] ES i iOS
+
 ### `feat/strength-card-interior` — wnętrze karty siłowej w feedzie (zmergowane 2026-12-23)
 
 Na emulatorze (Android, ciemny motyw, EN): serie w jednym rzędzie, licznik pominiętych ćwiczeń, bez ramki w ramce.
