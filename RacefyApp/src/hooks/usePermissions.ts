@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import i18n from 'i18next';
 import { Platform, Alert, Linking } from 'react-native';
 import * as Location from 'expo-location';
 import * as ImagePicker from 'expo-image-picker';
@@ -65,8 +66,8 @@ export function usePermissions() {
 
       if (!canAskAgain) {
         showSettingsAlert(
-          'Location Permission Required',
-          'Please enable location access in your device settings to track activities.',
+          i18n.t('permissions.settings.locationTitle'),
+          i18n.t('permissions.settings.locationMessage'),
         );
       }
 
@@ -90,8 +91,8 @@ export function usePermissions() {
 
       if (!canAskAgain) {
         showSettingsAlert(
-          'Camera Permission Required',
-          'Please enable camera access in your device settings to take photos.',
+          i18n.t('permissions.settings.cameraTitle'),
+          i18n.t('permissions.settings.cameraMessage'),
         );
       }
 
@@ -115,8 +116,8 @@ export function usePermissions() {
 
       if (!canAskAgain) {
         showSettingsAlert(
-          'Photo Library Permission Required',
-          'Please enable photo library access in your device settings to select photos.',
+          i18n.t('permissions.settings.mediaLibraryTitle'),
+          i18n.t('permissions.settings.mediaLibraryMessage'),
         );
       }
 
@@ -131,9 +132,9 @@ export function usePermissions() {
   // Helper to show settings alert
   const showSettingsAlert = (title: string, message: string) => {
     Alert.alert(title, message, [
-      { text: 'Cancel', style: 'cancel' },
+      { text: i18n.t('common.cancel'), style: 'cancel' },
       {
-        text: 'Open Settings',
+        text: i18n.t('permissions.settings.open'),
         onPress: () => {
           if (Platform.OS === 'ios') {
             Linking.openURL('app-settings:');
@@ -153,12 +154,12 @@ export function usePermissions() {
       const enabled = await Location.hasServicesEnabledAsync();
       if (!enabled) {
         Alert.alert(
-          'Location Services Disabled',
-          'Please enable location services in your device settings to track activities.',
+          i18n.t('permissions.settings.servicesTitle'),
+          i18n.t('permissions.settings.servicesMessage'),
           [
-            { text: 'Cancel', style: 'cancel' },
+            { text: i18n.t('common.cancel'), style: 'cancel' },
             {
-              text: 'Open Settings',
+              text: i18n.t('permissions.settings.open'),
               onPress: () => {
                 if (Platform.OS === 'ios') {
                   Linking.openURL('app-settings:');

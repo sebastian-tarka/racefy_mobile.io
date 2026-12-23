@@ -1628,6 +1628,17 @@
     }
   },
   "permissions": {
+    "settings": {
+      "locationTitle": "Sin acceso a la ubicación",
+      "locationMessage": "Activa el acceso a la ubicación en los ajustes del dispositivo para registrar actividades.",
+      "cameraTitle": "Sin acceso a la cámara",
+      "cameraMessage": "Activa el acceso a la cámara en los ajustes del dispositivo para hacer fotos.",
+      "mediaLibraryTitle": "Sin acceso a las fotos",
+      "mediaLibraryMessage": "Activa el acceso a la galería en los ajustes del dispositivo para elegir fotos.",
+      "servicesTitle": "La ubicación está desactivada",
+      "servicesMessage": "Activa la ubicación en los ajustes del dispositivo para registrar actividades.",
+      "open": "Abrir ajustes"
+    },
     "gallery": "Se requiere permiso para acceder a las fotos y seleccionar una imagen.",
     "camera": "Se requiere permiso para acceder a la cámara y tomar una foto.",
     "mediaLibrary": "Se necesita acceso a la galería para elegir una imagen."

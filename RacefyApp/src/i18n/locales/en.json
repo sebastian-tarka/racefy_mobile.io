@@ -1622,6 +1622,17 @@
     }
   },
   "permissions": {
+    "settings": {
+      "locationTitle": "Location access is off",
+      "locationMessage": "Enable location access in your device settings to record activities.",
+      "cameraTitle": "Camera access is off",
+      "cameraMessage": "Enable camera access in your device settings to take photos.",
+      "mediaLibraryTitle": "Photo access is off",
+      "mediaLibraryMessage": "Enable photo library access in your device settings to choose photos.",
+      "servicesTitle": "Location services are off",
+      "servicesMessage": "Turn on location services in your device settings to record activities.",
+      "open": "Open settings"
+    },
     "gallery": "Permission to access photos is required to select an image.",
     "camera": "Permission to access camera is required to take a photo.",
     "mediaLibrary": "Photo library access is needed to pick an image."

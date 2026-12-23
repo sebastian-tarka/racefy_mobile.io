@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { AppState } from 'react-native';
 import * as Location from 'expo-location';
 import { usePermissions } from './usePermissions';
 import { logger } from '../services/logger';
@@ -27,6 +28,27 @@ export function usePreviewLocation(
   const [fetchingPreviewLocation, setFetchingPreviewLocation] = useState(false);
   const { requestActivityTrackingPermissions } = usePermissions();
 
+  // One attempt per idle map. Without this a refusal re-ran the effect (through
+  // `fetchingPreviewLocation`) and reopened the system prompt without end.
+  const attemptedRef = useRef(false);
+  const [retry, setRetry] = useState(0);
+
+  useEffect(() => {
+    if (!enabled || isTracking || isPaused) attemptedRef.current = false;
+  }, [enabled, isTracking, isPaused]);
+
+  // Granted in system settings in the meantime? Checking never prompts.
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', async (state) => {
+      if (state !== 'active' || !attemptedRef.current) return;
+      const { status } = await Location.getForegroundPermissionsAsync();
+      if (status !== 'granted') return;
+      attemptedRef.current = false;
+      setRetry((n) => n + 1);
+    });
+    return () => subscription.remove();
+  }, []);
+
   // Fetch preview location BEFORE showing map view (to avoid zoom effect)
   useEffect(() => {
     const fetchPreviewLocation = async () => {
@@ -36,8 +58,10 @@ export function usePreviewLocation(
         !isPaused &&
         !currentPosition &&
         !previewLocation &&
-        !fetchingPreviewLocation
+        !fetchingPreviewLocation &&
+        !attemptedRef.current
       ) {
+        attemptedRef.current = true;
         setFetchingPreviewLocation(true);
         logger.debug('activity', 'Pre-fetching location before showing map');
 
@@ -81,6 +105,7 @@ export function usePreviewLocation(
     previewLocation,
     fetchingPreviewLocation,
     requestActivityTrackingPermissions,
+    retry,
   ]);
 
   // Clear preview location when starting to track
