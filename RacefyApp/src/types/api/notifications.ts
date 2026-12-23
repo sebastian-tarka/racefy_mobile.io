@@ -25,7 +25,18 @@ export type NotificationType =
   /** Someone you follow opened their session for spectating. */
   | 'activity_live_started'
   /** Someone created a new public event in the community. */
-  | 'public_event';
+  | 'public_event'
+  | 'event_invitation'
+  | 'team_invitation'
+  | 'team_join_request'
+  | 'feedback'
+  | 'moderation'
+  | 'race_updates'
+  | 'race_suggestions'
+  | 'prize_won'
+  | 'trial_expiring'
+  | 'trial_expired'
+  | 'training_reminder';
 
 export interface NotificationData {
   type: NotificationType;
@@ -46,6 +57,8 @@ export interface NotificationData {
   likeable_id?: number;
   commentable_type?: 'post' | 'activity';
   commentable_id?: number;
+  team_slug?: string;
+  feedback_id?: number;
   // Training week feedback fields
   week_id?: number;
   week_number?: number;

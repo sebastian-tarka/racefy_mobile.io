@@ -98,4 +98,46 @@ describe('resolveNotificationTarget', () => {
       resolveNotificationTarget({ type: 'activity_live_started', data: { activity_id: 'abc' } }),
     ).toBeNull();
   });
+
+  describe('types that used to lead nowhere', () => {
+    it.each([
+      [
+        'team_invitation',
+        '/teams/night-runners',
+        {},
+        { screen: 'TeamDetail', params: { slug: 'night-runners' } },
+      ],
+      [
+        'team_join_request',
+        undefined,
+        { team_slug: 'night-runners' },
+        { screen: 'TeamDetail', params: { slug: 'night-runners' } },
+      ],
+      ['feedback', '/feedback/12', {}, { screen: 'FeedbackDetail', params: { feedbackId: 12 } }],
+      [
+        'feedback',
+        '/admin/feedback/13',
+        {},
+        { screen: 'FeedbackDetail', params: { feedbackId: 13 } },
+      ],
+      ['trial_expiring', '/pricing', {}, { screen: 'Paywall' }],
+      ['trial_expired', '/pricing', {}, { screen: 'Paywall' }],
+      ['training_reminder', undefined, {}, { screen: 'TrainingWeeksList' }],
+      [
+        'event_invitation',
+        '/event-invitations/4',
+        { event_id: '9' },
+        // Awaiting the organiser's approval: the invitee cannot open the event yet (404).
+        { screen: 'Notifications' },
+      ],
+      // No screen for these in the app: the list at least shows what the push said.
+      ['race_updates', '/races/bieg-rzeznika', {}, { screen: 'Notifications' }],
+      ['race_suggestions', '/races', {}, { screen: 'Notifications' }],
+      ['prize_won', '/profile/prizes', {}, { screen: 'Rewards' }],
+      ['moderation', '/admin/reports/3', {}, { screen: 'Notifications' }],
+      ['moderation', undefined, { report_id: '3' }, { screen: 'Notifications' }],
+    ])('routes %s (%s)', (type, url, data, expected) => {
+      expect(resolveNotificationTarget({ type, url, data })).toEqual(expected);
+    });
+  });
 });
