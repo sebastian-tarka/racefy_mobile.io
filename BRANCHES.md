@@ -15,6 +15,13 @@ Stan na: **2026-12-23**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
+### `fix/offline-ux` — komunikaty i pasek przy braku sieci (od 2026-12-23, tylko lokalnie)
+
+Na emulatorze: pasek offline pojawia się i znika. Tłumaczony komunikat błędu tylko w testach.
+
+- [ ] bez sieci: zapis na wydarzenie → komunikat po polsku zamiast „Network request failed”
+- [ ] iOS: pasek offline nie blokuje przycisku wstecz
+
 ## Na `main`, ale niezweryfikowane runtime
 
 Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
