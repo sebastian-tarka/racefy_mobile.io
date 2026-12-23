@@ -81,7 +81,7 @@ export function ForgotPasswordScreen({ navigation }: Props) {
                 </Text>
                 <Button
                   title={t('auth.backToLogin')}
-                  onPress={() => navigation.navigate('Login')}
+                  onPress={() => navigation.popTo('Login')}
                   fullWidth
                   style={styles.button}
                 />
@@ -99,7 +99,10 @@ export function ForgotPasswordScreen({ navigation }: Props) {
                   label={t('auth.email')}
                   placeholder={t('auth.emailPlaceholder')}
                   value={email}
-                  onChangeText={setEmail}
+                  onChangeText={(value) => {
+                    setEmail(value);
+                    setError('');
+                  }}
                   keyboardType="email-address"
                   autoCapitalize="none"
                   autoComplete="email"
@@ -117,7 +120,7 @@ export function ForgotPasswordScreen({ navigation }: Props) {
 
                 <Button
                   title={t('auth.backToLogin')}
-                  onPress={() => navigation.navigate('Login')}
+                  onPress={() => navigation.popTo('Login')}
                   variant="ghost"
                   fullWidth
                 />

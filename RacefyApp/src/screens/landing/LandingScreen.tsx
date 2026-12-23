@@ -10,6 +10,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+import { useIsFocused } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
@@ -82,6 +83,7 @@ export function LandingScreen({ navigation }: Props) {
   // rather than whatever the window happened to be when the module loaded.
   const { width: windowWidth, height: windowHeight } = useWindowDimensions();
   const insets = useSafeAreaInsets();
+  const isFocused = useIsFocused();
   const [showLanguageSelector, setShowLanguageSelector] = useState(false);
   const playerIdRef = useRef<string>(`landing-video-${++landingPlayerIdCounter}-${Date.now()}`);
 
@@ -157,7 +159,10 @@ export function LandingScreen({ navigation }: Props) {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+      {/* Landing stays mounted under the Auth modal; its light icons would vanish there. */}
+      {isFocused && (
+        <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+      )}
       <ScrollView
         contentContainerStyle={{ paddingBottom: spacing.xxl + insets.bottom }}
         showsVerticalScrollIndicator={false}

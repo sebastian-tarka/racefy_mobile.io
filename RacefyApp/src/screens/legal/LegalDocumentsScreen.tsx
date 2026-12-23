@@ -235,7 +235,7 @@ export function LegalDocumentsScreen({ navigation, route }: Props) {
                 <Text style={[styles.metaText, { color: colors.textSecondary }]}>
                   {t('legal.version')}: {selectedDocument.version}
                 </Text>
-                {selectedDocument.is_required && (
+                {!!selectedDocument.is_required && (
                   <View style={[styles.requiredBadge, { backgroundColor: colors.error + '20' }]}>
                     <Text style={[styles.requiredBadgeText, { color: colors.error }]}>
                       {t('legal.required')}
