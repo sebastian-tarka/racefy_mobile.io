@@ -15,6 +15,13 @@ Stan na: **2026-12-23**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
+### `fix/android-link-paths` — App Links tylko dla obsługiwanych ścieżek (od 2026-12-23)
+
+Ma wejść do wydania na Androida ok. 2026-12-30, razem z `feat/event-invitation-screen` (ścieżka zaproszenia). `APP_LINKS_ANDROID_SHA256` w API ustawić dopiero po wydaniu. Zmiana natywna — potrzebny nowy build.
+
+- [ ] Po ustawieniu odcisku: `/messages/<id>` i reset hasła otwierają aplikację
+- [ ] Weryfikacja e-maila, zapisy na zawody i `/download/android` zostają w przeglądarce
+
 ### `feat/race-screen` — ekran zawodów po tapnięciu w powiadomienie (od 2026-12-23)
 
 Wychodzi z `fix/notification-tap-routes` — mergować po niej. Możliwe drobne konflikty z `feat/event-invitation-screen` (tłumaczenia, nawigacja, routing).
