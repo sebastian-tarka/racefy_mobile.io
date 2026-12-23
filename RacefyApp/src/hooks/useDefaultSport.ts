@@ -20,7 +20,8 @@ export function useDefaultSport(
           if (favoriteSportId) {
             const favoriteSport = sportTypes.find((s) => s.id === favoriteSportId);
             if (favoriteSport) {
-              setSelectedSport(favoriteSport);
+              // A sport chosen while this request was out (today's plan, an event) stays.
+              setSelectedSport((current) => current ?? favoriteSport);
               return;
             }
           }
@@ -30,7 +31,7 @@ export function useDefaultSport(
           });
         }
       }
-      setSelectedSport(sportTypes[0]);
+      setSelectedSport((current) => current ?? sportTypes[0]);
     })();
   }, [sportTypes, selectedSport, sportsLoading, isAuthenticated]);
 

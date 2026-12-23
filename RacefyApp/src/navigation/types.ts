@@ -15,7 +15,14 @@ export type MainTabParamList = {
   Feed: undefined;
   // `preselectedRouteId`: arriving from the route library / route detail with
   // "Start activity" — the route becomes the shadow track and picks the sport.
-  Record: { preselectedEvent?: Event; preselectedRouteId?: number } | undefined;
+  // `preselectedSession`: arriving from today's plan on Home; presets sport and goal.
+  Record:
+    | {
+        preselectedEvent?: Event;
+        preselectedRouteId?: number;
+        preselectedSession?: { weekId: number; sessionOrder: number };
+      }
+    | undefined;
   Events: { initialFilter?: 'all' | 'upcoming' | 'ongoing' | 'completed' } | undefined;
   Profile: { initialTab?: 'posts' | 'drafts' | 'stats' | 'activities' | 'events' } | undefined;
 };

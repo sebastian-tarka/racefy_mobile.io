@@ -62,6 +62,7 @@ import { useNavigationAnnouncer } from '../../hooks/useNavigationAnnouncer';
 import { useRouteTurnInstructions } from '../../hooks/useRouteTurnInstructions';
 import { routeKey } from '../../utils/routeKey';
 import { navBannerState } from '../../utils/navigationCues';
+import { usePlannedSession } from './recording/usePlannedSession';
 import { IdleView } from './recording/IdleView';
 import { RecordingView } from './recording/RecordingView';
 import { RecordingToast } from './recording/RecordingToast';
@@ -614,6 +615,17 @@ export function ActivityRecordingScreen() {
     workoutToast.show(t('recording.workout.toastCleared'));
   }, [workoutPlan, workoutToast, t]);
   const { enrichActivityWithHeartRate } = useHealthEnrichment();
+
+  usePlannedSession({
+    session: route.params?.preselectedSession,
+    isIdle,
+    sportTypes,
+    sportsLoading,
+    hasEvent: selectedEvent !== null,
+    setSport: setSelectedSport,
+    applyPlan: handleApplyWorkout,
+    onDone: () => navigation.setParams({ preselectedSession: undefined }),
+  });
 
   // The event's own course, loaded as the shadow track.
   const loadEventRoute = useCallback(
