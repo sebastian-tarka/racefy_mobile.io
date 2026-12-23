@@ -1,5 +1,4 @@
 import React, { useCallback, useState } from 'react';
-import { View } from 'react-native';
 import { Card } from '../ui/Card';
 import { ReshareModal } from './ReshareModal';
 import { FeedCardHeader } from './FeedCard.Header';
@@ -12,7 +11,16 @@ import {
   GeneralBody,
   SponsoredBody,
 } from './FeedCard.Bodies';
-import { type FeedCardProps, type FeedPostType, getEffectiveType, styles } from './FeedCard.utils';
+import {
+  type FeedCardProps,
+  type FeedPostType,
+  getEffectiveType,
+  getTypeColors,
+} from './FeedCard.utils';
+import { useTheme } from '../../hooks/useTheme';
+import { spacing } from '../../theme';
+
+const ACCENT_WIDTH = 3;
 
 // Re-export types for backward compatibility
 const BODY_COMPONENTS: Record<FeedPostType, React.ComponentType<any>> = {
@@ -42,8 +50,10 @@ export const FeedCard = React.memo(function FeedCard({
   onUnreshare,
   onOriginalPostUserPress,
 }: FeedCardProps) {
+  const { colors } = useTheme();
   const type = getEffectiveType(post);
   const Body = BODY_COMPONENTS[type];
+  const typeColors = getTypeColors(type, colors);
   const marginBottom = type === 'general' ? 12 : 20;
   const [menuOpen, setMenuOpen] = useState(false);
   const [reshareModalVisible, setReshareModalVisible] = useState(false);
@@ -68,8 +78,15 @@ export const FeedCard = React.memo(function FeedCard({
     <Card
       style={{
         marginBottom,
-        position: 'relative',
         ...(type === 'challenge' && { overflow: 'hidden' }),
+        // The type of the post, as a coloured left edge. The padding makes up
+        // for the wider border so both content edges stay equal.
+        ...(type !== 'challenge' &&
+          typeColors.accent && {
+            borderLeftWidth: ACCENT_WIDTH,
+            borderLeftColor: typeColors.accent,
+            paddingLeft: spacing.lg - (ACCENT_WIDTH - 1),
+          }),
       }}
       noPadding={type === 'challenge'}
     >
