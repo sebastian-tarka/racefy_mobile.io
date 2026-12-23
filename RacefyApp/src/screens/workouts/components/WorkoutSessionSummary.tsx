@@ -1,8 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { Button , StrengthFeedPanel, hasStrengthSession , StrengthExerciseCards , StrengthProgressCard } from '../../../components';
+import {
+  Button,
+  StrengthFeedPanel,
+  hasStrengthSession,
+  StrengthExerciseCards,
+  StrengthProgressCard,
+} from '../../../components';
 import { api } from '../../../services/api';
 import { logger } from '../../../services/logger';
 import type { Activity } from '../../../types/api';
@@ -41,6 +48,8 @@ export function WorkoutSessionSummary({
 }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
+  // The screen only insets the top, the buttons would sit under the system bar.
+  const insets = useSafeAreaInsets();
   const skipped = session.status === 'skipped';
   const [activity, setActivity] = useState<Activity | null>(null);
   const [loadingActivity, setLoadingActivity] = useState(activityId != null);
@@ -96,7 +105,12 @@ export function WorkoutSessionSummary({
         </Text>
       </View>
 
-      <View style={[styles.summaryBody, { backgroundColor: colors.background }]}>
+      <View
+        style={[
+          styles.summaryBody,
+          { backgroundColor: colors.background, paddingBottom: spacing.md + insets.bottom },
+        ]}
+      >
         <ScrollView
           style={{ flex: 1 }}
           contentContainerStyle={styles.scrollContent}
