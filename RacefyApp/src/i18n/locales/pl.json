@@ -2402,6 +2402,7 @@
       "planRegeneratedMessage": "Przerwa była na tyle długa, że stary plan skończyłby się po Twoich zawodach, więc został przebudowany na pozostały czas. Poprzednie tygodnie zostają w historii."
     },
     "weekDetail": {
+      "startSession": "Start",
       "title": "Tydzień {{number}}",
       "progress": "Postęp",
       "completed": "ukończono",
