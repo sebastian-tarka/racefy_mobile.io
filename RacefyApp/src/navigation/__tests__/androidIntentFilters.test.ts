@@ -19,6 +19,8 @@ describe('Android App Links', () => {
   });
 
   it('never claims the whole host', () => {
-    expect(data.every((d) => d.scheme === 'https' && d.host && (d.path || d.pathPrefix))).toBe(true);
+    expect(data.every((d) => d.scheme === 'https' && d.host && (d.path || d.pathPrefix))).toBe(
+      true,
+    );
   });
 });

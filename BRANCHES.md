@@ -15,43 +15,43 @@ Stan na: **2026-12-23**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
-### `fix/android-link-paths` — App Links tylko dla obsługiwanych ścieżek (od 2026-12-23)
+_Pusto (2026-12-23: powiadomienia, zaproszenie, zawody i App Links zmergowane — niżej)._
+
+## Na `main`, ale niezweryfikowane runtime
+
+Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
+i nigdy nie zostały obejrzane na urządzeniu.
+
+### `fix/android-link-paths` — App Links tylko dla obsługiwanych ścieżek (zmergowane 2026-12-23)
 
 Ma wejść do wydania na Androida ok. 2026-12-30, razem z `feat/event-invitation-screen` (ścieżka zaproszenia). `APP_LINKS_ANDROID_SHA256` w API ustawić dopiero po wydaniu. Zmiana natywna — potrzebny nowy build.
 
 - [ ] Po ustawieniu odcisku: `/messages/<id>` i reset hasła otwierają aplikację
 - [ ] Weryfikacja e-maila, zapisy na zawody i `/download/android` zostają w przeglądarce
 
-### `feat/race-screen` — ekran zawodów po tapnięciu w powiadomienie (od 2026-12-23)
-
-Wychodzi z `fix/notification-tap-routes` — mergować po niej. Możliwe drobne konflikty z `feat/event-invitation-screen` (tłumaczenia, nawigacja, routing).
+### `feat/race-screen` — ekran zawodów po tapnięciu w powiadomienie (zmergowane 2026-12-23)
 
 - [ ] Push o zmianie w zawodach i pozycja na liście otwierają właściwą edycję
 - [ ] „Zapisz się” i „Strona zawodów” otwierają przeglądarkę; „Interesuje mnie” zapisuje się i zdejmuje
 - [ ] Odwołana edycja: informacja i brak przycisków zapisu
 - [ ] Motyw jasny i ciemny czytelne
 
-### `feat/event-invitation-screen` — ekran zaproszenia na wydarzenie niepubliczne (od 2026-12-23)
+### `feat/event-invitation-screen` — ekran zaproszenia na wydarzenie niepubliczne (zmergowane 2026-12-23)
 
-Wychodzi z `fix/notification-tap-routes` — mergować po niej albo razem. Test: **uczestnik** (nie organizator) zaprasza na wydarzenie niepubliczne kogoś, kto go nie widzi.
+Test: **uczestnik** (nie organizator) zaprasza na wydarzenie niepubliczne kogoś, kto go nie widzi.
 
 - [ ] Push i lista powiadomień otwierają ekran; „Poproś o dołączenie” i „Odrzuć” działają
 - [ ] Po akceptacji przez organizatora „Otwórz wydarzenie” prowadzi na event
 - [ ] Link `/event-invitations/{id}` z e-maila otwiera ekran (także apka ubita) — **zablokowane**: `racefy.io/.well-known/apple-app-site-association` i `assetlinks.json` zwracają 404 (2026-12-23)
 - [ ] Motyw jasny i ciemny czytelne
 
-### `fix/notification-tap-routes` — tapnięcie w powiadomienie prowadzi na ekran (od 2026-12-23)
+### `fix/notification-tap-routes` — tapnięcie w powiadomienie prowadzi na ekran (zmergowane 2026-12-23)
 
 W API gałąź o tej samej nazwie (ustawienia domyślne `activity_report_ready`, link wzmianki w komentarzu pod aktywnością).
 
 - [ ] Tapnięcie w push (apka w tle i ubita) i na liście: drużyna, odpowiedź na zgłoszenie, koniec okresu próbnego (Paywall), przypomnienie o treningu, nagroda (ekran Nagrody)
 - [ ] Wyścigi, moderacja i zaproszenie wymagające akceptacji organizatora otwierają listę powiadomień bez błędu
 - [ ] Po wdrożeniu API: push o gotowym raporcie AI przychodzi i otwiera raport
-
-## Na `main`, ale niezweryfikowane runtime
-
-Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
-i nigdy nie zostały obejrzane na urządzeniu.
 
 ### `refactor/components-structure` — `src/components` pogrupowane w katalogi domenowe (zmergowane 2026-12-18, tag `pre-components-structure` = main sprzed merge)
 
@@ -2097,6 +2097,10 @@ Zmergowane i bezpieczne do skasowania lokalnie: `feature/voice-turn-instructions
 
 | Data | Branch | Co weszło |
 |---|---|---|
+| 2026-12-23 | `fix/android-link-paths` | App Links na Androidzie tylko dla obsługiwanych ścieżek |
+| 2026-12-23 | `feat/race-screen` | Ekran zawodów po tapnięciu w powiadomienie |
+| 2026-12-23 | `feat/event-invitation-screen` | Ekran zaproszenia na wydarzenie niepubliczne |
+| 2026-12-23 | `fix/notification-tap-routes` | Tapnięcie w powiadomienie prowadzi na ekran |
 | 2026-12-23 | `feat/route-map-placeholder` | Placeholder „Mapa się generuje…” zanim API narysuje trasę (feed, karta posta, profil, tablica drużyny, szczegóły); sprawdzone na telefonie przed mergem |
 | 2026-11-01 | `feature/public-event-notifications` | Ustawienia → Powiadomienia: przełącznik „Nowe publiczne wydarzenia” (`public_event`, e-mail + push), widoczny tylko gdy API go zwraca |
 | 2026-11-01 | `chore/appstore-scripts-deps` | `package.json` + lockfile w katalogu głównym dla `scripts/*.mjs` (node-app-store-connect-api 5.0.6, jose 4.15.9), skróty `npm run appstore:*` |
