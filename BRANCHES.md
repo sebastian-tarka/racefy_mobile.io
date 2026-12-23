@@ -20,6 +20,14 @@ Stan na: **2026-12-23**
 Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
 i nigdy nie zostały obejrzane na urządzeniu.
 
+### `fix/next-button-location-spinner` — przycisk „Next” w siłowym, mapa bez zgody na lokalizację (zmergowane 2026-12-23)
+
+Na emulatorze (Android): obrys przycisku przy zaczętym ćwiczeniu, komunikat po odmowie lokalizacji, brak okien przy
+wyłączonej lokalizacji. Emulator nie zwraca pozycji, więc powrotu mapy po nadaniu zgody nie dało się sprawdzić.
+
+- [ ] telefon: odmowa → „Open settings” → nadanie zgody → mapa pojawia się sama
+- [ ] po ostatniej serii przycisk „Next” jest zielony; jasny motyw i iOS
+
 ### `feat/sport-watermark` — znak wodny sportu w szczegółach aktywności (zmergowane 2026-12-23)
 
 Na emulatorze: siłownia i bieg w ciemnym motywie.
