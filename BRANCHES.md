@@ -15,17 +15,23 @@ Stan na: **2026-12-23**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
-### `fix/strength-summary` — podsumowanie treningu siłowego (od 2026-12-23, tylko lokalnie)
+## Na `main`, ale niezweryfikowane runtime
+
+Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
+i nigdy nie zostały obejrzane na urządzeniu.
+
+### `feat/sport-watermark` — znak wodny sportu w szczegółach aktywności (zmergowane 2026-12-23)
+
+Na emulatorze: siłownia i bieg w ciemnym motywie.
+
+- [ ] jasny motyw i iOS: znak wodny czytelny, nie przeszkadza w tytule
+
+### `fix/strength-summary` — podsumowanie treningu siłowego (zmergowane 2026-12-23)
 
 Para z `fix/workout-day-label` w API (tytuł aktywności). Niesprawdzone na urządzeniu.
 
 - [ ] przyciski na „Workout saved” nie wchodzą pod pasek systemowy
 - [ ] nowa sesja z planu → tytuł bez „Day 2 · Day 2”
-
-## Na `main`, ale niezweryfikowane runtime
-
-Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
-i nigdy nie zostały obejrzane na urządzeniu.
 
 ### `fix/location-prompt-loop` — prośba o lokalizację w pętli (zmergowane 2026-12-23)
 
