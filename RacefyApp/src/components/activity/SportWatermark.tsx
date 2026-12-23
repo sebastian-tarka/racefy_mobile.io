@@ -7,7 +7,7 @@ import { getSportIcon } from '../../utils/sportIcon';
 const SIZE = 190;
 
 /**
- * Large faded sport icon bleeding off the left edge of a header. Purely
+ * Large faded sport icon bleeding off the right edge of a header. Purely
  * decorative: put it first in a parent with `overflow: 'hidden'`, so the
  * content draws over it.
  */
@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     bottom: 0,
-    left: -SIZE / 6,
+    right: -SIZE / 6,
     justifyContent: 'center',
   },
 });
