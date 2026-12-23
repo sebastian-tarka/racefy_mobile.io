@@ -728,6 +728,24 @@
     },
     "create": "Utwórz"
   },
+  "eventInvitation": {
+    "title": "Zaproszenie",
+    "organizer": "Organizator: {{name}}",
+    "needsApproval": "To wydarzenie nie jest publiczne. Zobaczysz je, gdy organizator przyjmie Twoją prośbę.",
+    "askToJoin": "Poproś o dołączenie",
+    "openEvent": "Otwórz wydarzenie",
+    "unavailable": "To zaproszenie nie jest dostępne.",
+    "loadFailed": "Nie udało się wczytać zaproszenia.",
+    "status": {
+      "requested": "Prośba wysłana. Czeka na decyzję organizatora.",
+      "approved": "Prośba przyjęta. Zapiszemy Cię, gdy ruszą zapisy.",
+      "accepted": "Masz już zapis na to wydarzenie.",
+      "declined": "Zaproszenie odrzucone.",
+      "rejected": "Organizator nie przyjął Twojej prośby.",
+      "expired": "Zaproszenie wygasło.",
+      "revoked": "Zaproszenie zostało wycofane."
+    }
+  },
   "eventDetail": {
     "title": "Szczegóły wydarzenia",
     "loading": "Ładowanie wydarzenia...",

@@ -43,6 +43,12 @@ export function sanitizeLinkState<S extends { routes: readonly LinkRoute[] }>(
         ? { ...route, params: { conversationId } }
         : { name: 'ConversationsList' };
     }
+    if (route.name === 'EventInvitation') {
+      const invitationId = linkId(
+        (route.params as { invitationId?: unknown } | undefined)?.invitationId,
+      );
+      return invitationId ? { ...route, params: { invitationId } } : { name: 'Main' };
+    }
     return route.state ? { ...route, state: sanitizeLinkState(route.state) } : route;
   });
 

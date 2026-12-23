@@ -127,8 +127,8 @@ describe('resolveNotificationTarget', () => {
         'event_invitation',
         '/event-invitations/4',
         { event_id: '9' },
-        // Awaiting the organiser's approval: the invitee cannot open the event yet (404).
-        { screen: 'Notifications' },
+        // Awaiting the organiser's approval: the event itself would 404 for the invitee.
+        { screen: 'EventInvitation', params: { invitationId: 4 } },
       ],
       // No screen for these in the app: the list at least shows what the push said.
       ['race_updates', '/races/bieg-rzeznika', {}, { screen: 'Notifications' }],
