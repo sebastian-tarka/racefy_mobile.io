@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Avatar } from '../ui/Avatar';
 import { useTheme } from '../../hooks/useTheme';
+import { useAuth } from '../../hooks/useAuth';
 import {
   getNotificationIcon,
   getNotificationIconColor,
@@ -20,6 +21,7 @@ interface NotificationItemProps {
 
 export function NotificationItem({ notification, onPress }: NotificationItemProps) {
   const { colors } = useTheme();
+  const { user } = useAuth();
   const data = notification.data?.data;
   const isUnread = !notification.read_at;
 
@@ -27,6 +29,9 @@ export function NotificationItem({ notification, onPress }: NotificationItemProp
     return null;
   }
 
+  // System notifications (goals, summaries) carry the recipient as the actor; their own name in
+  // front of "Your weekly goal…" reads as a mistake.
+  const actorName = data.actor_id === user?.id ? null : data.actor_name;
   const avatarUrl = getNotificationAvatarUrl(data.actor_avatar, API_BASE_URL);
   const iconName = getNotificationIcon(notification.type);
   const iconColor = getNotificationIconColor(notification.type);
@@ -54,8 +59,8 @@ export function NotificationItem({ notification, onPress }: NotificationItemProp
 
       <View style={styles.content}>
         <Text style={[styles.message, { color: colors.textPrimary }]}>
-          <Text style={styles.actorName}>{data.actor_name}</Text>
-          <Text style={{ color: colors.textSecondary }}> {notification.data.body}</Text>
+          {!!actorName && <Text style={styles.actorName}>{actorName} </Text>}
+          <Text style={{ color: colors.textSecondary }}>{notification.data.body}</Text>
         </Text>
         <Text style={[styles.time, { color: colors.textMuted }]}>
           {formatTimeAgo(notification.created_at)}

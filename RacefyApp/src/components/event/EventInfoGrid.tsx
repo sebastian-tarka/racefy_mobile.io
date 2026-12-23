@@ -99,7 +99,15 @@ export function EventInfoGrid({ event }: { event: Event }) {
               <Text style={[styles.label, { color: colors.textMuted }]}>
                 {cell.label.toUpperCase()}
               </Text>
-              <Text style={[styles.value, { color: colors.textPrimary }]}>{cell.value}</Text>
+              {/* A long single word ("Średniozaawansowany") shrinks instead of splitting. */}
+              <Text
+                style={[styles.value, { color: colors.textPrimary }]}
+                numberOfLines={cell.value.includes(' ') ? 2 : 1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.7}
+              >
+                {cell.value}
+              </Text>
             </View>
           );
         })}

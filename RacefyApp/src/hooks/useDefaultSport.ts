@@ -34,5 +34,13 @@ export function useDefaultSport(
     })();
   }, [sportTypes, selectedSport, sportsLoading, isAuthenticated]);
 
+  // The list is refetched after a language change; the chosen sport would keep its old name.
+  useEffect(() => {
+    setSelectedSport((current) => {
+      const fresh = current && sportTypes.find((s) => s.id === current.id);
+      return fresh ?? current;
+    });
+  }, [sportTypes]);
+
   return [selectedSport, setSelectedSport];
 }

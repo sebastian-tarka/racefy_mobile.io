@@ -118,4 +118,11 @@ describe('EventActionSection', () => {
     expect(screen.getByText('Registration closed')).toBeTruthy();
     expect(screen.queryByText('Register · Free')).toBeNull();
   });
+
+  it('puts the reason on the button instead of a dead "Register"', () => {
+    render(<EventActionSection {...baseProps} event={event({ status: 'upcoming' })} />);
+
+    expect(screen.getByText('closed because')).toBeTruthy();
+    expect(screen.queryByText('Register · Free')).toBeNull();
+  });
 });

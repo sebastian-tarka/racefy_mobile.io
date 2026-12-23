@@ -11,7 +11,8 @@ jest.mock('../secureStorage', () => ({
     clearToken: jest.fn(),
   },
 }));
-jest.mock('../../i18n', () => ({ getCurrentLanguage: () => 'en' }));
+let mockLanguage = 'en';
+jest.mock('../../i18n', () => ({ getCurrentLanguage: () => mockLanguage }));
 jest.mock('../../config/api', () => ({ API_BASE_URL: 'https://api.test', XDEBUG_ENABLED: false }));
 
 function respond(status: number, body: string) {
@@ -50,6 +51,20 @@ describe('ApiBase.request', () => {
     headers = fetchMock.mock.calls[1][1].headers as Record<string, string>;
     expect('X-Timezone' in headers).toBe(false);
     spy.mockRestore();
+  });
+
+  it('does not hand an in-flight English answer to a request made in another language', async () => {
+    fetchMock.mockResolvedValue(respond(200, '{"data":[]}'));
+    const api = new ApiBase();
+
+    const english = api.request('/sport-types');
+    mockLanguage = 'pl';
+    const polish = api.request('/sport-types');
+    await Promise.all([english, polish]);
+    mockLanguage = 'en';
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[1][1].headers['Accept-Language']).toBe('pl');
   });
 
   it('turns a non-JSON 503 (proxy HTML page) into an ApiError with the status', async () => {

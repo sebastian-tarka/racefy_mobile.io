@@ -82,7 +82,7 @@ export function RaceDetailScreen({ navigation, route }: Props) {
 
     return (
       <>
-        <Card>
+        <Card style={styles.card}>
           {current.status === 'cancelled' && (
             <Text style={[styles.cancelled, { color: colors.error }]}>{t('race.cancelled')}</Text>
           )}
@@ -169,6 +169,7 @@ const styles = StyleSheet.create({
   line: { fontSize: fontSize.md, marginBottom: spacing.xs },
   cancelled: { fontSize: fontSize.lg, fontWeight: '700', marginBottom: spacing.sm },
   distance: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm },
+  card: { marginVertical: spacing.md },
   actions: { gap: spacing.sm },
   status: { fontSize: fontSize.md, textAlign: 'center' },
 });
