@@ -1,5 +1,6 @@
 {
   "common": {
+    "byAuthor": "Autor: {{name}}",
     "imagePrepareFailed": "Nie udało się przygotować zdjęcia do wysłania. Wybierz inne.",
     "loading": "Ładowanie...",
     "loadingMore": "Ładowanie więcej...",
@@ -52,6 +53,25 @@
     "selectLanguage": "Wybierz język"
   },
   "sports": {
+    "trail-running": "Biegi terenowe",
+    "mountain-biking": "Kolarstwo górskie",
+    "road-cycling": "Kolarstwo szosowe",
+    "triathlon": "Triathlon",
+    "cross-country-skiing": "Narciarstwo biegowe",
+    "inline-skating": "Jazda na rolkach",
+    "nordic-walking": "Nordic walking",
+    "skateboarding": "Jazda na deskorolce",
+    "e-bike": "Rower elektryczny",
+    "gravel-cycling": "Kolarstwo gravelowe",
+    "snowshoeing": "Rakiety śnieżne",
+    "ocr": "Biegi z przeszkodami",
+    "wheelchair-racing": "Wyścigi na wózkach",
+    "horseback-riding": "Jazda konna",
+    "scooter": "Hulajnoga",
+    "canicross": "Canicross",
+    "orienteering": "Bieg na orientację",
+    "parkour": "Parkour",
+    "strength-training": "Trening siłowy",
     "running": "Bieganie",
     "cycling": "Kolarstwo",
     "swimming": "Pływanie",
@@ -2586,8 +2606,10 @@
   "rewards": {
     "title": "Nagrody",
     "subtitle": "Twoje osiągnięcia i nagrody",
-    "reward": "nagroda",
-    "rewards": "nagrody",
+    "count_one": "{{count}} nagroda",
+    "count_few": "{{count}} nagrody",
+    "count_many": "{{count}} nagród",
+    "count_other": "{{count}} nagrody",
     "tabs": {
       "events": "Wydarzenia",
       "rewards": "Nagrody"
@@ -2822,6 +2844,8 @@
       "ahead": "Przed planem",
       "completed": "Osiągnięty",
       "daysLeft_one": "Pozostał {{count}} dzień",
+      "daysLeft_few": "Pozostały {{count}} dni",
+      "daysLeft_many": "Pozostało {{count}} dni",
       "daysLeft_other": "Pozostało {{count}} dni"
     },
     "actions": {

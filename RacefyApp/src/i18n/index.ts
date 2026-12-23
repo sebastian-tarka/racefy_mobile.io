@@ -1,3 +1,6 @@
+// Hermes on Android has no Intl.PluralRules, and i18next then silently picks
+// between "one" and "other" — Polish lost its "few" and "many" forms.
+import 'intl-pluralrules';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import AsyncStorage from '@react-native-async-storage/async-storage';

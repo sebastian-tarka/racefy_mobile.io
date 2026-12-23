@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';
-import type { SportTypeWithIcon } from '../../hooks/useSportTypes';
+import { useSportTypes, type SportTypeWithIcon } from '../../hooks/useSportTypes';
 import { formatDurationCompact } from '../../utils/formatDuration';
 import { borderRadius, fontSize, msFont, spacing } from '../../theme';
 import { findSportTypeStat, normalizeSportTypeStats } from '../../utils/sportTypeStats';
@@ -42,9 +42,10 @@ export function SportSplitCard({
   const { colors } = useTheme();
   const { t } = useTranslation();
   const { formatDistance } = useUnits();
+  const { getSportName } = useSportTypes();
 
-  // The API names each sport itself; the local catalogue only has to supply an
-  // icon, and covers the older response shape that carried the id alone.
+  // The catalogue is translated, the names in the stats payload are not, so it
+  // goes first; the payload covers a sport the catalogue does not list.
   const rows = normalizeSportTypeStats(stats?.by_sport_type)
     .map((entry) => {
       const sport = sportTypes.find((s) => s.id === entry.sportTypeId);
@@ -52,7 +53,11 @@ export function SportSplitCard({
         metric === 'count' ? entry.count : metric === 'time' ? entry.duration : entry.distance;
       return {
         ...entry,
-        name: entry.name ?? sport?.name,
+        name:
+          getSportName(entry.sportTypeId) ??
+          // A sport the catalogue no longer lists still has a translation by slug.
+          (entry.slug ? t(`sports.${entry.slug}`, entry.name ?? '') || undefined : entry.name) ??
+          sport?.name,
         icon: sport?.icon,
         // Same colour the chip above uses, so a sport is recognisable by hue.
         tone: sportColor({ slug: entry.slug ?? sport?.slug, id: entry.sportTypeId ?? undefined }),

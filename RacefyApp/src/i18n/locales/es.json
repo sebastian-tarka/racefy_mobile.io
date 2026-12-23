@@ -1,5 +1,6 @@
 {
   "common": {
+    "byAuthor": "de {{name}}",
     "imagePrepareFailed": "No se pudo preparar la foto para enviarla. Prueba con otra.",
     "rateLimited": "Demasiadas solicitudes, inténtalo de nuevo en un momento",
     "loading": "Cargando...",
@@ -52,6 +53,25 @@
     "selectLanguage": "Elegir idioma"
   },
   "sports": {
+    "trail-running": "Trail running",
+    "mountain-biking": "Ciclismo de montaña",
+    "road-cycling": "Ciclismo de carretera",
+    "triathlon": "Triatlón",
+    "cross-country-skiing": "Esquí de fondo",
+    "inline-skating": "Patinaje en línea",
+    "nordic-walking": "Marcha nórdica",
+    "skateboarding": "Monopatín",
+    "e-bike": "Bicicleta eléctrica",
+    "gravel-cycling": "Ciclismo gravel",
+    "snowshoeing": "Raquetas de nieve",
+    "ocr": "Carrera de obstáculos",
+    "wheelchair-racing": "Carreras en silla de ruedas",
+    "horseback-riding": "Equitación",
+    "scooter": "Patinete",
+    "canicross": "Canicross",
+    "orienteering": "Orientación",
+    "parkour": "Parkour",
+    "strength-training": "Entrenamiento de fuerza",
     "running": "Correr",
     "cycling": "Ciclismo",
     "swimming": "Natación",
@@ -2550,8 +2570,8 @@
   "rewards": {
     "title": "Recompensas",
     "subtitle": "Tus logros y premios",
-    "reward": "recompensa",
-    "rewards": "recompensas",
+    "count_one": "{{count}} recompensa",
+    "count_other": "{{count}} recompensas",
     "tabs": {
       "events": "Eventos",
       "rewards": "Recompensas"

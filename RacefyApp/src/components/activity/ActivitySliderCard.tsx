@@ -111,7 +111,7 @@ export function ActivitySliderCard({
 
         {activity.user && (
           <Text style={styles.userName} numberOfLines={1}>
-            by {activity.user.name}
+            {t('common.byAuthor', { name: activity.user.name })}
           </Text>
         )}
       </View>

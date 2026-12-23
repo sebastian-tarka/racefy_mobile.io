@@ -101,6 +101,11 @@ interface UseSportTypesResult {
   refetch: () => Promise<void>;
   getSportById: (id: number) => SportTypeWithIcon | undefined;
   getSportBySlug: (slug: string) => SportTypeWithIcon | undefined;
+  /**
+   * Translated name by id, only from the server catalogue: the offline fallback
+   * list numbers sports differently (its 3 is swimming, the server's is walking).
+   */
+  getSportName: (id: number | null | undefined) => string | undefined;
   getGpsProfileForSport: (slugOrId: string | number) => GpsProfile;
 }
 
@@ -265,6 +270,11 @@ export function useSportTypes(): UseSportTypesResult {
     [sportTypes],
   );
 
+  // Read from the cache, which only ever holds the server's answer. Each hook
+  // instance fetches for itself, so comparing it with `sportTypes` is no test.
+  const getSportName = (id: number | null | undefined): string | undefined =>
+    cachedSportTypes?.find((sport) => sport.id === id)?.name;
+
   const getSportBySlug = useCallback(
     (slug: string): SportTypeWithIcon | undefined => {
       return sportTypes.find((sport) => sport.slug === slug);
@@ -332,6 +342,7 @@ export function useSportTypes(): UseSportTypesResult {
     refetch,
     getSportById,
     getSportBySlug,
+    getSportName,
     getGpsProfileForSport,
   };
 }

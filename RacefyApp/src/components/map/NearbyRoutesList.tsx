@@ -154,7 +154,7 @@ export function NearbyRoutesList({
 
           <View style={styles.metaRow}>
             <Text style={[styles.metaText, { color: colors.textMuted }]} numberOfLines={1}>
-              by {item.user.name}
+              {t('common.byAuthor', { name: item.user.name })}
             </Text>
             <View style={styles.likesContainer}>
               <Ionicons name="heart" size={12} color={colors.textMuted} />

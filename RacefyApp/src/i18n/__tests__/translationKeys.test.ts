@@ -65,6 +65,24 @@ describe('translation keys', () => {
     expect(keys.size).toBeGreaterThan(200);
   });
 
+  // A count of 2 or 5 asks Polish for "_few" / "_many"; a missing one renders
+  // English. A plain key beside the suffixed ones covers the remaining forms.
+  it('every Polish plural has its "few" and "many" forms', () => {
+    const missing: string[] = [];
+    const walk = (node: Tree, prefix: string) => {
+      for (const [key, value] of Object.entries(node)) {
+        if (typeof value === 'object' && value !== null) walk(value as Tree, `${prefix}${key}.`);
+        const base = /^(.*)_(one|other)$/.exec(key)?.[1];
+        if (!base || base in node) continue;
+        for (const form of ['one', 'few', 'many']) {
+          if (!(`${base}_${form}` in node)) missing.push(`${prefix}${base}_${form}`);
+        }
+      }
+    };
+    walk(pl as Tree, '');
+    expect([...new Set(missing)]).toEqual([]);
+  });
+
   it('every key used without a fallback exists in English', () => {
     const missing = [...keys].filter(([key]) => resolve(en as Tree, key) === undefined);
     expect(missing.map(([key, file]) => `${key} (${file})`)).toEqual([]);

@@ -1,5 +1,6 @@
 {
   "common": {
+    "byAuthor": "by {{name}}",
     "imagePrepareFailed": "Could not prepare the photo for upload. Try a different one.",
     "rateLimited": "Too many requests, please try again in a moment",
     "loading": "Loading...",
@@ -52,6 +53,25 @@
     "selectLanguage": "Select language"
   },
   "sports": {
+    "trail-running": "Trail Running",
+    "mountain-biking": "Mountain Biking",
+    "road-cycling": "Road Cycling",
+    "triathlon": "Triathlon",
+    "cross-country-skiing": "Cross-Country Skiing",
+    "inline-skating": "Inline Skating",
+    "nordic-walking": "Nordic Walking",
+    "skateboarding": "Skateboarding",
+    "e-bike": "E-Bike",
+    "gravel-cycling": "Gravel Cycling",
+    "snowshoeing": "Snowshoeing",
+    "ocr": "OCR",
+    "wheelchair-racing": "Wheelchair Racing",
+    "horseback-riding": "Horseback Riding",
+    "scooter": "Scooter",
+    "canicross": "Canicross",
+    "orienteering": "Orienteering",
+    "parkour": "Parkour",
+    "strength-training": "Strength Training",
     "running": "Running",
     "cycling": "Cycling",
     "swimming": "Swimming",
@@ -2544,8 +2564,8 @@
   "rewards": {
     "title": "Rewards",
     "subtitle": "Your achievements and prizes",
-    "reward": "reward",
-    "rewards": "rewards",
+    "count_one": "{{count}} reward",
+    "count_other": "{{count}} rewards",
     "tabs": {
       "events": "Events",
       "rewards": "Rewards"

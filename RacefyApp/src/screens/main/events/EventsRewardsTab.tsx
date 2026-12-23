@@ -190,7 +190,7 @@ export function EventsRewardsTab({ isAuthenticated, bottomPadding, onOpenEvent }
       {!rewardsLoading && rewards.length > 0 && (
         <View style={styles.resultsCount}>
           <Text style={[styles.resultsCountText, { color: colors.textMuted }]}>
-            {rewards.length} {rewards.length === 1 ? t('rewards.reward') : t('rewards.rewards')}
+            {t('rewards.count', { count: rewards.length })}
             {rewardFilter !== 'all' && ` • ${t('rewards.stats.totalPoints')}: ${totalPoints}`}
           </Text>
         </View>
