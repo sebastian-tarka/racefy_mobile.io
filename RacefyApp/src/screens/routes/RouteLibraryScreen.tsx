@@ -159,7 +159,7 @@ export function RouteLibraryScreen({ navigation, route: navRoute }: Props) {
   return (
     <ScreenContainer>
       <ScreenHeader
-        title={selectMode ? t('routes.selectRoute', 'Select Route') : t('routes.title')}
+        title={selectMode ? t('routes.selectRoute') : t('routes.title')}
         showBack
         onBack={() => navigation.goBack()}
         rightAction={
