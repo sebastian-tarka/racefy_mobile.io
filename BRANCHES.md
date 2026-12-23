@@ -27,9 +27,10 @@ Nie sprawdzone z prawdziwym Pusherem ani na urządzeniu.
 
 ### `feat/redesign` — nowy wygląd ekran po ekranie (w trakcie)
 
-Plan: `RacefyApp/docs/REDESIGN_PLAN.md`. Zrobiony krok 0 (ikony sportu).
+Plan: `RacefyApp/docs/REDESIGN_PLAN.md`. Zrobione kroki 0 (ikony sportu) i 1 (dolne menu).
 
-- [ ] nowe ikony sportu na emulatorze (feed, wydarzenia, nagrywanie, GPX)
+- [ ] nowe ikony sportu na emulatorze (feed, nagrywanie, GPX; lista wydarzeń obejrzana)
+- [ ] dolne menu: nagrywanie, pauza i siłowy (pierścień, glify), redukcja ruchu, jasny motyw, iOS
 
 ### `feat/type-scale` → `feat/barlow` → `feat/scroll-fade` (zmergowane 2026-12-23)
 
