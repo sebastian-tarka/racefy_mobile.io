@@ -15,13 +15,22 @@ Stan na: **2026-12-23**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
+### `feat/race-screen` — ekran zawodów po tapnięciu w powiadomienie (od 2026-12-23)
+
+Wychodzi z `fix/notification-tap-routes` — mergować po niej. Możliwe drobne konflikty z `feat/event-invitation-screen` (tłumaczenia, nawigacja, routing).
+
+- [ ] Push o zmianie w zawodach i pozycja na liście otwierają właściwą edycję
+- [ ] „Zapisz się” i „Strona zawodów” otwierają przeglądarkę; „Interesuje mnie” zapisuje się i zdejmuje
+- [ ] Odwołana edycja: informacja i brak przycisków zapisu
+- [ ] Motyw jasny i ciemny czytelne
+
 ### `feat/event-invitation-screen` — ekran zaproszenia na wydarzenie niepubliczne (od 2026-12-23)
 
 Wychodzi z `fix/notification-tap-routes` — mergować po niej albo razem. Test: **uczestnik** (nie organizator) zaprasza na wydarzenie niepubliczne kogoś, kto go nie widzi.
 
 - [ ] Push i lista powiadomień otwierają ekran; „Poproś o dołączenie” i „Odrzuć” działają
 - [ ] Po akceptacji przez organizatora „Otwórz wydarzenie” prowadzi na event
-- [ ] Link `/event-invitations/{id}` z e-maila otwiera ekran (także apka ubita)
+- [ ] Link `/event-invitations/{id}` z e-maila otwiera ekran (także apka ubita) — **zablokowane**: `racefy.io/.well-known/apple-app-site-association` i `assetlinks.json` zwracają 404 (2026-12-23)
 - [ ] Motyw jasny i ciemny czytelne
 
 ### `fix/notification-tap-routes` — tapnięcie w powiadomienie prowadzi na ekran (od 2026-12-23)
