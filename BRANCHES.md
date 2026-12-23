@@ -15,6 +15,13 @@ Stan na: **2026-12-23**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
+### `fix/location-prompt-loop` — prośba o lokalizację w pętli (od 2026-12-23, tylko lokalnie)
+
+Na emulatorze: po odrzuceniu pytanie nie wraca. Powrót z ustawień i tłumaczenia okien tylko w testach.
+
+- [ ] iOS i telefon: odmowa lokalizacji na ekranie nagrywania → jedno pytanie, bez pętli
+- [ ] nadanie uprawnienia w ustawieniach i powrót → mapa pokazuje pozycję
+
 ## Na `main`, ale niezweryfikowane runtime
 
 Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
