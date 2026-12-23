@@ -187,12 +187,18 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       {
         action: 'VIEW',
         autoVerify: true,
+        // Only the paths the app has a screen for. assetlinks.json has no path filter,
+        // so anything claimed here is taken away from the browser — keep it in step with
+        // `linking.config` (AppNavigator) and the API's `config/app_links.php`.
         data: [
-          {
-            scheme: 'https',
-            host: VARIANT.linkHost,
-          },
-        ],
+          { path: '/messages' },
+          { pathPrefix: '/messages/' },
+          { pathPrefix: '/event-invitations/' },
+          { path: '/login' },
+          { path: '/register' },
+          { path: '/forgot-password' },
+          { path: '/reset-password' },
+        ].map((match) => ({ scheme: 'https', host: VARIANT.linkHost, ...match })),
         category: ['BROWSABLE', 'DEFAULT'],
       },
     ],
