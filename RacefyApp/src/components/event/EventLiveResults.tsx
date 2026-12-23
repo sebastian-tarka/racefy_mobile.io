@@ -514,7 +514,7 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   rowStatusText: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '800',
     letterSpacing: 0.5,
   },

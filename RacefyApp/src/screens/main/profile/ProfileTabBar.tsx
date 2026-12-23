@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
   },
   draftsBadgeText: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     fontWeight: '700',
     textAlign: 'center',
     fontVariant: ['tabular-nums'],

@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs,
   },
   meta: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     marginTop: spacing.xs + 1,
   },
 });

@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
     borderRadius: borderRadius.full,
   },
   chipAt: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontVariant: ['tabular-nums'],
   },
   chipText: {

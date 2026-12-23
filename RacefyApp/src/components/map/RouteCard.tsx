@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   profileBadge: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     fontWeight: '700',
     textTransform: 'uppercase',
     marginTop: 2,

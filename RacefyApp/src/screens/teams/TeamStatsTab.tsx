@@ -505,7 +505,7 @@ const styles = StyleSheet.create({
     minHeight: 4,
   },
   barLabel: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     marginTop: 4,
   },
   barValue: {

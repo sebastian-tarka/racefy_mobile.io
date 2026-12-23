@@ -78,7 +78,7 @@ const VALUE_SIZE: Record<StatBlockSize, number> = {
 
 const styles = StyleSheet.create({
   label: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '600',
     letterSpacing: 1.6,
     marginBottom: 3,

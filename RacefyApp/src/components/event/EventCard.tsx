@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
     marginTop: -2,
   },
   badgeSub: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     fontWeight: '800',
     marginTop: 1,
   },

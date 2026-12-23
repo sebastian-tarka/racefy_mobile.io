@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   weekTileLabel: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     fontWeight: '700',
     letterSpacing: 0.5,
   },

@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   thenLabel: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '700',
     letterSpacing: 1.2,
   },

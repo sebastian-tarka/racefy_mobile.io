@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
   },
   tileLabel: {
     flex: 1,
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '600',
     letterSpacing: 0.6,
   },
@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs,
   },
   tileMeta: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     marginTop: 1,
   },
 });

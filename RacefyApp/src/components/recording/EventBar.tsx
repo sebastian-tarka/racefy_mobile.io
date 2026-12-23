@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   metaItem: { flexDirection: 'row', alignItems: 'center', gap: 3, flexShrink: 1, opacity: 0.8 },
   label: { fontSize: msFont(9.5), fontWeight: '700', letterSpacing: 1.1 },
-  metaText: { fontSize: msFont(10), fontWeight: '600', flexShrink: 1 },
+  metaText: { fontSize: msFont(11), fontWeight: '600', flexShrink: 1 },
   title: { fontSize: msFont(13), fontWeight: '700', marginTop: 1 },
   clear: {
     width: 30,

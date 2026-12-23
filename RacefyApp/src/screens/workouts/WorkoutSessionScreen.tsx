@@ -813,7 +813,7 @@ const styles = StyleSheet.create({
   },
   sessionVolume: {
     color: heroColors.inkSoft,
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontVariant: ['tabular-nums'],
   },
   segments: {
@@ -870,7 +870,7 @@ const styles = StyleSheet.create({
   },
   column: {
     flex: 1,
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '600',
     letterSpacing: 1,
     textAlign: 'center',

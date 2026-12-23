@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   totalLabel: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '600',
     letterSpacing: 1,
     textTransform: 'uppercase',

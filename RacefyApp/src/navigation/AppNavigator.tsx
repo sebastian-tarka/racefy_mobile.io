@@ -306,7 +306,7 @@ const TAB_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
 
 const styles = StyleSheet.create({
   tabLabel: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '600',
   },
 });
@@ -394,7 +394,7 @@ function MainTabNavigator() {
           tabBarBadgeStyle: {
             backgroundColor: colors.primary,
             color: colors.onPrimary,
-            fontSize: msFont(10),
+            fontSize: msFont(11),
             fontWeight: '700',
           },
           tabBarStyle: {

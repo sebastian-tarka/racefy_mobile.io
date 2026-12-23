@@ -18,7 +18,7 @@ const TIER_CONFIG: Record<SubscriptionTier, TierBadgeConfig | null> = {
 
 const SIZES = {
   sm: { dimension: 12, fontSize: msFont(7), borderWidth: 1.5, bottom: -1, right: -1 },
-  md: { dimension: 16, fontSize: msFont(9), borderWidth: 2, bottom: -2, right: -2 },
+  md: { dimension: 16, fontSize: msFont(11), borderWidth: 2, bottom: -2, right: -2 },
 };
 
 interface TierBadgeProps {

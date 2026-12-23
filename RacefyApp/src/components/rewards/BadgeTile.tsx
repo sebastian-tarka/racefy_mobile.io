@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
     lineHeight: msFont(13),
   },
   rarity: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     fontWeight: '700',
     letterSpacing: 0.9,
     textTransform: 'uppercase',

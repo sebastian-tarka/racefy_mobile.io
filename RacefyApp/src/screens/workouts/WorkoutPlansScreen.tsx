@@ -343,7 +343,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   weekText: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '600',
   },
   iconCircle: {

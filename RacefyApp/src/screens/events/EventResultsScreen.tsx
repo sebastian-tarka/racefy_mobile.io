@@ -325,7 +325,7 @@ const styles = StyleSheet.create({
     borderRadius: borderRadius.full,
   },
   statusText: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '800',
     letterSpacing: 0.4,
   },

@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   hourLabel: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
   },
   dayRow: {
     flexDirection: 'row',

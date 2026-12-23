@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
     gap: spacing.xs + 1,
   },
   peakValue: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '700',
     fontVariant: ['tabular-nums'],
   },
@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
     marginTop: 'auto',
   },
   bucket: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     fontVariant: ['tabular-nums'],
   },
 });

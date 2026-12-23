@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
     right: spacing.lg,
   },
   devSimLabel: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     textAlign: 'center',
     marginTop: 2,
   },

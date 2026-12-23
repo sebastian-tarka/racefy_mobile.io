@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
     borderRadius: borderRadius.sm,
   },
   flagText: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     fontWeight: '800',
     letterSpacing: 0.5,
   },

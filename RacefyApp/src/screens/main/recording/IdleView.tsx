@@ -774,7 +774,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.sm,
   },
   sectionLabel: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '700',
     letterSpacing: 1.4,
   },
@@ -869,7 +869,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   setupChipLabel: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     fontWeight: '700',
     letterSpacing: 1,
   },

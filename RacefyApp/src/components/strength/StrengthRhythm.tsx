@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
   },
   restText: {
     fontFamily: fontFamily.mono,
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     textAlign: 'center',
   },
   legend: {

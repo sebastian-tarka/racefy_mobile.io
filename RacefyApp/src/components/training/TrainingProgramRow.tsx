@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
   },
   badgeText: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: 0.5,

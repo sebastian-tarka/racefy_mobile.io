@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
     borderRadius: borderRadius.full,
   },
   badgeText: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     fontWeight: '700',
     letterSpacing: 0.8,
     textTransform: 'uppercase',

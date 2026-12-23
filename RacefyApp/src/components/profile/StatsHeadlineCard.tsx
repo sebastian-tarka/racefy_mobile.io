@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
   },
   eyebrow: {
     flex: 1,
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '700',
     letterSpacing: 1.4,
   },

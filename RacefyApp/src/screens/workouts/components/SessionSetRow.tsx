@@ -239,7 +239,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   setTarget: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
   },
   stateButton: {
     width: 40,
