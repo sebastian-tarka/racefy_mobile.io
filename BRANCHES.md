@@ -15,6 +15,13 @@ Stan na: **2026-12-23**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
+### `fix/strength-summary` — podsumowanie treningu siłowego (od 2026-12-23, tylko lokalnie)
+
+Para z `fix/workout-day-label` w API (tytuł aktywności). Niesprawdzone na urządzeniu.
+
+- [ ] przyciski na „Workout saved” nie wchodzą pod pasek systemowy
+- [ ] nowa sesja z planu → tytuł bez „Day 2 · Day 2”
+
 ## Na `main`, ale niezweryfikowane runtime
 
 Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
