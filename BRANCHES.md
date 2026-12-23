@@ -36,7 +36,7 @@ Na emulatorze: siłownia i bieg w ciemnym motywie.
 
 ### `fix/strength-summary` — podsumowanie treningu siłowego (zmergowane 2026-12-23)
 
-Para z `fix/workout-day-label` w API (tytuł aktywności). Niesprawdzone na urządzeniu.
+Para z `fix/workout-day-label` w API (tytuł aktywności, na produkcji od v1.3.188). Niesprawdzone na urządzeniu.
 
 - [ ] przyciski na „Workout saved” nie wchodzą pod pasek systemowy
 - [ ] nowa sesja z planu → tytuł bez „Day 2 · Day 2”
@@ -100,7 +100,7 @@ Na emulatorze (Android): po zimnym starcie i przy drugim wejściu bieg + cel 9 k
 ### `fix/ux-audit` — poprawki z przeglądu UX (zmergowane 2026-12-23)
 
 Sprawdzone częściowo na emulatorze (Android). Para w API: `fix/goal-notification-units`
-(kwoty w powiadomieniach o celach), na `main` API, czeka na deploy.
+(kwoty w powiadomieniach o celach), na `main` API, na produkcji od v1.3.188 (2026-12-23).
 
 - [ ] ciemny i jasny motyw: Wydarzenia (Utwórz, filtry), arkusz odznaki, bieżący tydzień planu
 - [ ] powiadomienia: przewinięcie do kolejnej strony bez duplikatów, licznik zgodny z serwerem
