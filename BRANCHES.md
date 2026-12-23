@@ -27,12 +27,14 @@ Nie sprawdzone z prawdziwym Pusherem ani na urządzeniu.
 
 ### `feat/redesign` — nowy wygląd ekran po ekranie (w trakcie)
 
-Plan: `RacefyApp/docs/REDESIGN_PLAN.md`. Zrobione kroki 0 (ikony sportu), 1 (dolne menu) i 2 (Start).
+Plan: `RacefyApp/docs/REDESIGN_PLAN.md`. Zrobione kroki 0 (ikony sportu), 1 (dolne menu), 2 (Start) i 3 (karta aktywności).
 
 - [ ] nowe ikony sportu na emulatorze (feed, nagrywanie, GPX; lista wydarzeń obejrzana)
 - [ ] Start: prawdziwa transmisja w pasie „teraz trenuje”, wylogowany, iOS; sekcje
       wydarzeń, wyników i podsumowania tygodnia (na emulatorze tylko z danymi zmyślonymi),
       ostatniej aktywności i motywacji (wcale)
+- [ ] karta aktywności: prawdziwy bieg i jazda z trasą i zdjęciami (na emulatorze tylko
+      przykładowe posty), stuknięcie w mapę, iOS
 - [ ] dolne menu: nagrywanie, pauza i siłowy (pierścień, glify), redukcja ruchu, jasny motyw, iOS
 
 ### `feat/type-scale` → `feat/barlow` → `feat/scroll-fade` (zmergowane 2026-12-23)
