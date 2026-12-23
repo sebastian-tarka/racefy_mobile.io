@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import { View, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RouteProp } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
@@ -14,6 +14,7 @@ import type { RootStackParamList } from '../../navigation/types';
 import type { TrainingTip } from '../../types/api';
 import { TIP_CATEGORY_CONFIG } from '../../utils/tipCategory';
 import { getErrorMessage } from '../../utils/errors';
+import { Text } from '../../components/ui/Text';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 type RoutePropType = RouteProp<RootStackParamList, 'TipDetail'>;

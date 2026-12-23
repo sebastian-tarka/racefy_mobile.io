@@ -1,12 +1,13 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
-import { borderRadius, fontFamily, fontSize, fontWeight, ms, spacing } from '../../theme';
+import { borderRadius, fontSize, fontWeight, ms, spacing } from '../../theme';
 import type { StrengthSessionSummary } from '../../types/api';
 import { StrengthSectionLabel } from './StrengthSectionLabel';
 import { isHeavierThanLastTime, isSkippedExercise } from './strengthSession';
 import { useStrengthFormat } from './useStrengthFormat';
+import { Text } from '../ui/Text';
 
 const TILE_HEIGHT = ms(26);
 // Tiles share the row, so the usual 3–5 sets stay on one line; more wrap.
@@ -63,6 +64,7 @@ export function StrengthSetMosaic({
                 set.is_completed ? (
                   <View
                     key={set.set_number}
+                    testID="set-tile"
                     style={[
                       styles.tile,
                       {
@@ -168,7 +170,6 @@ const styles = StyleSheet.create({
     borderStyle: 'dashed',
   },
   tileText: {
-    fontFamily: fontFamily.mono,
     fontSize: fontSize.xs,
     fontWeight: fontWeight.semibold,
   },

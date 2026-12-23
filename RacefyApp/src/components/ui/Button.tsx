@@ -1,7 +1,6 @@
 import React, { useCallback } from 'react';
 import {
   TouchableOpacity,
-  Text,
   StyleSheet,
   ActivityIndicator,
   ViewStyle,
@@ -10,6 +9,7 @@ import {
 import { useTheme } from '../../hooks/useTheme';
 import { triggerHaptic } from '../../hooks/useHaptics';
 import { spacing, borderRadius, fontSize, componentSize } from '../../theme';
+import { Text } from './Text';
 
 type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger' | 'ghost';
 

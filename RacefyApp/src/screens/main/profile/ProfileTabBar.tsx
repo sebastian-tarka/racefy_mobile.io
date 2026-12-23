@@ -1,10 +1,11 @@
 import React from 'react';
 
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../hooks/useTheme';
 import { msFont, spacing } from '../../../theme';
+import { Text } from '../../../components/ui/Text';
 
 export type ProfileTabType = 'posts' | 'drafts' | 'stats' | 'activities' | 'events';
 

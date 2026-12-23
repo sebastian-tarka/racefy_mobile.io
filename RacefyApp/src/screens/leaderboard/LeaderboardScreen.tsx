@@ -4,7 +4,6 @@ import {
   FlatList,
   RefreshControl,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
   type ViewToken,
@@ -28,6 +27,7 @@ import { logger } from '../../services/logger';
 import { borderRadius, msFont, spacing } from '../../theme';
 import type { RootStackParamList } from '../../navigation/types';
 import type { LeaderboardEntry, LeaderboardPeriod } from '../../types/api';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Leaderboard'>;
 type Scope = 'following' | 'global';

@@ -4,8 +4,6 @@ import {
   Alert,
   FlatList,
   StyleSheet,
-  Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -22,6 +20,7 @@ import { borderRadius, fontSize, spacing } from '../../theme';
 import type { LiveMessage } from '../../types/api';
 import { LiveVoiceClip } from './LiveVoiceClip';
 import { formatDuration } from '../../utils/formatDuration';
+import { Text, TextInput } from '../ui/Text';
 
 interface Props {
   activityId: number;

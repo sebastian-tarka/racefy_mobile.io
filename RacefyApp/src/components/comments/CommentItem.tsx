@@ -1,13 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Image,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Alert, Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Avatar } from '../ui/Avatar';
@@ -22,6 +14,7 @@ import { borderRadius, fontSize, spacing } from '../../theme';
 import type { Comment, MediaItem, Photo, User } from '../../types/api';
 import { pickImages } from '../../utils/pickImages';
 import { formatTimeAgo } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 interface MediaEditState {
   existingMedia: Photo | null; // Current media from comment

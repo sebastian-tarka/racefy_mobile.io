@@ -1,13 +1,14 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
-import { fontFamily, fontSize, fontWeight, msFont, spacing } from '../../theme';
+import { fontSize, fontWeight, msFont, spacing } from '../../theme';
 import type { StrengthSessionSummary } from '../../types/api';
 import { StrengthChip } from './StrengthChip';
 import { StrengthSectionLabel } from './StrengthSectionLabel';
 import { percent, volumeShares } from './strengthSession';
 import { useStrengthFormat } from './useStrengthFormat';
+import { Text } from '../ui/Text';
 
 /**
  * Total volume, one bar split by exercise, and the records of the session.
@@ -85,7 +86,6 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs,
   },
   total: {
-    fontFamily: fontFamily.mono,
     fontSize: msFont(30),
     fontWeight: fontWeight.semibold,
     letterSpacing: -0.5,
@@ -122,7 +122,6 @@ const styles = StyleSheet.create({
     fontSize: fontSize.sm,
   },
   listPct: {
-    fontFamily: fontFamily.mono,
     fontSize: fontSize.sm,
   },
   highlights: {

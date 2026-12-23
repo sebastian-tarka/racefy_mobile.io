@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
@@ -17,6 +17,7 @@ import {
 } from '../../utils/eventStandings';
 import { formatPrimaryMetric } from './EventLiveResults';
 import type { Event, EventRankingMode } from '../../types/api';
+import { Text } from '../ui/Text';
 
 /** The bib number tile ("NR 142") used by "Your place" and "Your result". */
 export function BibBox({ bib }: { bib: number | string }) {

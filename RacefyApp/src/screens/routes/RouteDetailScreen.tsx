@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { View, Text, StyleSheet, ScrollView, Alert } from 'react-native';
+import { View, StyleSheet, ScrollView, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Button, Loading, ScreenHeader, ScreenContainer, Card, LeafletMap } from '../../components';
@@ -12,6 +12,7 @@ import { spacing, fontSize, borderRadius } from '../../theme';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
 import type { PlannedRoute } from '../../types/api';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'RouteDetail'>;
 

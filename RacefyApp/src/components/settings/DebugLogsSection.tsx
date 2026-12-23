@@ -6,7 +6,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import * as Haptics from 'expo-haptics';
@@ -17,6 +17,7 @@ import { api } from '../../services/api';
 import { spacing, fontSize } from '../../theme';
 import { Button } from '../ui/Button';
 import { getErrorMessage } from '../../utils/errors';
+import { Text } from '../ui/Text';
 
 export function DebugLogsSection() {
   const { t } = useTranslation();

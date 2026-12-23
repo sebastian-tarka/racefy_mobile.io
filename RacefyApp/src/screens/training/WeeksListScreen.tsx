@@ -4,7 +4,6 @@ import {
   RefreshControl,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -31,7 +30,9 @@ import {
   OptionList,
   ScreenContainer,
   ScreenHeader,
- TrainingPlansSheet , PlanWarningsBanner } from '../../components';
+  TrainingPlansSheet,
+  PlanWarningsBanner,
+} from '../../components';
 import { ProgramSettingsModal } from './components/ProgramSettingsModal';
 import { SessionRow, WeekTile } from './components/WeekListItems';
 import { HintStatusRow } from './components/HintStatusRow';
@@ -47,6 +48,7 @@ import type { RootStackParamList } from '../../navigation/types';
 import type { PausedReason, PlanWarning, TrainingProgram, TrainingWeek } from '../../types/api';
 import { getErrorMessage } from '../../utils/errors';
 import { formatIntlDate, parseLocalDate } from '../../utils/dateFormat';
+import { Text } from '../../components/ui/Text';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 type RoutePropType = RouteProp<RootStackParamList, 'TrainingWeeksList'>;

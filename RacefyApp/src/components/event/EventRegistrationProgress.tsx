@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
@@ -7,6 +7,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { borderRadius, fontSize, spacing } from '../../theme';
 import type { Event } from '../../types/api';
 import { formatDate } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 /**
  * "Registration open · Closes …" box with a fill bar and spots counter.

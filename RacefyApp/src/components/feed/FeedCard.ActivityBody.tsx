@@ -2,7 +2,6 @@ import React, { useMemo, useRef, useState } from 'react';
 import {
   FlatList,
   StyleSheet,
-  Text,
   TouchableOpacity,
   useWindowDimensions,
   View,
@@ -49,6 +48,7 @@ import {
   StrengthMetricStrip,
   strengthMetrics,
 } from '../strength';
+import { Text } from '../ui/Text';
 
 /* ──────────────────────────────────────────────────────────
  * Activity Stats — Prominent horizontal bar under the map

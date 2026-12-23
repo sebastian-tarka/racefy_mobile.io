@@ -1,13 +1,5 @@
 import React, { useCallback } from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  FlatList,
-  RefreshControl,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Alert, FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -22,6 +14,7 @@ import { Button, ScreenContainer, ScreenHeader } from '../../components';
 import { spacing, fontSize, msFont } from '../../theme';
 import type { RootStackParamList } from '../../navigation/types';
 import { formatDuration } from '../../utils/formatDuration';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'UnsyncedActivities'>;
 

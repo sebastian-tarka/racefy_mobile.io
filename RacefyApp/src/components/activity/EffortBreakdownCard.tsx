@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { LayoutChangeEvent, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { LayoutChangeEvent, StyleSheet, View, ViewStyle } from 'react-native';
 import Svg, {
   Defs,
   Line,
@@ -21,6 +21,7 @@ import {
   uniquePhaseTypes,
 } from '../../utils/effortAnalysis';
 import type { ActivityEffortAnalysis } from '../../types/api';
+import { Text } from '../ui/Text';
 
 const CHART_HEIGHT = 140;
 

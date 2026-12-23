@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { ImageBackground } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../../../hooks/useTheme';
@@ -7,6 +7,7 @@ import { spacing, fontSize, borderRadius, componentSize } from '../../../../../t
 import type { HomeSection, HomeSectionEvent } from '../../../../../types/api';
 import { pickEventCoverUrl } from '../../../../../components/event/eventFormat';
 import { formatShortDate } from '../../../../../utils/formatters';
+import { Text } from '../../../../../components/ui/Text';
 
 interface NearbyEventsSectionProps {
   section: HomeSection;

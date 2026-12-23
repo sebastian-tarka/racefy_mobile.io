@@ -1,7 +1,8 @@
 import React from 'react';
-import { Animated, StyleSheet, Text } from 'react-native';
+import { Animated, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { borderRadius, fontSize, spacing } from '../../../theme';
+import { Text } from '../../../components/ui/Text';
 
 interface RecordingToastProps {
   /** Driven by useFadeToast / useMapStyleCycler. */

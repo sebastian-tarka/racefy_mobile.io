@@ -1,7 +1,6 @@
 import React, { useEffect, useCallback, useState } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   FlatList,
   TouchableOpacity,
@@ -24,6 +23,7 @@ import {
 } from './feedbackColors';
 import { formatIntlDate } from '../../utils/dateFormat';
 import { useMarkSectionSeen } from '../../hooks/useNavBadges';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'FeedbackList'>;
 

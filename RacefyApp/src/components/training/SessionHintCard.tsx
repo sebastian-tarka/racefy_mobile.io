@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize, borderRadius } from '../../theme';
 import { CollapsibleSection } from '../ui/CollapsibleSection';
 import type { SessionHint } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface Props {
   hint: SessionHint;

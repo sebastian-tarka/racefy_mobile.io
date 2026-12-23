@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  ActivityIndicator,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -26,6 +19,7 @@ import type { SportTypeWithIcon } from '../../../hooks/useSportTypes';
 import type { TrackingStatus } from '../../../hooks/useLiveActivity';
 import { EventBar, LivePulse, MapboxLiveMap, NavPreview } from '../../../components';
 import type { MapStyleType } from '../../../components';
+import { Text } from '../../../components/ui/Text';
 
 /** The route layer paints planned routes in blue — the design's own accent. */
 

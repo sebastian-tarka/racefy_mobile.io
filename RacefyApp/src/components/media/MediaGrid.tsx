@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { LayoutChangeEvent, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { LayoutChangeEvent, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { FeedVideo } from './FeedVideo';
 import { AutoDisplayImage } from './AutoDisplayImage';
@@ -10,6 +10,7 @@ import { VideoPlayerManager } from '../../services/VideoPlayerManager';
 import type { PostMediaItem } from '../feed/FeedCard.utils';
 import { fullUrlOf, previewUrlOf, useImageGallery } from '../feed/FeedCard.utils';
 import { fontSize } from '../../theme';
+import { Text } from '../ui/Text';
 
 const GRID_GAP = 2;
 

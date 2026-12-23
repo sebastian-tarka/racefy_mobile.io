@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../ui/Button';
 import { useAuth } from '../../hooks/useAuth';
@@ -13,6 +13,7 @@ import {
 } from '../../services/appleSignIn';
 import { fontSize, spacing } from '../../theme';
 import { getErrorCode, getErrorMessage } from '../../utils/errors';
+import { Text } from '../ui/Text';
 
 const BUTTON_HEIGHT = 48;
 

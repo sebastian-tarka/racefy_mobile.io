@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Animated } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, Animated } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +7,7 @@ import { useTheme } from '../../../../hooks/useTheme';
 import { spacing, fontSize, msFont } from '../../../../theme';
 import { pickEventCoverUrl } from '../../../../components/event/eventFormat';
 import type { EventWithLatestCommentary } from '../../../../types/api';
+import { Text } from '../../../../components/ui/Text';
 
 interface LiveEventsCardProps {
   events: EventWithLatestCommentary[];

@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Share, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { borderRadius, fontSize, spacing, msFont } from '../../theme';
@@ -9,6 +9,7 @@ import { InteractionButton } from '../ui/InteractionButton';
 import type { CommentaryType, EventCommentary } from '../../types/api';
 import { formatTimeAgo } from '../../utils/dateFormat';
 import { CommentaryMentionText } from './CommentaryMentionText';
+import { Text } from '../ui/Text';
 
 interface CommentaryItemProps {
   commentary: EventCommentary;

@@ -1,13 +1,5 @@
 import React from 'react';
-import {
-  Modal,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -16,6 +8,7 @@ import { msFont, spacing } from '../../theme';
 import type { SportTypeWithIcon } from '../../hooks/useSportTypes';
 import type { Event } from '../../types/api';
 import { formatIntlTime } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 interface EventSelectionSheetProps {
   visible: boolean;

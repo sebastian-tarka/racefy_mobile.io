@@ -1,13 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  Alert,
-  Dimensions,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Alert, Dimensions, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import {
@@ -46,6 +38,7 @@ import type { RootStackParamList } from '../../navigation/types';
 import type { GpsTrack, Post, User } from '../../types/api';
 import { formatDate, formatTimeAgo } from '../../utils/dateFormat';
 import { paceSeconds } from '../../utils/movingTime';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'PostDetail'>;
 

@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  ActivityIndicator,
-  FlatList,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ActivityIndicator, FlatList, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
@@ -19,6 +12,7 @@ import type { InteractionTargetType } from '../ui/InteractionButton';
 import type { UserInteractor } from '../../types/api';
 import { SheetModal } from '../ui/SheetModal';
 import { formatTimeAgo } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 interface InteractorsListModalProps {
   visible: boolean;

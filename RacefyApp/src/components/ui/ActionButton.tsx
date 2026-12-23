@@ -1,7 +1,8 @@
 import React from 'react';
-import { TouchableOpacity, Text, StyleSheet, ViewStyle } from 'react-native';
+import { TouchableOpacity, StyleSheet, ViewStyle } from 'react-native';
 import { spacing, fontSize } from '../../theme';
 import { useTheme } from '../../hooks/useTheme';
+import { Text } from './Text';
 
 interface ActionButtonProps {
   label: string;

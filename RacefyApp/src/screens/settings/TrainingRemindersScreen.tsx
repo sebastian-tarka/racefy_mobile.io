@@ -1,15 +1,22 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Switch, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, ScrollView, Switch, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { useTrainingReminders } from '../../hooks/useTrainingReminders';
 import { triggerHaptic } from '../../hooks/useHaptics';
 import { emitRefresh } from '../../services/refreshEvents';
-import { DatePickerSheet, ScreenHeader, ScreenContainer, Loading , DayPicker } from '../../components';
+import {
+  DatePickerSheet,
+  ScreenHeader,
+  ScreenContainer,
+  Loading,
+  DayPicker,
+} from '../../components';
 import { spacing, fontSize, fontWeight, borderRadius } from '../../theme';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'TrainingReminders'>;
 

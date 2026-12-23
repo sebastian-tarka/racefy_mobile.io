@@ -5,7 +5,6 @@ import {
   DeviceEventEmitter,
   ScrollView,
   Switch,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -29,7 +28,11 @@ import {
   ScreenHeader,
   SportTypeSelector,
   TimeZonePickerModal,
- EventAiCoverModal, EventSeriesCard, RecurrenceSection , EventRankingModeSelector } from '../../components';
+  EventAiCoverModal,
+  EventSeriesCard,
+  RecurrenceSection,
+  EventRankingModeSelector,
+} from '../../components';
 import { api } from '../../services/api';
 import { logger } from '../../services/logger';
 import { emitRefresh } from '../../services/refreshEvents';
@@ -77,6 +80,7 @@ import {
 } from '../../utils/recurrence';
 import { formatTimeZone } from '../../utils/timezone';
 import { formatDate } from '../../utils/dateFormat';
+import { Text } from '../../components/ui/Text';
 
 export function EventFormScreen({ navigation, route }: Props) {
   const { eventId } = route.params || {};

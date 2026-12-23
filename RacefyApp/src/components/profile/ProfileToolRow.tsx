@@ -1,8 +1,9 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { borderRadius, fontSize, msFont, spacing } from '../../theme';
+import { Text } from '../ui/Text';
 
 interface Props {
   icon: keyof typeof Ionicons.glyphMap;

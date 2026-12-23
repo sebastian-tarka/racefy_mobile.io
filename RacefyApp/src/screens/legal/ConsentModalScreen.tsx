@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
@@ -18,6 +17,7 @@ import { getCurrentLanguage } from '../../i18n';
 import { getCurrentDocuments, getAvailableLanguages, submitConsent } from '../../services/legal';
 import { spacing, fontSize } from '../../theme';
 import type { LegalDocument, LegalDocumentType } from '../../types/legal';
+import { Text } from '../../components/ui/Text';
 
 // Helper to get human-readable titles
 const getDocumentTitle = (type: LegalDocumentType, t: (key: string) => string): string => {

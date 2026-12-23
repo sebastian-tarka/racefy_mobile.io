@@ -1,10 +1,11 @@
 import React from 'react';
-import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../hooks/useTheme';
 import { fontSize, spacing } from '../../../theme';
 import type { TrainingWeek } from '../../../types/api';
+import { Text } from '../../../components/ui/Text';
 
 interface Props {
   week: Pick<TrainingWeek, 'coaching_hint' | 'hint_status' | 'hint_language'>;

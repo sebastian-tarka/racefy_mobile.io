@@ -1,11 +1,12 @@
 import React, { memo } from 'react';
-import { View, Text, StyleSheet, FlatList, ActivityIndicator } from 'react-native';
+import { View, StyleSheet, FlatList, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize, borderRadius } from '../../theme';
 import type { PointTransaction, PointTransactionType } from '../../types/api';
 import { formatDate } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 interface PointHistoryListProps {
   transactions: PointTransaction[];

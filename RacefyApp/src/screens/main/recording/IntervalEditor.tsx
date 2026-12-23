@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../hooks/useTheme';
@@ -16,6 +16,7 @@ import type { GuidedWorkout } from '../../../types/workout';
 import { borderRadius, fontSize, heroColors, msFont, spacing } from '../../../theme';
 import { describeIntervals, formatStepEnd, segmentWeight } from '../../../utils/workoutFormat';
 import { METERS_PER_MILE } from './useWorkoutConfigDraft';
+import { Text } from '../../../components/ui/Text';
 
 /** Mockup tokens — the soft emerald icon square. */
 const PRIMARY_SOFT = '#E6F6F0';

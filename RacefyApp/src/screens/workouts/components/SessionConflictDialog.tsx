@@ -1,10 +1,11 @@
 import React from 'react';
-import { Modal, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../hooks/useTheme';
 import { borderRadius, fontSize, spacing } from '../../../theme';
 import type { WorkoutSession } from '../../../types/workouts';
+import { Text } from '../../../components/ui/Text';
 
 export interface SessionConflict {
   reason: 'in_progress_exists' | 'already_logged';

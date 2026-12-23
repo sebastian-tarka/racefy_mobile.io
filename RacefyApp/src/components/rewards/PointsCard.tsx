@@ -1,10 +1,11 @@
 import React, { memo } from 'react';
-import { View, Text, StyleSheet, ActivityIndicator, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize, borderRadius } from '../../theme';
 import type { UserPointStats } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface PointsCardProps {
   stats: UserPointStats | null;

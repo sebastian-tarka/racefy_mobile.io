@@ -1,3 +1,4 @@
+import { fontFamily } from '../../theme/typography';
 import React, { useState, useRef } from 'react';
 import {
   View,
@@ -228,6 +229,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.5)',
   },
   counterText: {
+    fontFamily: fontFamily.base,
     color: '#FFFFFF',
     fontSize: fontSize.md,
     fontWeight: '600',

@@ -4,7 +4,6 @@ import {
   Alert,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -30,6 +29,7 @@ import {
 } from '../../utils/workoutPlanFormat';
 import { GhostButton } from './components/GhostButton';
 import { getErrorMessage } from '../../utils/errors';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'WorkoutDetail'>;
 

@@ -1,10 +1,11 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Avatar } from '../ui/Avatar';
 import { useTheme } from '../../hooks/useTheme';
 import { heroColors, msFont } from '../../theme';
 import type { LeaderboardEntry } from '../../types/api';
+import { Text } from '../ui/Text';
 
 /** Gold, silver, bronze — the only place the board leaves the emerald system. */
 const MEDALS = ['#c9a227', '#98a2b3', '#b7791f'];

@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -9,6 +9,7 @@ import { triggerHaptic } from '../../hooks/useHaptics';
 import { spacing, fontSize, borderRadius, type ThemeColors } from '../../theme';
 import type { ActivityMatch, MatchStatus } from '../../types/api';
 import { formatMinutes } from '../../utils/formatDuration';
+import { Text } from '../ui/Text';
 
 interface Props {
   match: ActivityMatch;

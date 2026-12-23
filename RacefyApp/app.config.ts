@@ -246,7 +246,46 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         },
       },
     ],
-    'expo-font',
+    [
+      'expo-font',
+      {
+        android: {
+          fonts: [
+            {
+              fontFamily: 'Barlow',
+              fontDefinitions: [
+                { path: './assets/fonts/Barlow_400Regular.ttf', weight: 400 },
+                { path: './assets/fonts/Barlow_500Medium.ttf', weight: 500 },
+                { path: './assets/fonts/Barlow_600SemiBold.ttf', weight: 600 },
+                { path: './assets/fonts/Barlow_700Bold.ttf', weight: 700 },
+                { path: './assets/fonts/Barlow_800ExtraBold.ttf', weight: 800 },
+                {
+                  path: './assets/fonts/Barlow_400Regular_Italic.ttf',
+                  weight: 400,
+                  style: 'italic',
+                },
+                {
+                  path: './assets/fonts/Barlow_600SemiBold_Italic.ttf',
+                  weight: 600,
+                  style: 'italic',
+                },
+              ],
+            },
+          ],
+        },
+        ios: {
+          fonts: [
+            './assets/fonts/Barlow_400Regular.ttf',
+            './assets/fonts/Barlow_500Medium.ttf',
+            './assets/fonts/Barlow_600SemiBold.ttf',
+            './assets/fonts/Barlow_700Bold.ttf',
+            './assets/fonts/Barlow_800ExtraBold.ttf',
+            './assets/fonts/Barlow_400Regular_Italic.ttf',
+            './assets/fonts/Barlow_600SemiBold_Italic.ttf',
+          ],
+        },
+      },
+    ],
     [
       'expo-location',
       {

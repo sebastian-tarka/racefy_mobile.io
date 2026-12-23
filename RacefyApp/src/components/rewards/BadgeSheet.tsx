@@ -1,12 +1,5 @@
 import React, { useEffect } from 'react';
-import {
-  Modal,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
-  View,
-} from 'react-native';
+import { Modal, StyleSheet, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -17,6 +10,7 @@ import { markBadgeSeen } from '../../services/seenBadges';
 import { borderRadius, msFont, spacing } from '../../theme';
 import type { BadgeReward } from '../../types/api';
 import { formatIntlDate } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 interface Props {
   reward: BadgeReward | null;

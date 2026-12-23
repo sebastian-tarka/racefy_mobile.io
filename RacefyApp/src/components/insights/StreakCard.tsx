@@ -1,11 +1,12 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { InsightCard } from './InsightCard';
 import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize, fontWeight, borderRadius } from '../../theme';
 import type { StreakData } from '../../types/insights';
 import { ActiveDaysGrid } from './ActiveDaysGrid';
+import { Text } from '../ui/Text';
 
 interface StreakCardProps {
   data: StreakData;

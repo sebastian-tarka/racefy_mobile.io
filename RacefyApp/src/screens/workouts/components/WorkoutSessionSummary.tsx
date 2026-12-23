@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +17,7 @@ import { useTheme } from '../../../hooks/useTheme';
 import { borderRadius, fontSize, heroColors, msFont, spacing } from '../../../theme';
 import type { WorkoutSession } from '../../../types/workouts';
 import { formatTime } from '../../../utils/formatters';
+import { Text } from '../../../components/ui/Text';
 
 interface Props {
   session: WorkoutSession;

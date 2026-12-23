@@ -1,5 +1,5 @@
 import React from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';
@@ -7,6 +7,7 @@ import { formatDurationCompact } from '../../utils/formatDuration';
 import { borderRadius, fontSize, msFont, spacing } from '../../theme';
 import type { ActivityTrendPoint, TrendGranularity } from '../../types/api';
 import type { StatsMetric } from './StatsHeadlineCard';
+import { Text } from '../ui/Text';
 
 interface Props {
   trends: ActivityTrendPoint[];

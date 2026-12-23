@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
@@ -8,6 +8,7 @@ import { logger } from '../../services/logger';
 import { borderRadius, fontSize, spacing } from '../../theme';
 import type { EventPointsBudget, EventPointsBudgetPreviewRequest } from '../../types/api';
 import { getErrorMessage } from '../../utils/errors';
+import { Text } from '../ui/Text';
 
 interface PointsBudgetIndicatorProps {
   /** Sport type id (required for preview) */

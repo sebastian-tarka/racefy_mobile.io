@@ -1,6 +1,7 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTheme } from '../../hooks/useTheme';
+import { Text } from '../ui/Text';
 
 interface NotificationBadgeProps {
   count: number;

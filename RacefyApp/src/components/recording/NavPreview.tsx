@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
@@ -7,6 +7,7 @@ import { useUnits } from '../../hooks/useUnits';
 import { turnIcon } from '../../utils/navigationCues';
 import { borderRadius, fontSize, msFont, spacing, withAlpha } from '../../theme';
 import type { RouteTurnInstruction } from '../../types/api';
+import { Text } from '../ui/Text';
 
 /** How many turns fit on the strip before "all N" earns its place. */
 const PREVIEW_TURNS = 3;

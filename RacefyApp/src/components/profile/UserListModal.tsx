@@ -1,12 +1,5 @@
 import React, { useState, useEffect, memo, useCallback } from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  FlatList,
-  StyleSheet,
-  ActivityIndicator,
-} from 'react-native';
+import { View, TouchableOpacity, FlatList, StyleSheet, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
@@ -18,6 +11,7 @@ import { logger } from '../../services/logger';
 import { spacing, fontSize, borderRadius } from '../../theme';
 import type { User, FollowRequest } from '../../types/api';
 import { SheetModal } from '../ui/SheetModal';
+import { Text } from '../ui/Text';
 
 type TabType = 'followers' | 'following' | 'requests';
 

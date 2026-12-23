@@ -7,14 +7,7 @@
  */
 
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  Animated,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Animated, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { mapboxAnalytics } from '../../services/mapboxAnalytics';
 import { logger } from '../../services/logger';
 import { useTheme } from '../../hooks/useTheme';
@@ -23,6 +16,7 @@ import { useMapStyle } from '../../hooks/useMapStyle';
 import { fontSize } from '../../theme';
 import { haversineDistance as geoDistance } from '../../utils/gpsMath';
 import type { LiveMessagePin, GeoJSONLineString } from '../../types/api';
+import { Text } from '../ui/Text';
 
 // Conditional import - only loads if @rnmapbox/maps is installed
 let MapboxGL: any = null;

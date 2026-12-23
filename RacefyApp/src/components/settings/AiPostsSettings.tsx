@@ -1,10 +1,11 @@
 import React from 'react';
-import { View, Text, StyleSheet, Switch, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, Switch, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { triggerHaptic } from '../../hooks/useHaptics';
 import { spacing, fontSize } from '../../theme';
 import type { AiPostsPreferences, AiPostStyle, AiPostPerspective } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface AiPostsSettingsProps {
   preferences: AiPostsPreferences;

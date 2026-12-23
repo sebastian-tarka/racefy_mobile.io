@@ -1,13 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   RefreshControl,
   TouchableOpacity,
   Modal,
-  TextInput,
   TouchableWithoutFeedback,
   ActivityIndicator,
   Keyboard,
@@ -23,10 +21,21 @@ import { useTheme } from '../../hooks/useTheme';
 import { api } from '../../services/api';
 import { logger } from '../../services/logger';
 import { spacing, fontSize, borderRadius } from '../../theme';
-import { ScreenHeader, Loading, ScreenContainer , FeedbackSummaryHeader , ComplianceRings , CoachMessageCard , ActivityMatchCard , HighlightsGrid , TrendIndicator } from '../../components';
+import {
+  ScreenHeader,
+  Loading,
+  ScreenContainer,
+  FeedbackSummaryHeader,
+  ComplianceRings,
+  CoachMessageCard,
+  ActivityMatchCard,
+  HighlightsGrid,
+  TrendIndicator,
+} from '../../components';
 import type { RootStackParamList } from '../../navigation/types';
 import type { WeekFeedback } from '../../types/api';
 import { getErrorMessage } from '../../utils/errors';
+import { Text, TextInput } from '../../components/ui/Text';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 type RoutePropType = RouteProp<RootStackParamList, 'WeekFeedback'>;

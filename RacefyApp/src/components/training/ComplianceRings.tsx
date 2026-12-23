@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Svg, { Circle } from 'react-native-svg';
 
@@ -8,6 +8,7 @@ import { useUnits } from '../../hooks/useUnits';
 import { spacing, fontSize, type ThemeColors } from '../../theme';
 import { Card } from '../ui';
 import type { ComplianceData } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface Props {
   compliance: ComplianceData;

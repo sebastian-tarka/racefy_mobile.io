@@ -5,7 +5,6 @@ import {
   RefreshControl,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -35,6 +34,7 @@ import { EventsSearchBar, EventsSearchResults } from './events/EventsSearch';
 import { EventsOverviewSections, EventsStatsRow, type EventsFilter } from './events/EventsOverview';
 import { useEventSearch } from './events/useEventSearch';
 import { useEventsOverview } from './events/useEventsOverview';
+import { Text } from '../../components/ui/Text';
 
 type Props = CompositeScreenProps<
   BottomTabScreenProps<MainTabParamList, 'Events'>,

@@ -1,17 +1,11 @@
 import React from 'react';
-import {
-  type StyleProp,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-  type ViewStyle,
-} from 'react-native';
+import { type StyleProp, StyleSheet, TouchableOpacity, View, type ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { borderRadius, fontSize, spacing, msFont } from '../../theme';
 import type { TrainingProgram } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface TrainingProgramRowProps {
   program: TrainingProgram;

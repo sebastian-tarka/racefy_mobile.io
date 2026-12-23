@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../../services/api';
 import { logger } from '../../services/logger';
-import { StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks';
@@ -10,6 +10,7 @@ import { DatePickerSheet } from '../ui/DatePickerSheet';
 import { Input } from '../ui/Input';
 import { borderRadius, fontSize, spacing } from '../../theme';
 import type { CommentaryLanguage, CommentaryStyle } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface CommentarySettingsData {
   enabled: boolean;

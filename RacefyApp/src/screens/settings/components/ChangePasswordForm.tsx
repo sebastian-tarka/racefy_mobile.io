@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import * as Haptics from 'expo-haptics';
 import { Button, Input } from '../../../components';
@@ -9,6 +9,7 @@ import { useTheme } from '../../../hooks/useTheme';
 import { api } from '../../../services/api';
 import { fontSize, spacing } from '../../../theme';
 import { getErrorMessage, isApiError } from '../../../utils/errors';
+import { Text } from '../../../components/ui/Text';
 
 /**
  * Current + new + confirmation; `onDone` folds the form away after a change.

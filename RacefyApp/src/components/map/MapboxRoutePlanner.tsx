@@ -11,11 +11,12 @@ import React, {
   forwardRef,
   useImperativeHandle,
 } from 'react';
-import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, StyleSheet, ActivityIndicator } from 'react-native';
 import { useTheme } from '../../hooks/useTheme';
 import { spacing } from '../../theme';
 import { logger } from '../../services/logger';
 import type { GeoJSONLineString, RouteWaypoint } from '../../types/api';
+import { Text } from '../ui/Text';
 
 // Conditional import - only loads if @rnmapbox/maps is installed
 let MapboxGL: any = null;

@@ -1,9 +1,10 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../hooks/useTheme';
 import type { WorkoutPlanStatus } from '../../../types/workouts';
 import { borderRadius, fontSize, spacing } from '../../../theme';
+import { Text } from '../../../components/ui/Text';
 
 export function PlanStatusPill({ status }: { status: WorkoutPlanStatus }) {
   const { t } = useTranslation();

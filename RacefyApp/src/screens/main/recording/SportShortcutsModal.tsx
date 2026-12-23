@@ -1,13 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  Modal,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Modal, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +9,7 @@ import { MAX_SPORT_SHORTCUTS } from '../../../hooks/useSportShortcuts';
 import type { SportTypeWithIcon } from '../../../hooks/useSportTypes';
 import { ScreenContainer } from '../../../components';
 import { borderRadius, fontSize, msFont, spacing } from '../../../theme';
+import { Text, TextInput } from '../../../components/ui/Text';
 
 interface Props {
   visible: boolean;

@@ -1,10 +1,11 @@
 import React from 'react';
-import { Text, type TextStyle, type StyleProp } from 'react-native';
+import { type TextStyle, type StyleProp } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../../hooks/useTheme';
 import { logger } from '../../services/logger';
 import { parseMentionTokens, getMentionColor, navigateToMention } from '../../utils/mentions';
 import type { MentionMap } from '../../types/api';
+import { Text } from '../ui/Text';
 
 // API token pattern for quick check
 const HAS_MENTION_TOKEN = /<[@#!]\d+>/;

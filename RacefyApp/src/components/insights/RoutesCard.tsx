@@ -1,11 +1,12 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { InsightCard } from './InsightCard';
 import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';
 import { spacing, fontSize, fontWeight, borderRadius } from '../../theme';
 import type { FavoriteRoutes, RouteFingerprint } from '../../types/insights';
+import { Text } from '../ui/Text';
 
 interface RoutesCardProps {
   routes: FavoriteRoutes;

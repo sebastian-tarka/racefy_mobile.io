@@ -4,7 +4,6 @@ import {
   RefreshControl,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -26,6 +25,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { borderRadius, msFont, spacing } from '../../theme';
 import type { RootStackParamList } from '../../navigation/types';
 import type { BadgeReward } from '../../types/api';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Rewards'>;
 

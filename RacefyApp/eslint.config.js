@@ -69,10 +69,20 @@ module.exports = defineConfig([
           paths: [
             { name: 'date-fns', message: "Import the function's subpath: 'date-fns/format'." },
             { name: 'date-fns/locale', message: "Import one locale: 'date-fns/locale/pl'." },
+            {
+              name: 'react-native',
+              importNames: ['Text', 'TextInput'],
+              message: "Import from 'components/ui/Text' — React Native's own ignore the app font.",
+            },
           ],
         },
       ],
     },
+  },
+  {
+    // The wrappers themselves, and tests that query by React Native's types.
+    files: ['src/components/ui/Text.tsx', '**/__tests__/**'],
+    rules: { 'no-restricted-imports': 'off' },
   },
   {
     // Palettes that are deliberately NOT themed, so the accent-literal ban does

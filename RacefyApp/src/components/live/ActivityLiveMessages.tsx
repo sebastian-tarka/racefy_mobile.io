@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 
@@ -14,6 +14,7 @@ import { borderRadius, fontSize, spacing } from '../../theme';
 import type { Activity, LiveMessage, User } from '../../types/api';
 import { formatDuration } from '../../utils/formatDuration';
 import { formatDate } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 const hairline = StyleSheet.hairlineWidth;
 

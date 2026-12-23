@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Alert, Platform, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Alert, Platform, ScrollView, StyleSheet, Switch, View } from 'react-native';
 
 import { useTranslation } from 'react-i18next';
 import * as Haptics from 'expo-haptics';
@@ -49,6 +49,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
 import type { UserPreferences } from '../../types/api';
 import { formatIntlDate } from '../../utils/dateFormat';
+import { Text } from '../../components/ui/Text';
 
 const SETTINGS_SECTIONS_KEY = '@racefy_settings_sections';
 

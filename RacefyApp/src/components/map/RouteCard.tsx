@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -11,6 +11,7 @@ import { formatDistance, formatTotalTime } from '../../utils/formatters';
 import { getSportIcon } from '../../utils/sportIcon';
 import { getSportTile, hasSportTile } from '../../config/sportTiles';
 import type { PlannedRoute, SportType } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface RouteCardProps {
   route: PlannedRoute;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../../../components';
@@ -7,6 +7,7 @@ import { useTheme } from '../../../hooks/useTheme';
 import { fontSize, spacing } from '../../../theme';
 import type { Activity, GpsTrack } from '../../../types/api';
 import { formatDate } from '../../../utils/dateFormat';
+import { Text } from '../../../components/ui/Text';
 
 /** Date, source and GPS point count. */
 export function ActivityTechnicalInfo({

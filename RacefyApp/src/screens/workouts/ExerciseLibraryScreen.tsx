@@ -5,8 +5,6 @@ import {
   FlatList,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -26,6 +24,7 @@ import type { RootStackParamList } from '../../navigation/types';
 import type { Exercise, MuscleGroup } from '../../types/workouts';
 import { MUSCLE_GROUPS } from '../../types/workouts';
 import { getErrorMessage, isApiError } from '../../utils/errors';
+import { Text, TextInput } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'ExerciseLibrary'>;
 type Scope = 'all' | 'mine' | 'global';

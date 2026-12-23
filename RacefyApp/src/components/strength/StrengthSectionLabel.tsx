@@ -1,7 +1,8 @@
 import React from 'react';
-import { StyleSheet, Text, type TextStyle } from 'react-native';
+import { StyleSheet, type TextStyle } from 'react-native';
 import { useTheme } from '../../hooks/useTheme';
 import { fontSize, fontWeight } from '../../theme';
+import { Text } from '../ui/Text';
 
 /** Small uppercase caption above a strength panel ("SERIE", "PODNIESIONE ŁĄCZNIE"). */
 export function StrengthSectionLabel({ children, style }: { children: string; style?: TextStyle }) {

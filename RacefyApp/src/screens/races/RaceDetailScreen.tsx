@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { Button, Card, ErrorState, Loading, ScreenContainer, ScreenHeader } from '../../components';
@@ -15,6 +15,7 @@ import { formatIntlDate } from '../../utils/dateFormat';
 import { getErrorMessage, getErrorStatus } from '../../utils/errors';
 import { openExternalUrl } from '../../utils/externalLinks';
 import { pickEdition } from './pickEdition';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'RaceDetail'>;
 

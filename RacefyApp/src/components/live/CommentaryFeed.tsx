@@ -1,5 +1,5 @@
 import React from 'react';
-import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { useAuth } from '../../hooks/useAuth';
@@ -10,6 +10,7 @@ import { EmptyState } from '../ui/EmptyState';
 import { LanguageDropdown } from '../ui/LanguageDropdown';
 import { spacing, fontSize, msFont } from '../../theme';
 import type { CommentaryLanguage } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface CommentaryFeedProps {
   eventId: number;

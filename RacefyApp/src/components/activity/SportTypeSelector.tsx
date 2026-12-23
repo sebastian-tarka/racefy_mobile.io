@@ -4,7 +4,6 @@ import {
   FlatList,
   Modal,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -14,6 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../../hooks/useTheme';
 import { borderRadius, fontSize, spacing } from '../../theme';
 import { type SportTypeWithIcon, useSportTypes } from '../../hooks/useSportTypes';
+import { Text } from '../ui/Text';
 
 interface SportTypeSelectorProps {
   value: number | null;

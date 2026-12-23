@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo } from 'react';
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, {
@@ -23,6 +23,7 @@ import type {
   HomeSectionAction,
   TodaysTrainingSessionMeta,
 } from '../../../../types/api';
+import { Text } from '../../../../components/ui/Text';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 

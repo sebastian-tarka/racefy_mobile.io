@@ -1,11 +1,12 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { InsightCard } from './InsightCard';
 import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize, fontWeight, borderRadius } from '../../theme';
 import type { WeatherProfile } from '../../types/insights';
+import { Text } from '../ui/Text';
 
 interface WeatherCardProps {
   data: WeatherProfile;

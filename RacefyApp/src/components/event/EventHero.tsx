@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,6 +11,7 @@ import { getSportIcon } from '../../utils/sportIcon';
 import { borderRadius, fontSize, spacing } from '../../theme';
 import { pickEventCoverUrl } from './eventFormat';
 import type { Event } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface EventHeroProps {
   event: Event;

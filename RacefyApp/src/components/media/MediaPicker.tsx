@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
@@ -20,6 +19,7 @@ import { logger } from '../../services/logger';
 import { stripImageMetadata } from '../../utils/imageMetadata';
 import { alertImagesLeftOut } from '../../utils/pickImages';
 import type { MediaItem } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface MediaPickerProps {
   media: MediaItem[];

@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Avatar } from '../ui/Avatar';
 import { useTheme } from '../../hooks/useTheme';
@@ -13,6 +13,7 @@ import { spacing, fontSize } from '../../theme';
 import type { Notification } from '../../types/api';
 import { API_BASE_URL } from '../../config/api';
 import { formatTimeAgo } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 interface NotificationItemProps {
   notification: Notification;

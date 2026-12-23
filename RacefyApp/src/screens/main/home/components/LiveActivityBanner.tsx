@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Animated } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, Animated } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../../hooks/useTheme';
@@ -7,6 +7,7 @@ import { useUnits } from '../../../../hooks/useUnits';
 import { spacing, fontSize, borderRadius, withAlpha } from '../../../../theme';
 import { formatDuration } from '../../../../utils/formatDuration';
 import { useLiveActivityContext } from '../../../../hooks/useLiveActivity';
+import { Text } from '../../../../components/ui/Text';
 
 interface LiveActivityBannerProps {
   onPress: () => void;

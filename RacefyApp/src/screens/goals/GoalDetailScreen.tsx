@@ -1,7 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
@@ -34,6 +33,7 @@ import type {
   UserGoalPeriodResult,
 } from '../../types/goals';
 import { getErrorMessage, getErrorStatus } from '../../utils/errors';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'GoalDetail'>;
 

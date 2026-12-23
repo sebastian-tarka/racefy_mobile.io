@@ -1,8 +1,9 @@
 import React from 'react';
-import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize, msFont } from '../../theme';
+import { Text } from '../ui/Text';
 
 interface ProfileSectionCardProps {
   icon: keyof typeof Ionicons.glyphMap;

@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +13,7 @@ import { borderRadius, fontSize, spacing } from '../../theme';
 import type { TeamBoardActivity } from '../../types/api';
 import { isRouteMapPending } from '../../utils/routeMap';
 import { RouteMapPlaceholder } from '../map/RouteMapPlaceholder';
+import { Text } from '../ui/Text';
 
 interface TeamActivityRowProps {
   activity: TeamBoardActivity;

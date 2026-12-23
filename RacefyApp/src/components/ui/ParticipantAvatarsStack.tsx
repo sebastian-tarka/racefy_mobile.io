@@ -1,9 +1,10 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { Avatar } from './Avatar';
 import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize } from '../../theme';
 import type { EventRegistration } from '../../types/api';
+import { Text } from './Text';
 
 interface ParticipantAvatarsStackProps {
   participants: EventRegistration[];

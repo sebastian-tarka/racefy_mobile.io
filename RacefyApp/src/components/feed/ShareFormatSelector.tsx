@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
   View,
-  Text,
   TouchableOpacity,
   Image,
   ActivityIndicator,
@@ -16,6 +15,7 @@ import { api } from '../../services/api';
 import { logger } from '../../services/logger';
 import { fixStorageUrl } from '../../config/api';
 import type { ShareLinkResponse } from '../../types/api';
+import { Text } from '../ui/Text';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const IMAGE_PREVIEW_WIDTH = SCREEN_WIDTH - spacing.md * 4;

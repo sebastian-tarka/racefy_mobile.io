@@ -4,7 +4,6 @@ import {
   Alert,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -38,6 +37,7 @@ import { ExerciseHistoryModal } from './components/ExerciseHistoryModal';
 import { ExercisePickerModal } from './components/ExercisePickerModal';
 import { getErrorMessage, isNetworkFailure } from '../../utils/errors';
 import { LONG_SESSION_SECONDS, MAX_SESSION_DURATION_SECONDS } from '../../utils/sessionDuration';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'WorkoutSession'>;
 

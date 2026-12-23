@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
@@ -8,6 +8,7 @@ import { fontSize, fontWeight, msFont, spacing } from '../../theme';
 import type { ActiveDay } from '../../types/insights';
 import { getSportIcon } from '../../utils/sportIcon';
 import { localDateString } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 const WEEKS = 12;
 const GAP = 3;

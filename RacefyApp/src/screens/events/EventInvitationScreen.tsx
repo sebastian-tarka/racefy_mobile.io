@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { Alert, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Image, ScrollView, StyleSheet, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +12,7 @@ import type { RootStackParamList } from '../../navigation/types';
 import type { EventInvitation } from '../../types/api';
 import { formatDate } from '../../utils/dateFormat';
 import { getErrorMessage, getErrorStatus } from '../../utils/errors';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'EventInvitation'>;
 

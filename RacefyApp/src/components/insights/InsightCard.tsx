@@ -1,9 +1,10 @@
 import React from 'react';
-import { View, Text, StyleSheet, ViewStyle } from 'react-native';
+import { View, StyleSheet, ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Card } from '../ui/Card';
 import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize, fontWeight } from '../../theme';
+import { Text } from '../ui/Text';
 
 interface InsightCardProps {
   title: string;

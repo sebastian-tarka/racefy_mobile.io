@@ -1,7 +1,8 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTheme, type ThemeColors } from '../../hooks/useTheme';
 import { spacing, borderRadius, fontSize } from '../../theme';
+import { Text } from './Text';
 
 type BadgeVariant =
   | 'upcoming'

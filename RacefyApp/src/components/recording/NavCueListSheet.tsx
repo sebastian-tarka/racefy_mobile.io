@@ -1,5 +1,5 @@
 import React from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -8,6 +8,7 @@ import { useUnits } from '../../hooks/useUnits';
 import { turnIcon, turnLabelKey } from '../../utils/navigationCues';
 import { borderRadius, fontSize, msFont, spacing } from '../../theme';
 import type { RouteTurnInstruction } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface Props {
   visible: boolean;

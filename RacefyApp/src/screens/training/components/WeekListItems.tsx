@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../hooks/useTheme';
@@ -7,6 +7,7 @@ import { borderRadius, fontSize, msFont, spacing } from '../../../theme';
 import type { TrainingWeek } from '../../../types/api';
 import { formatDurationCompact } from '../../../utils/formatDuration';
 import { activityIcon, type UISession } from '../../../utils/trainingWeek';
+import { Text } from '../../../components/ui/Text';
 
 /** One tile of the week strip: "WK 3" and a dot for its state. */
 export const WeekTile = React.memo(function WeekTile({

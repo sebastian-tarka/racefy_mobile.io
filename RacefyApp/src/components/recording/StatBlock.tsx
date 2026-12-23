@@ -1,7 +1,8 @@
 import React from 'react';
-import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useTheme } from '../../hooks/useTheme';
 import { FONT_CAP, fontSize, heroColors, msFont, spacing } from '../../theme';
+import { Text } from '../ui/Text';
 
 type StatBlockSize = 'sm' | 'md' | 'lg';
 

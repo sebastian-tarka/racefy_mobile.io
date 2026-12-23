@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import {
   View,
-  Text,
   ScrollView,
   TouchableOpacity,
   StyleSheet,
@@ -31,6 +30,7 @@ import { formatPrice } from '../utils/formatters';
 import { spacing, fontSize, borderRadius } from '../theme';
 import type { SubscriptionPlan } from '../types/api';
 import type { RootStackParamList } from '../navigation/types';
+import { Text } from '../components/ui/Text';
 // Feature icon mapping (keys match API response from /subscription/features)
 const FEATURE_ICONS: Record<string, string> = {
   events_monthly: 'calendar-outline',

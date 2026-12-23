@@ -3,7 +3,6 @@ import * as Location from 'expo-location';
 import { logger } from '../../services/logger';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
@@ -25,6 +24,7 @@ import { formatDistance, formatTotalTime } from '../../utils/formatters';
 import { spacing, fontSize, borderRadius } from '../../theme';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'RoutePlanner'>;
 

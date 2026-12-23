@@ -1,11 +1,12 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize, borderRadius } from '../../theme';
 import { sportColor } from '../../utils/sportColor';
 import type { SportTypeWithIcon } from '../../hooks/useSportTypes';
+import { Text } from '../ui/Text';
 
 interface SportTypeFilterProps {
   sportTypes: SportTypeWithIcon[];

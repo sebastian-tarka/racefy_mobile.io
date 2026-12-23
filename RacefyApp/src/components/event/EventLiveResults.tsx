@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import type { TFunction } from 'i18next';
 import { Avatar } from '../ui/Avatar';
@@ -18,6 +18,7 @@ import {
   rowUsername,
 } from '../../utils/eventStandings';
 import type { EventRankingMode, ImageVariants } from '../../types/api';
+import { Text } from '../ui/Text';
 
 // Medal colours are a sporting convention readable without a legend, not palette accents.
 const MEDAL_COLORS = ['#FFD700', '#C0C0C0', '#CD7F32'];

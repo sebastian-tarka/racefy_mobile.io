@@ -1,10 +1,11 @@
 import React from 'react';
-import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
 import { useTheme } from '../../hooks/useTheme';
 import { borderRadius, fontSize, msFont, spacing } from '../../theme';
+import { Text } from '../ui/Text';
 
 interface LiveSpectatorCardProps {
   /** Registration still open (period challenges) → "join"; closed → "watch". */

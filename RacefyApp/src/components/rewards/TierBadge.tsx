@@ -1,8 +1,9 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTheme } from '../../hooks/useTheme';
 import type { SubscriptionTier } from '../../types/api';
 import { msFont, type ThemeColors } from '../../theme';
+import { Text } from '../ui/Text';
 
 interface TierBadgeConfig {
   label: string;

@@ -1,9 +1,10 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Button } from './Button';
 import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize } from '../../theme';
+import { Text } from './Text';
 
 interface EmptyStateProps {
   icon?: keyof typeof Ionicons.glyphMap;

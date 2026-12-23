@@ -1,5 +1,5 @@
 import React from 'react';
-import { Alert, Text, View } from 'react-native';
+import { Alert, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import * as Notifications from 'expo-notifications';
 import * as BackgroundTask from 'expo-background-task';
@@ -9,6 +9,7 @@ import { ensureFinishSyncTaskRegistered } from '../../../services/finishSyncBack
 import { countPendingFinishes } from '../../../services/trackingDb';
 import { fontSize, spacing } from '../../../theme';
 import { getErrorMessage } from '../../../utils/errors';
+import { Text } from '../../../components/ui/Text';
 
 /** Debug-build tools: background finish sync on demand and notification tests. */
 export function DevToolsSection() {

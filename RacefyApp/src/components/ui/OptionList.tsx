@@ -3,7 +3,6 @@ import {
   ActivityIndicator,
   type StyleProp,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
   type ViewStyle,
@@ -11,6 +10,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { borderRadius, fontSize, spacing } from '../../theme';
+import { Text } from './Text';
 
 export interface OptionListItem {
   id: string;

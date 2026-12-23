@@ -1,11 +1,12 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 
 import { useTheme } from '../../hooks/useTheme';
 import { useLiveBroadcasts } from '../../hooks/useLiveBroadcasts';
 import { borderRadius, fontSize, spacing } from '../../theme';
+import { Text } from '../ui/Text';
 
 interface Props {
   userId: number | null | undefined;

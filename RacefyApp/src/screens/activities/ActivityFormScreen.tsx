@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   Alert,
@@ -25,6 +24,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
 import type { Activity, Photo, Video, MediaItem } from '../../types/api';
 import { pickImages } from '../../utils/pickImages';
+import { Text } from '../../components/ui/Text';
 
 type ActivityVisibility = 'public' | 'followers' | 'private';
 

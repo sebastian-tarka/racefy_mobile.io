@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   TouchableOpacity,
   Image,
@@ -14,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize, borderRadius } from '../../theme';
 import { pickImages } from '../../utils/pickImages';
+import { Text } from './Text';
 
 interface ImagePickerButtonProps {
   value: string | null;

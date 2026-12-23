@@ -6,7 +6,6 @@ import {
   Modal,
   Pressable,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
   type LayoutChangeEvent,
@@ -26,6 +25,7 @@ import type { Activity, DraftPost } from '../../types/api';
 import { formatTime } from '../../utils/formatters';
 import { pickRouteMapUrl } from '../../utils/imageVariants';
 import { formatIntlDate } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 type PostVisibility = 'public' | 'followers' | 'private';
 

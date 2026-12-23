@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +12,7 @@ import { pickEventCoverUrl } from '../event/eventFormat';
 import { getSportIcon } from '../../utils/sportIcon';
 import type { EventWithLatestCommentary } from '../../types/api';
 import { SHORT_DATE_TIME, formatDate, formatIntlDateTime } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 interface LiveEventCardProps {
   event: EventWithLatestCommentary;

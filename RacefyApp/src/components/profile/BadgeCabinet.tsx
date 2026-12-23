@@ -1,10 +1,11 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { BadgeTile } from '../rewards/BadgeTile';
 import { useTheme } from '../../hooks/useTheme';
 import { borderRadius, msFont, spacing } from '../../theme';
 import type { BadgeReward } from '../../types/api';
+import { Text } from '../ui/Text';
 
 const COLUMNS = 4;
 const LIMIT = 8;

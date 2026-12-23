@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  ScrollView,
-  ActivityIndicator,
-} from 'react-native';
+import { View, StyleSheet, TouchableOpacity, ScrollView, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
@@ -16,6 +9,7 @@ import type { Activity } from '../../types/api';
 import { SheetModal } from '../ui/SheetModal';
 import { formatIntlDate } from '../../utils/dateFormat';
 import { formatMinutes } from '../../utils/formatDuration';
+import { Text } from '../ui/Text';
 
 interface ActivitySelectionSheetProps {
   visible: boolean;

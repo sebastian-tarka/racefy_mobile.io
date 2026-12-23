@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect } from 'react';
-import { ActivityIndicator, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
@@ -17,6 +17,7 @@ import type {
   AudioCoachStyle,
   AudioCoachVoice,
 } from '../../types/audioCoach';
+import { Text } from '../ui/Text';
 
 const INTERVAL_OPTIONS = [0.5, 1, 2, 5];
 

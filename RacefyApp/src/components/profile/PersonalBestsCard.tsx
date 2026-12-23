@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
@@ -7,6 +7,7 @@ import { useUnits } from '../../hooks/useUnits';
 import { formatDurationCompact } from '../../utils/formatDuration';
 import { borderRadius, fontSize, msFont, spacing } from '../../theme';
 import type { ActivityStats } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface Props {
   stats: ActivityStats | null;

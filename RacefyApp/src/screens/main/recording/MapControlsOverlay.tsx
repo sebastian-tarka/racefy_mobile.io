@@ -1,10 +1,11 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../hooks';
 import type { MapStyleType } from '../../../hooks/useMapStyleCycler';
 import { msFont, spacing } from '../../../theme';
+import { Text } from '../../../components/ui/Text';
 
 interface Props {
   /** Re-center / back to stats / map style — only over the full-screen map. */

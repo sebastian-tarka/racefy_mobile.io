@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { LayoutChangeEvent, StyleSheet, Text, View } from 'react-native';
+import { LayoutChangeEvent, StyleSheet, View } from 'react-native';
 import Svg, {
   Defs,
   LinearGradient as SvgGradient,
@@ -13,6 +13,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';
 import { fontSize, spacing } from '../../theme';
 import type { PlannedRoute } from '../../types/api';
+import { Text } from '../ui/Text';
 
 const CHART_HEIGHT = 90;
 

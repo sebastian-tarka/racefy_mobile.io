@@ -1,9 +1,10 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTheme } from '../../../../../hooks/useTheme';
 import { spacing, fontSize } from '../../../../../theme';
 import { EventCard } from '../../../../../components';
 import type { HomeSection, Event } from '../../../../../types/api';
+import { Text } from '../../../../../components/ui/Text';
 
 interface UpcomingEventsSectionProps {
   section: HomeSection;

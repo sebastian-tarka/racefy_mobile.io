@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Image as ExpoImage } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -14,6 +14,7 @@ import { getSportTheme } from '../../utils/sportTheme';
 import type { Activity } from '../../types/api';
 import { useTranslation } from 'react-i18next';
 import { paceSeconds } from '../../utils/movingTime';
+import { Text } from '../ui/Text';
 
 interface ActivitySliderCardProps {
   activity: Activity;

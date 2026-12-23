@@ -1,7 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   FlatList,
   TouchableOpacity,
@@ -25,6 +24,7 @@ import type { RootStackParamList } from '../../navigation/types';
 import type { UserGoal } from '../../types/goals';
 import { getErrorMessage } from '../../utils/errors';
 import { useMarkSectionSeen } from '../../hooks/useNavBadges';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Goals'>;
 

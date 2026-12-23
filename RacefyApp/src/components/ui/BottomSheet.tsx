@@ -1,10 +1,11 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { SheetModal } from './SheetModal';
 import { spacing, fontSize, borderRadius } from '../../theme';
+import { Text } from './Text';
 
 export interface BottomSheetOption {
   id: string;

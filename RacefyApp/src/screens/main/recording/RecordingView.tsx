@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Animated } from 'react-native';
+import { View, StyleSheet, ScrollView, TouchableOpacity, Animated } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -19,6 +19,7 @@ import type { GuidedWorkout } from '../../../types/workout';
 import type { SegmentProgress, WorkoutEngineState } from '../../../services/workout/engine';
 import { workoutStatusLine } from '../../../utils/workoutFormat';
 import { spacing, fontSize, borderRadius, componentSize, heroColors, msFont } from '../../../theme';
+import { Text } from '../../../components/ui/Text';
 
 type RecordingStatus = 'idle' | 'recording' | 'paused' | 'finished';
 

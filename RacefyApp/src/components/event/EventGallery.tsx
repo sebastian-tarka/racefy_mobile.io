@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { useTranslation } from 'react-i18next';
 import { ImageViewer } from '../media/ImageViewer';
@@ -7,6 +7,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { fixStorageUrl } from '../../config/api';
 import { borderRadius, fontSize, spacing } from '../../theme';
 import type { Photo } from '../../types/api';
+import { Text } from '../ui/Text';
 
 const MAX_THUMBS = 3;
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
@@ -10,6 +10,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { borderRadius, fontSize, msFont, spacing } from '../../theme';
 import type { EventCoupon, EventPrize } from '../../types/api';
 import { formatIntlDate } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 export type RewardItem =
   | { kind: 'prize'; prize: EventPrize }

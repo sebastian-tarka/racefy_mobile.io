@@ -1,13 +1,14 @@
 import React from 'react';
-import { StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
 import { useTheme } from '../../hooks/useTheme';
-import { fontFamily, fontSize, fontWeight, spacing } from '../../theme';
+import { fontSize, fontWeight, spacing } from '../../theme';
 import type { StrengthSessionSummary } from '../../types/api';
 import { comparedExercises } from './strengthSession';
 import { cardStyles } from './cardStyles';
 import { useStrengthFormat } from './useStrengthFormat';
+import { Text } from '../ui/Text';
 
 /**
  * Best set now against the best set the last time the exercise was done.
@@ -87,12 +88,10 @@ const styles = StyleSheet.create({
     fontWeight: fontWeight.bold,
   },
   compare: {
-    fontFamily: fontFamily.mono,
     fontSize: fontSize.sm,
     marginTop: 2,
   },
   delta: {
-    fontFamily: fontFamily.mono,
     fontSize: fontSize.md,
     fontWeight: fontWeight.semibold,
     textAlign: 'right',

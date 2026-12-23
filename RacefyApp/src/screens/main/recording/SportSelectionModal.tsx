@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlatList, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { FlatList, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { getSportTile } from '../../../config/sportTiles';
@@ -8,6 +8,7 @@ import { useTheme } from '../../../hooks';
 import { ScreenContainer } from '../../../components';
 import { fontSize, spacing, borderRadius } from '../../../theme';
 import type { SportTypeWithIcon } from '../../../hooks/useSportTypes';
+import { Text } from '../../../components/ui/Text';
 
 interface Props {
   visible: boolean;

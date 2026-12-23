@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../hooks/useTheme';
@@ -7,6 +7,7 @@ import type { SetValues } from '../../../hooks/useWorkoutSession';
 import { borderRadius, fontSize, msFont, spacing } from '../../../theme';
 import type { WorkoutSessionSet } from '../../../types/workouts';
 import { formatTarget } from '../../../utils/workoutPlanFormat';
+import { Text, TextInput } from '../../../components/ui/Text';
 
 export type Draft = { weight: string; reps: string };
 

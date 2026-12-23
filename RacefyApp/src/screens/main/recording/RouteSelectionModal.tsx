@@ -1,6 +1,6 @@
 import React from 'react';
 import { routeKey } from '../../../utils/routeKey';
-import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -8,6 +8,7 @@ import { useTheme, useUnits } from '../../../hooks';
 import { NearbyRoutesList, ScreenContainer } from '../../../components';
 import { borderRadius, fontSize, spacing } from '../../../theme';
 import type { NearbyRoute } from '../../../types/api';
+import { Text } from '../../../components/ui/Text';
 
 interface Props {
   visible: boolean;

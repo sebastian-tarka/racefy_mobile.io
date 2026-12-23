@@ -1,10 +1,11 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { msFont, spacing } from '../../theme';
 import type { Event } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface Props {
   /** The pinned event, or null when nothing is pinned. */

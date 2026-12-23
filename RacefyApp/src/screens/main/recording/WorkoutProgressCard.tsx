@@ -1,5 +1,6 @@
+import { fontFamily } from '../../../theme/typography';
 import React, { useEffect, useRef } from 'react';
-import { Animated, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../hooks/useTheme';
@@ -14,6 +15,7 @@ import {
   segmentTitle,
   segmentWeight,
 } from '../../../utils/workoutFormat';
+import { Text } from '../../../components/ui/Text';
 
 type Variant =
   /** On the recording map overlay — light frosted card, dark text. */
@@ -391,6 +393,7 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   big: {
+    fontFamily: fontFamily.base,
     fontSize: msFont(32),
     fontWeight: '600',
     fontVariant: ['tabular-nums'],

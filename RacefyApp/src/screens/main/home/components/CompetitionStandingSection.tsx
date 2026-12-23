@@ -1,10 +1,11 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../../hooks/useTheme';
 import { borderRadius, msFont, spacing } from '../../../../theme';
 import type { BadgeReward, UserPointStats } from '../../../../types/api';
+import { Text } from '../../../../components/ui/Text';
 
 interface Props {
   stats: UserPointStats | null;

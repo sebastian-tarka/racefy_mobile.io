@@ -5,7 +5,6 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -23,6 +22,7 @@ import type { Weekday } from '../../types/workouts';
 import { WEEKDAYS } from '../../types/workouts';
 import { weekdayShort } from '../../utils/workoutPlanFormat';
 import { getErrorMessage, isApiError } from '../../utils/errors';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'WorkoutForm'>;
 

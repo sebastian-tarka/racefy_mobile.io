@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { FilterChip, PointHistoryList, ScreenContainer, ScreenHeader } from '../../components';
@@ -9,6 +9,7 @@ import { usePointStats } from '../../hooks/usePointStats';
 import { borderRadius, msFont, spacing } from '../../theme';
 import type { RootStackParamList } from '../../navigation/types';
 import type { PointTransaction } from '../../types/api';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'PointHistory'>;
 type Filter = 'all' | 'activity' | 'event';

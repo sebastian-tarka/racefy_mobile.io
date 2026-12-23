@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
@@ -14,6 +14,7 @@ import { styles, useImageGallery } from './FeedCard.utils';
 import { borderRadius, fontSize, spacing, msFont } from '../../theme';
 import type { Post } from '../../types/api';
 import { formatDate, formatIntlDate } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 function GalleryModals({
   galleryVisible,

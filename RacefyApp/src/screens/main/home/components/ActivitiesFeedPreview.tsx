@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   TouchableOpacity,
   ActivityIndicator,
@@ -22,6 +21,7 @@ import { api } from '../../../../services/api';
 import { logger } from '../../../../services/logger';
 import { spacing, fontSize, borderRadius } from '../../../../theme';
 import type { Activity } from '../../../../types/api';
+import { Text } from '../../../../components/ui/Text';
 
 const STORAGE_KEY = '@racefy_activities_display_mode';
 const COLLAPSED_STORAGE_KEY = '@racefy_activities_collapsed';

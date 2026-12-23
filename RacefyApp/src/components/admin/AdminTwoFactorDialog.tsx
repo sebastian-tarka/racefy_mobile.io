@@ -1,13 +1,5 @@
 import React, { useState } from 'react';
-import {
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Input } from '../ui/Input';
 import { Button } from '../ui/Button';
@@ -15,6 +7,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { api } from '../../services/api';
 import { getErrorMessage } from '../../utils/errors';
 import { borderRadius, fontSize, spacing } from '../../theme';
+import { Text } from '../ui/Text';
 
 interface Props {
   visible: boolean;
