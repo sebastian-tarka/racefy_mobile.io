@@ -163,15 +163,20 @@ export function IdleView({
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
 
+  // The tracker starts out as 'good'; until there is a position that would be a lie.
+  const shownSignal =
+    gpsSignal === 'good' && !(currentPosition ?? previewLocation) ? null : gpsSignal;
   const gpsColor =
-    gpsSignal === 'good'
+    shownSignal === 'good'
       ? colors.primary
-      : gpsSignal === 'weak'
+      : shownSignal === 'weak'
         ? colors.warning
-        : gpsSignal === 'lost'
+        : shownSignal === 'lost'
           ? colors.error
           : colors.textMuted;
-  const gpsLabel = gpsSignal ? t(`recording.gpsSignal.${gpsSignal}`) : t('recording.waitingForGPS');
+  const gpsLabel = shownSignal
+    ? t(`recording.gpsSignal.${shownSignal}`)
+    : t('recording.waitingForGPS');
 
   const mapStyleIcon =
     mapStyle === 'satellite'
@@ -236,7 +241,7 @@ export function IdleView({
               {t('recording.title')}
             </Text>
             <View style={styles.gpsRow}>
-              <LivePulse color={gpsColor} size={6} paused={gpsSignal !== 'good'} />
+              <LivePulse color={gpsColor} size={6} paused={shownSignal !== 'good'} />
               <Text style={[styles.gpsText, { color: gpsColor }]} numberOfLines={1}>
                 {gpsLabel}
               </Text>
@@ -436,7 +441,7 @@ export function IdleView({
                       styles.sportChipText,
                       { color: active ? colors.cardBackground : colors.textSecondary },
                     ]}
-                    numberOfLines={1}
+                    numberOfLines={2}
                   >
                     {sport.name}
                   </Text>
@@ -639,10 +644,15 @@ function SetupChip({
         <Ionicons name={icon} size={17} color={active ? tone : colors.textMuted} />
       </View>
       <View style={{ flex: 1 }}>
-        <Text style={[styles.setupChipLabel, { color: colors.textMuted }]} numberOfLines={1}>
+        <Text
+          style={[styles.setupChipLabel, { color: colors.textMuted }]}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.8}
+        >
           {label.toUpperCase()}
         </Text>
-        <Text style={[styles.setupChipValue, { color: colors.textPrimary }]} numberOfLines={1}>
+        <Text style={[styles.setupChipValue, { color: colors.textPrimary }]} numberOfLines={2}>
           {value}
         </Text>
       </View>

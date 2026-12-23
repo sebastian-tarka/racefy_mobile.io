@@ -205,7 +205,7 @@ export function EventsOverviewSections({
                 />
               </TouchableOpacity>
               {(eventOverview?.ongoing.event_count ?? 0) > 3 && (
-                <TouchableOpacity onPress={() => onShowAll('ongoing')}>
+                <TouchableOpacity style={styles.viewAllTarget} onPress={() => onShowAll('ongoing')}>
                   <Text style={[styles.overviewViewAll, { color: colors.primary }]}>
                     {t('common.viewAll')}
                   </Text>
@@ -239,7 +239,7 @@ export function EventsOverviewSections({
               {t('events.upcomingEvents')}
             </Text>
             {(eventOverview?.upcoming.event_count ?? 0) > 3 && (
-              <TouchableOpacity onPress={() => onShowAll('upcoming')}>
+              <TouchableOpacity style={styles.viewAllTarget} onPress={() => onShowAll('upcoming')}>
                 <Text style={[styles.overviewViewAll, { color: colors.primary }]}>
                   {t('common.viewAll')}
                 </Text>
@@ -260,7 +260,7 @@ export function EventsOverviewSections({
               {t('events.completedEvents')}
             </Text>
             {(eventOverview?.completed.event_count ?? 0) > 3 && (
-              <TouchableOpacity onPress={() => onShowAll('completed')}>
+              <TouchableOpacity style={styles.viewAllTarget} onPress={() => onShowAll('completed')}>
                 <Text style={[styles.overviewViewAll, { color: colors.primary }]}>
                   {t('common.viewAll')}
                 </Text>
@@ -324,6 +324,7 @@ const styles = StyleSheet.create({
     borderRadius: borderRadius.lg,
     marginBottom: spacing.md,
   },
+  viewAllTarget: { minHeight: 44, justifyContent: 'center', paddingLeft: spacing.md },
   overviewViewAll: {
     fontSize: fontSize.sm,
     fontWeight: '500',

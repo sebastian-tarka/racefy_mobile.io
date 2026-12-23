@@ -10,10 +10,12 @@ interface ErrorStateProps {
   message: string;
   /** Shows a "Try again" button when given. */
   onRetry?: () => void;
+  /** A way on when retrying cannot help. */
+  action?: { title: string; onPress: () => void };
 }
 
 /** Full-screen "could not load" state of a detail screen, with an optional retry. */
-export function ErrorState({ message, onRetry }: ErrorStateProps) {
+export function ErrorState({ message, onRetry, action }: ErrorStateProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
 
@@ -22,6 +24,7 @@ export function ErrorState({ message, onRetry }: ErrorStateProps) {
       <Ionicons name="alert-circle-outline" size={64} color={colors.textMuted} />
       <Text style={[styles.message, { color: colors.textSecondary }]}>{message}</Text>
       {onRetry && <Button title={t('common.tryAgain')} onPress={onRetry} variant="primary" />}
+      {action && <Button title={action.title} onPress={action.onPress} variant="outline" />}
     </View>
   );
 }

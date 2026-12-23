@@ -232,7 +232,7 @@ export function ActivitiesFeedPreview({
               </TouchableOpacity>
 
               {isAuthenticated && onViewAllPress && (
-                <TouchableOpacity onPress={onViewAllPress}>
+                <TouchableOpacity style={styles.viewAllTarget} onPress={onViewAllPress}>
                   <Text style={[styles.viewAll, { color: colors.primary }]}>
                     {t('common.viewAll')}
                   </Text>
@@ -313,6 +313,7 @@ const styles = StyleSheet.create({
     fontSize: fontSize.lg,
     fontWeight: '600',
   },
+  viewAllTarget: { minHeight: 44, justifyContent: 'center', paddingLeft: spacing.sm },
   viewAll: {
     fontSize: fontSize.sm,
     fontWeight: '500',
