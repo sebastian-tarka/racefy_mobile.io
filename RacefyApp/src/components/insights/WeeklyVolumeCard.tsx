@@ -35,7 +35,7 @@ export function WeeklyVolumeCard() {
   const { colors } = useTheme();
   const { formatDistanceFromKm, formatPaceFromSecPerKm, getPaceUnit, formatSpeed } = useUnits();
   const [sportId, setSportId] = useState<number | null>(null);
-  const { getSportById } = useSportTypes();
+  const { getSportName } = useSportTypes();
   // The sport list comes from the all-sports answer and stays put while a
   // sport is picked, so the chips do not jump around.
   const [sports, setSports] = useState<WeeklyVolume['sports']>([]);
@@ -80,7 +80,7 @@ export function WeeklyVolumeCard() {
             {sports.map((s) => (
               <FilterChip
                 key={s.sport_type_id}
-                label={getSportById(s.sport_type_id)?.name ?? s.name}
+                label={getSportName(s.sport_type_id) ?? s.name}
                 active={sportId === s.sport_type_id}
                 onPress={() => setSportId(s.sport_type_id)}
               />

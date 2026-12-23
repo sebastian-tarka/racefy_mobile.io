@@ -101,6 +101,11 @@ interface UseSportTypesResult {
   refetch: () => Promise<void>;
   getSportById: (id: number) => SportTypeWithIcon | undefined;
   getSportBySlug: (slug: string) => SportTypeWithIcon | undefined;
+  /**
+   * Translated name by id, only from the server catalogue: the offline fallback
+   * list numbers sports differently (its 3 is swimming, the server's is walking).
+   */
+  getSportName: (id: number | null | undefined) => string | undefined;
   getGpsProfileForSport: (slugOrId: string | number) => GpsProfile;
 }
 
@@ -265,6 +270,14 @@ export function useSportTypes(): UseSportTypesResult {
     [sportTypes],
   );
 
+  const getSportName = useCallback(
+    (id: number | null | undefined): string | undefined =>
+      cachedSportTypes && sportTypes === cachedSportTypes
+        ? sportTypes.find((sport) => sport.id === id)?.name
+        : undefined,
+    [sportTypes],
+  );
+
   const getSportBySlug = useCallback(
     (slug: string): SportTypeWithIcon | undefined => {
       return sportTypes.find((sport) => sport.slug === slug);
@@ -332,6 +345,7 @@ export function useSportTypes(): UseSportTypesResult {
     refetch,
     getSportById,
     getSportBySlug,
+    getSportName,
     getGpsProfileForSport,
   };
 }

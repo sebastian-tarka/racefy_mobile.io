@@ -46,7 +46,7 @@ export function SummaryCard({ data }: SummaryCardProps) {
   const { t } = useTranslation();
   const { colors, isDark } = useTheme();
   const { getDistanceValueFromKm, getDistanceUnit, formatDistanceFromKm } = useUnits();
-  const { getSportById } = useSportTypes();
+  const { getSportName } = useSportTypes();
 
   const formatDistance = (km: number) => {
     const value = getDistanceValueFromKm(km);
@@ -104,7 +104,7 @@ export function SummaryCard({ data }: SummaryCardProps) {
             <View key={sport} style={[styles.sportRow, { borderBottomColor: colors.border }]}>
               <Text style={[styles.sportName, { color: colors.textPrimary }]}>
                 {/* The key is the English name; the id finds the translated one. */}
-                {(stats.sport_type_id != null && getSportById(stats.sport_type_id)?.name) || sport}
+                {getSportName(stats.sport_type_id) ?? sport}
               </Text>
               <View style={styles.sportStats}>
                 <Text style={[styles.sportStat, { color: colors.textSecondary }]}>

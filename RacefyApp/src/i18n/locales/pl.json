@@ -2825,6 +2825,8 @@
       "ahead": "Przed planem",
       "completed": "Osiągnięty",
       "daysLeft_one": "Pozostał {{count}} dzień",
+      "daysLeft_few": "Pozostały {{count}} dni",
+      "daysLeft_many": "Pozostało {{count}} dni",
       "daysLeft_other": "Pozostało {{count}} dni"
     },
     "actions": {
