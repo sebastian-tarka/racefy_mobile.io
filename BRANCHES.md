@@ -41,7 +41,7 @@ w Nagrodach, dolne menu, kafelki sportów, pasek eventu, strefa czasowa.
 - [ ] skala 1.3: łamane nazwy i ucięte rangi odznak na profilu (nienaprawione)
 - [ ] iOS
 
-### `fix/translations` — tłumaczenia i polskie formy liczby mnogiej (od 2026-12-23, tylko lokalnie)
+### `fix/translations` — tłumaczenia i polskie formy liczby mnogiej (zmergowane 2026-12-23)
 
 Na emulatorze (Android, PL): licznik nagród („6 nagród”), cele na profilu („4 aktywne”),
 nazwy sportów w profilu treningowym i w podziale na sporty na profilu.
