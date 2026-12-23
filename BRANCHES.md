@@ -30,8 +30,9 @@ Nie sprawdzone z prawdziwym Pusherem ani na urządzeniu.
 Plan: `RacefyApp/docs/REDESIGN_PLAN.md`. Zrobione kroki 0 (ikony sportu), 1 (dolne menu) i 2 (Start).
 
 - [ ] nowe ikony sportu na emulatorze (feed, nagrywanie, GPX; lista wydarzeń obejrzana)
-- [ ] Start: prawdziwa transmisja w pasie „teraz trenuje”, jasny motyw, wylogowany, iOS,
-      sekcje wydarzeń / ostatniej aktywności / motywacji (konto testowe ich nie dostaje)
+- [ ] Start: prawdziwa transmisja w pasie „teraz trenuje”, wylogowany, iOS; sekcje
+      wydarzeń, wyników i podsumowania tygodnia (na emulatorze tylko z danymi zmyślonymi),
+      ostatniej aktywności i motywacji (wcale)
 - [ ] dolne menu: nagrywanie, pauza i siłowy (pierścień, glify), redukcja ruchu, jasny motyw, iOS
 
 ### `feat/type-scale` → `feat/barlow` → `feat/scroll-fade` (zmergowane 2026-12-23)
