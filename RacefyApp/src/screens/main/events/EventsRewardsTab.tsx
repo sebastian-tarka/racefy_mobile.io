@@ -6,6 +6,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   View,
+  ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -16,6 +17,7 @@ import { logger } from '../../../services/logger';
 import { borderRadius, fontSize, spacing } from '../../../theme';
 import type { Reward } from '../../../types/api';
 import { Text } from '../../../components/ui/Text';
+import { HorizontalFade } from '../../../components/ui/HorizontalFade';
 
 type RewardFilterOption = 'all' | 'points' | 'coupon' | 'badge' | 'prize';
 
@@ -153,27 +155,35 @@ export function EventsRewardsTab({ isAuthenticated, bottomPadding, onOpenEvent }
           { backgroundColor: colors.cardBackground, borderBottomColor: colors.border },
         ]}
       >
-        {rewardFilters.map((filter) => (
-          <TouchableOpacity
-            key={filter.value}
-            style={[
-              styles.filterButton,
-              { backgroundColor: colors.borderLight },
-              rewardFilter === filter.value && { backgroundColor: colors.primary },
-            ]}
-            onPress={() => setRewardFilter(filter.value)}
+        <HorizontalFade color={colors.cardBackground}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.filterContent}
           >
-            <Text
-              style={[
-                styles.filterText,
-                { color: colors.textSecondary },
-                rewardFilter === filter.value && { color: colors.white },
-              ]}
-            >
-              {filter.label}
-            </Text>
-          </TouchableOpacity>
-        ))}
+            {rewardFilters.map((filter) => (
+              <TouchableOpacity
+                key={filter.value}
+                style={[
+                  styles.filterButton,
+                  { backgroundColor: colors.borderLight },
+                  rewardFilter === filter.value && { backgroundColor: colors.primary },
+                ]}
+                onPress={() => setRewardFilter(filter.value)}
+              >
+                <Text
+                  style={[
+                    styles.filterText,
+                    { color: colors.textSecondary },
+                    rewardFilter === filter.value && { color: colors.white },
+                  ]}
+                >
+                  {filter.label}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+        </HorizontalFade>
       </View>
 
       {/* Results count */}
@@ -242,10 +252,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   filterContainer: {
-    flexDirection: 'row',
+    borderBottomWidth: 1,
+  },
+  filterContent: {
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
-    borderBottomWidth: 1,
     gap: spacing.sm,
   },
   filterText: {

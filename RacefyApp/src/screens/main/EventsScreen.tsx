@@ -35,6 +35,7 @@ import { EventsOverviewSections, EventsStatsRow, type EventsFilter } from './eve
 import { useEventSearch } from './events/useEventSearch';
 import { useEventsOverview } from './events/useEventsOverview';
 import { Text } from '../../components/ui/Text';
+import { HorizontalFade } from '../../components/ui/HorizontalFade';
 
 type Props = CompositeScreenProps<
   BottomTabScreenProps<MainTabParamList, 'Events'>,
@@ -216,34 +217,45 @@ export function EventsScreen({ navigation, route }: Props) {
               { backgroundColor: colors.cardBackground, borderBottomColor: colors.border },
             ]}
           >
-            {filters.map((filter) => (
-              <TouchableOpacity
-                key={filter.value}
-                style={[
-                  styles.filterButton,
-                  {
-                    backgroundColor:
-                      activeFilter === filter.value ? colors.textPrimary : 'transparent',
-                    borderColor: activeFilter === filter.value ? colors.textPrimary : colors.border,
-                  },
-                ]}
-                onPress={() => setActiveFilter(filter.value)}
-                accessibilityRole="radio"
-                accessibilityState={{ selected: activeFilter === filter.value }}
+            <HorizontalFade color={colors.cardBackground}>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.filterContent}
               >
-                <Text
-                  style={[
-                    styles.filterText,
-                    {
-                      color:
-                        activeFilter === filter.value ? colors.background : colors.textSecondary,
-                    },
-                  ]}
-                >
-                  {filter.label}
-                </Text>
-              </TouchableOpacity>
-            ))}
+                {filters.map((filter) => (
+                  <TouchableOpacity
+                    key={filter.value}
+                    style={[
+                      styles.filterButton,
+                      {
+                        backgroundColor:
+                          activeFilter === filter.value ? colors.textPrimary : 'transparent',
+                        borderColor:
+                          activeFilter === filter.value ? colors.textPrimary : colors.border,
+                      },
+                    ]}
+                    onPress={() => setActiveFilter(filter.value)}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: activeFilter === filter.value }}
+                  >
+                    <Text
+                      style={[
+                        styles.filterText,
+                        {
+                          color:
+                            activeFilter === filter.value
+                              ? colors.background
+                              : colors.textSecondary,
+                        },
+                      ]}
+                    >
+                      {filter.label}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </ScrollView>
+            </HorizontalFade>
           </View>
 
           {activeFilter === 'all' ? (
@@ -399,10 +411,11 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   filterContainer: {
-    flexDirection: 'row',
+    borderBottomWidth: 1,
+  },
+  filterContent: {
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
-    borderBottomWidth: 1,
     gap: spacing.sm,
   },
   filterButton: {

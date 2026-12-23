@@ -56,7 +56,7 @@ export function EventHero({
         />
       ) : (
         <View style={[styles.placeholder, { backgroundColor: colors.primaryLight + '20' }]}>
-          <Ionicons name={getSportIcon(sportName)} size={72} color={colors.primary} />
+          <Ionicons name={getSportIcon(event.sport_type)} size={72} color={colors.primary} />
         </View>
       )}
 
@@ -100,7 +100,7 @@ export function EventHero({
           <Badge label={t(`eventStatus.${event.status}`, event.status)} variant={event.status} />
           {(sportName || difficultyLabel) && (
             <View style={styles.sportPill}>
-              <Ionicons name={getSportIcon(sportName)} size={13} color="#fff" />
+              <Ionicons name={getSportIcon(event.sport_type)} size={13} color="#fff" />
               <Text style={styles.sportPillText} numberOfLines={1}>
                 {[sportName, difficultyLabel].filter(Boolean).join(' · ')}
               </Text>

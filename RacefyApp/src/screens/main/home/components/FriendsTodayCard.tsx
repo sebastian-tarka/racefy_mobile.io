@@ -85,7 +85,7 @@ export function FriendsTodayCard({ rows, friendsCount, onOpenActivity, onOpenFee
               </Text>
               <View style={styles.metaRow}>
                 <Ionicons
-                  name={getSportIcon(row.sport_type.slug || row.sport_type.name)}
+                  name={getSportIcon(row.sport_type)}
                   size={12}
                   color={sportColor(row.sport_type)}
                 />
