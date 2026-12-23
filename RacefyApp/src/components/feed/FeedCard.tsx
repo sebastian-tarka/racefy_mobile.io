@@ -1,8 +1,6 @@
 import React, { useCallback, useState } from 'react';
-import { View } from 'react-native';
 import { Card } from '../ui/Card';
 import { ReshareModal } from './ReshareModal';
-import { useTheme } from '../../hooks/useTheme';
 import { FeedCardHeader } from './FeedCard.Header';
 import { FeedCardActions } from './FeedCard.Actions';
 import {
@@ -18,8 +16,19 @@ import {
   type FeedPostType,
   getEffectiveType,
   getTypeColors,
-  styles,
 } from './FeedCard.utils';
+import { useTheme } from '../../hooks/useTheme';
+import { borderRadius } from '../../theme';
+import { LinearGradient } from 'expo-linear-gradient';
+
+// Stops short of the rounded corners, so the card needs no clipping.
+const accentStyle = {
+  position: 'absolute',
+  left: -1,
+  top: borderRadius.xl,
+  bottom: borderRadius.xl,
+  width: 2,
+} as const;
 
 // Re-export types for backward compatibility
 const BODY_COMPONENTS: Record<FeedPostType, React.ComponentType<any>> = {
@@ -51,8 +60,8 @@ export const FeedCard = React.memo(function FeedCard({
 }: FeedCardProps) {
   const { colors } = useTheme();
   const type = getEffectiveType(post);
-  const typeColors = getTypeColors(type, colors);
   const Body = BODY_COMPONENTS[type];
+  const typeColors = getTypeColors(type, colors);
   const marginBottom = type === 'general' ? 12 : 20;
   const [menuOpen, setMenuOpen] = useState(false);
   const [reshareModalVisible, setReshareModalVisible] = useState(false);
@@ -77,13 +86,17 @@ export const FeedCard = React.memo(function FeedCard({
     <Card
       style={{
         marginBottom,
-        position: 'relative',
         ...(type === 'challenge' && { overflow: 'hidden' }),
       }}
       noPadding={type === 'challenge'}
     >
+      {/* The type of the post: a thin colour line on the left, fading out at both ends */}
       {type !== 'challenge' && typeColors.accent && (
-        <View style={[styles.accentBar, { backgroundColor: typeColors.accent, opacity: 0.8 }]} />
+        <LinearGradient
+          colors={[`${typeColors.accent}00`, `${typeColors.accent}B3`, `${typeColors.accent}00`]}
+          style={accentStyle}
+          pointerEvents="none"
+        />
       )}
       {type !== 'challenge' && (
         <FeedCardHeader

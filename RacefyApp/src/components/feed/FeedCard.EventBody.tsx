@@ -285,7 +285,6 @@ const evStyles = StyleSheet.create({
 
   // Info bar
   infoBar: {
-    paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,
     paddingBottom: spacing.xs,
   },
@@ -307,7 +306,6 @@ const evStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
   },
   participantsBadge: {

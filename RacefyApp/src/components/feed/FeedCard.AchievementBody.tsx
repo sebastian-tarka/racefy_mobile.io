@@ -85,7 +85,6 @@ export function AchievementBody({ post }: AchievementBodyProps) {
 
 const styles = StyleSheet.create({
   container: {
-    paddingHorizontal: spacing.lg,
     paddingTop: spacing.sm,
     paddingBottom: spacing.md,
   },

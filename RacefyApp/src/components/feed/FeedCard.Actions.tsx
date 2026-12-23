@@ -45,7 +45,14 @@ export function FeedCardActions({
   };
 
   return (
-    <View style={[styles.actionsRow, { borderTopColor: colors.background }]}>
+    <View
+      style={[
+        styles.actionsRow,
+        { borderTopColor: colors.background },
+        // The challenge card is edge to edge, it has no padding to inherit.
+        post.type === 'challenge' && { paddingHorizontal: spacing.lg },
+      ]}
+    >
       <InteractionButton
         variant="like"
         targetType="post"
