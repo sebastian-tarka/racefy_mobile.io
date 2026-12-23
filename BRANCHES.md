@@ -32,6 +32,12 @@ ciemny motyw) oglądane tylko Home, Feed i Profil.
 Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
 i nigdy nie zostały obejrzane na urządzeniu.
 
+### `fix/route-picker-strings` — napisy w wyborze trasy (od 2026-12-23, tylko lokalnie)
+
+Na emulatorze (Android, PL): wybór trasy porównawczej.
+
+- [ ] tytuł biblioteki tras w trybie wyboru
+
 ### `fix/audit-regressions` — poprawki po audycie UI (zmergowane 2026-12-23)
 
 Na emulatorze (Android, PL i EN, czcionka 1.0 i 1.3): filtry wydarzeń i nagród, rozmycie
