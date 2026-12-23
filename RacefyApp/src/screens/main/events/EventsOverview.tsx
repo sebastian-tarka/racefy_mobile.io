@@ -296,6 +296,8 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
   },
   overviewSectionTitle: {
+    // Wraps, so the "view all" beside it stays on screen.
+    flexShrink: 1,
     fontSize: fontSize.lg,
     fontWeight: '600',
   },
