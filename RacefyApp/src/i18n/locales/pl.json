@@ -1660,6 +1660,17 @@
     }
   },
   "permissions": {
+    "settings": {
+      "locationTitle": "Brak dostępu do lokalizacji",
+      "locationMessage": "Włącz dostęp do lokalizacji w ustawieniach urządzenia, aby nagrywać aktywności.",
+      "cameraTitle": "Brak dostępu do aparatu",
+      "cameraMessage": "Włącz dostęp do aparatu w ustawieniach urządzenia, aby robić zdjęcia.",
+      "mediaLibraryTitle": "Brak dostępu do zdjęć",
+      "mediaLibraryMessage": "Włącz dostęp do galerii w ustawieniach urządzenia, aby wybierać zdjęcia.",
+      "servicesTitle": "Usługi lokalizacji są wyłączone",
+      "servicesMessage": "Włącz lokalizację w ustawieniach urządzenia, aby nagrywać aktywności.",
+      "open": "Otwórz ustawienia"
+    },
     "gallery": "Wymagane jest pozwolenie na dostęp do zdjęć.",
     "camera": "Wymagane jest pozwolenie na dostęp do aparatu.",
     "mediaLibrary": "Dostęp do galerii jest potrzebny, aby wybrać zdjęcie."
