@@ -15,7 +15,12 @@ Stan na: **2026-12-23**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
-### `fix/onboarding-ux` — pierwsze uruchomienie i rejestracja (od 2026-12-23, tylko lokalnie)
+## Na `main`, ale niezweryfikowane runtime
+
+Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
+i nigdy nie zostały obejrzane na urządzeniu.
+
+### `fix/onboarding-ux` — pierwsze uruchomienie i rejestracja (zmergowane 2026-12-23)
 
 Na emulatorze z czystymi danymi: rejestracja, zajęty e-mail, anulowanie Google, zgody, „Sign In”.
 
@@ -23,11 +28,6 @@ Na emulatorze z czystymi danymi: rejestracja, zajęty e-mail, anulowanie Google,
 - [ ] anulowanie logowania Google i Apple → brak okna z błędem
 - [ ] rejestracja na fizycznym telefonie: kiedy pojawia się pytanie o powiadomienia
       (emulator o nie nie pyta) i czy nie przykrywa zgód
-
-## Na `main`, ale niezweryfikowane runtime
-
-Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
-i nigdy nie zostały obejrzane na urządzeniu.
 
 ### `fix/ux-next` — Start z widoku tygodnia, język kart Home, przyciski repostu (zmergowane 2026-12-23)
 
