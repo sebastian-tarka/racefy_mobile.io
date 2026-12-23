@@ -15,7 +15,12 @@ Stan na: **2026-12-23**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
-### `fix/push-per-device` — wylogowanie usuwa tylko ten telefon (od 2026-12-23)
+## Na `main`, ale niezweryfikowane runtime
+
+Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
+i nigdy nie zostały obejrzane na urządzeniu.
+
+### `fix/push-per-device` — wylogowanie usuwa tylko ten telefon (zmergowane 2026-12-23)
 
 Para do API `feat/multi-device-push` (tabela `user_devices`, migracja). Najpierw deploy API; aplikacja działa też ze starym API (pole jest ignorowane).
 
@@ -23,11 +28,6 @@ Para do API `feat/multi-device-push` (tabela `user_devices`, migracja). Najpierw
 - [ ] wylogowanie na jednym → drugi dalej dostaje
 - [ ] wylogowanie i logowanie na inne konto → nie przychodzą powiadomienia poprzedniego
 - [ ] po zmianie hasła telefon, na którym ją zmieniono, dalej dostaje powiadomienia (bez restartu); drugi przestaje
-
-## Na `main`, ale niezweryfikowane runtime
-
-Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
-i nigdy nie zostały obejrzane na urządzeniu.
 
 ### `feat/start-from-plan` — „Start” z planu na dziś ustawia sport i cel (zmergowane 2026-12-23)
 
