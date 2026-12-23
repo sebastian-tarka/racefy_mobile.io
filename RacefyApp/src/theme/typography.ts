@@ -1,10 +1,11 @@
-import { Platform } from 'react-native';
-
 /**
- * Font families. Kept out of ./spacing so that file stays free of Platform
- * (its scale tests mock react-native down to Dimensions + PixelRatio).
+ * Font families. Kept out of ./spacing so that file stays free of anything its
+ * scale tests would have to mock.
  */
 export const fontFamily = {
-  /** Tabular figures for set chips ("55×8") and big numbers. */
-  mono: Platform.select({ ios: 'Menlo', android: 'monospace', default: 'monospace' }),
+  /**
+   * Registered natively with all its weights by the expo-font plugin
+   * (app.config.ts), so `fontWeight` picks the right file on both platforms.
+   */
+  base: 'Barlow',
 };

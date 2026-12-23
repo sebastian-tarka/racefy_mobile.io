@@ -1,12 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  FlatList,
-  ActivityIndicator,
-} from 'react-native';
+import { View, StyleSheet, TouchableOpacity, FlatList, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Avatar } from '../ui/Avatar';
@@ -16,6 +9,7 @@ import { logger } from '../../services/logger';
 import { spacing, fontSize, borderRadius } from '../../theme';
 import type { ConversationParticipant } from '../../types/api';
 import { SheetModal } from '../ui/SheetModal';
+import { Text } from '../ui/Text';
 
 interface ParticipantsSheetProps {
   visible: boolean;

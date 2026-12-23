@@ -1,12 +1,13 @@
 import React from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';
 import { formatDurationCompact } from '../../utils/formatDuration';
-import { borderRadius, fontSize, msFont, spacing } from '../../theme';
+import { borderRadius, fontSize, ms, msFont, spacing } from '../../theme';
 import type { ActivityTrendPoint, TrendGranularity } from '../../types/api';
 import type { StatsMetric } from './StatsHeadlineCard';
+import { Text } from '../ui/Text';
 
 interface Props {
   trends: ActivityTrendPoint[];
@@ -17,6 +18,10 @@ interface Props {
 
 /** Column height in dp — enough for a shape, short enough to stay a summary. */
 const CHART_HEIGHT = 96;
+
+// "All time" brings dozens of columns a few points wide, so only every n-th one
+// is labelled and its label is allowed to spill over its neighbours.
+const MAX_LABELS = 6;
 
 /**
  * Is it going up? (design "Racefy v2" → TrendChart.)
@@ -51,6 +56,7 @@ export function StatsTrendCard({ trends, granularity, metric, isLoading }: Props
   const max = Math.max(...values, 1);
   const peak = values.indexOf(Math.max(...values));
   const hasData = values.some((v) => v > 0);
+  const labelStep = Math.ceil(trends.length / MAX_LABELS);
 
   return (
     <View
@@ -101,7 +107,10 @@ export function StatsTrendCard({ trends, granularity, metric, isLoading }: Props
                   ]}
                 />
                 <Text style={[styles.bucket, { color: colors.textMuted }]} numberOfLines={1}>
-                  {bucketLabel(point.period, granularity, i18n.language)}
+                  {/* counted from the end, so the latest period is always named */}
+                  {(trends.length - 1 - index) % labelStep === 0
+                    ? bucketLabel(point.period, granularity, i18n.language)
+                    : ' '}
                 </Text>
               </View>
             );
@@ -158,7 +167,9 @@ const styles = StyleSheet.create({
     gap: spacing.xs + 1,
   },
   peakValue: {
-    fontSize: msFont(10),
+    width: ms(72),
+    textAlign: 'center',
+    fontSize: msFont(11),
     fontWeight: '700',
     fontVariant: ['tabular-nums'],
   },
@@ -168,7 +179,9 @@ const styles = StyleSheet.create({
     marginTop: 'auto',
   },
   bucket: {
-    fontSize: msFont(9),
+    width: ms(36),
+    textAlign: 'center',
+    fontSize: msFont(11),
     fontVariant: ['tabular-nums'],
   },
 });

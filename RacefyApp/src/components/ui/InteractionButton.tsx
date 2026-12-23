@@ -5,7 +5,6 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   TouchableOpacity,
   type ViewStyle,
@@ -18,6 +17,7 @@ import { logger } from '../../services/logger';
 import { fontSize, spacing } from '../../theme';
 import { InteractorsListModal } from '../feed/InteractorsListModal';
 import { getErrorMessage } from '../../utils/errors';
+import { Text } from './Text';
 
 export type InteractionVariant = 'like' | 'boost' | 'comment';
 export type InteractionTargetType = 'post' | 'activity' | 'comment' | 'commentary';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -7,6 +7,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { useVoiceClipPlayer } from '../../hooks/useVoiceClipPlayer';
 import { formatClipSeconds } from '../../services/liveCheer/message';
 import { borderRadius, fontSize, spacing } from '../../theme';
+import { Text } from '../ui/Text';
 
 interface Props {
   /** Signed url or local file; null once the file was purged. */

@@ -1,11 +1,12 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { Image } from 'expo-image';
 import { useTheme } from '../../hooks/useTheme';
 import { avatarSizes } from '../../theme';
 import { TierBadge } from '../rewards/TierBadge';
 import type { ImageVariants, SubscriptionTier } from '../../types/api';
 import { AVATAR_LADDER, pickVariantForWidth } from '../../utils/imageVariants';
+import { Text } from './Text';
 
 interface AvatarProps {
   /** Original avatar URL — the fallback when no variant fits. */

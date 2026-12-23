@@ -26,14 +26,14 @@ export const borderRadius = {
  * cap and will overflow its container at large system font sizes.
  */
 export const fontSize = {
-  xs: msFont(10),
-  sm: msFont(12),
-  md: msFont(14),
-  lg: msFont(16),
-  xl: msFont(18),
-  xxl: msFont(20),
-  xxxl: msFont(24),
-  title: msFont(28),
+  xs: msFont(11),
+  sm: msFont(13),
+  md: msFont(15),
+  lg: msFont(17),
+  xl: msFont(19),
+  xxl: msFont(22),
+  xxxl: msFont(26),
+  title: msFont(30),
 };
 
 export const fontWeight = {

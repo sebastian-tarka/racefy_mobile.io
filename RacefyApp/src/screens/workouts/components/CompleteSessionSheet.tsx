@@ -1,13 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  Modal,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Modal, Platform, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +9,7 @@ import type { ActivityVisibility, WorkoutSessionCompleteInput } from '../../../t
 import { borderRadius, fontSize, msFont, spacing } from '../../../theme';
 import { formatTime } from '../../../utils/formatters';
 import { MAX_SESSION_DURATION_SECONDS } from '../../../utils/sessionDuration';
+import { Text } from '../../../components/ui/Text';
 
 interface Props {
   visible: boolean;

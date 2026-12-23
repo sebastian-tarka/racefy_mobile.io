@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { useTranslation } from 'react-i18next';
 import { BrandLogo, Button, Input, ScreenContainer, SocialSignInSection } from '../../components';
@@ -12,6 +12,7 @@ import type { AuthStackParamList, RootStackParamList } from '../../navigation/ty
 import type { CompositeScreenProps } from '@react-navigation/native';
 import { getErrorMessage } from '../../utils/errors';
 import { AuthBackButton } from './AuthBackButton';
+import { Text } from '../../components/ui/Text';
 
 type Props = CompositeScreenProps<
   NativeStackScreenProps<AuthStackParamList, 'Login'>,

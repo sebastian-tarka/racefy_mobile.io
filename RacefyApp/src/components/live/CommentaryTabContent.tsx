@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, StyleSheet, TouchableOpacity, Text, ActivityIndicator } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { CommentaryFeed } from './CommentaryFeed';
@@ -9,6 +9,7 @@ import { spacing, fontSize, borderRadius } from '../../theme';
 import { api } from '../../services/api';
 import { logger } from '../../services/logger';
 import type { Event, CommentarySettings } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface CommentaryTabContentProps {
   event: Event;

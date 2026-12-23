@@ -1,13 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Share,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Alert, Share, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
@@ -18,6 +10,7 @@ import { triggerHaptic } from '../../hooks/useHaptics';
 import { borderRadius, fontSize, spacing } from '../../theme';
 import { BottomSheet } from '../ui/BottomSheet';
 import type { LiveVisibility } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface Props {
   activityId: number | null;

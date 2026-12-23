@@ -1,8 +1,9 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTheme } from '../../hooks/useTheme';
 import { fontSize, fontWeight, msFont, spacing } from '../../theme';
 import type { StrengthMetric } from './strengthSession';
+import { Text } from '../ui/Text';
 
 /**
  * A row of strength metrics — "Czas · Serie 14/20 · Ćwiczenia 4/6 · RPE 5/10".

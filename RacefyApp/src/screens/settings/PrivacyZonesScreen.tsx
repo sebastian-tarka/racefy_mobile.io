@@ -8,8 +8,6 @@ import {
   ScrollView,
   StyleSheet,
   Switch,
-  Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -27,6 +25,7 @@ import { upgradePromptEmitter } from '../../services/upgradePromptEmitter';
 import { borderRadius, fontSize, spacing } from '../../theme';
 import type { PrivacyZone, PrivacyZoneSuggestion } from '../../types/api';
 import { getErrorStatus } from '../../utils/errors';
+import { Text, TextInput } from '../../components/ui/Text';
 
 export function PrivacyZonesScreen() {
   const { t } = useTranslation();

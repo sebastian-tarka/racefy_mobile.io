@@ -1,10 +1,11 @@
 import React from 'react';
-import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { ScreenContainer } from '../layout/ScreenContainer';
 import { TimeZoneList } from './TimeZoneList';
 import { useTheme } from '../../hooks/useTheme';
 import { fontSize, spacing } from '../../theme';
+import { Text } from './Text';
 
 interface Props {
   visible: boolean;

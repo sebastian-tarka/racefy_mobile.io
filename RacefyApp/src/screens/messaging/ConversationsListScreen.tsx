@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   FlatList,
   TouchableOpacity,
@@ -35,6 +34,7 @@ import type { RootStackParamList } from '../../navigation/types';
 import type { Conversation, MentionSearchUser } from '../../types/api';
 import { formatDate, formatIntlDate } from '../../utils/dateFormat';
 import { lastMessagePreview } from './messageText';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'ConversationsList'>;
 

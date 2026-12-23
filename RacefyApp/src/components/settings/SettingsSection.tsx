@@ -1,9 +1,10 @@
 import React, { useRef, useEffect } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Animated, LayoutAnimation } from 'react-native';
+import { View, TouchableOpacity, StyleSheet, Animated, LayoutAnimation } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { triggerHaptic } from '../../hooks/useHaptics';
 import { spacing, fontSize } from '../../theme';
+import { Text } from '../ui/Text';
 
 interface SettingsSectionProps {
   title: string;

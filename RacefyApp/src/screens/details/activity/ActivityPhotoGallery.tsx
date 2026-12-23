@@ -6,7 +6,6 @@ import {
   NativeSyntheticEvent,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   useWindowDimensions,
   View,
@@ -20,6 +19,7 @@ import { useTheme } from '../../../hooks/useTheme';
 import { borderRadius, fontSize, spacing } from '../../../theme';
 import type { Activity } from '../../../types/api';
 import { PHOTO_LADDER, pickFullSizeUrl, pickVariantForWidth } from '../../../utils/imageVariants';
+import { Text } from '../../../components/ui/Text';
 
 type Photo = NonNullable<Activity['photos']>[number];
 

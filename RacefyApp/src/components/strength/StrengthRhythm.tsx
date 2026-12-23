@@ -1,12 +1,13 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
-import { borderRadius, fontFamily, fontSize, fontWeight, ms, msFont, spacing } from '../../theme';
+import { borderRadius, fontSize, fontWeight, ms, msFont, spacing } from '../../theme';
 import type { StrengthSessionSummary } from '../../types/api';
 import { StrengthSectionLabel } from './StrengthSectionLabel';
 import { hasStrengthSession, restFlex, rhythmItems } from './strengthSession';
 import { useStrengthFormat } from './useStrengthFormat';
+import { Text } from '../ui/Text';
 
 /** Below this the blocks get unreadable, so the strip scrolls sideways instead. */
 const MIN_STRIP_WIDTH = ms(640);
@@ -144,7 +145,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 2,
   },
   blockText: {
-    fontFamily: fontFamily.mono,
     fontSize: fontSize.xs,
     fontWeight: fontWeight.semibold,
   },
@@ -159,8 +159,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   restText: {
-    fontFamily: fontFamily.mono,
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     textAlign: 'center',
   },
   legend: {

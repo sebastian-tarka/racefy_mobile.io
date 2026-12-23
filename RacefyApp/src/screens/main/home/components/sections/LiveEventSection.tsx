@@ -1,11 +1,12 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { ImageBackground } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../../../hooks/useTheme';
 import { spacing, fontSize, borderRadius, withAlpha } from '../../../../../theme';
 import type { HomeSection } from '../../../../../types/api';
 import { pickEventCoverUrl } from '../../../../../components/event/eventFormat';
+import { Text } from '../../../../../components/ui/Text';
 
 interface LiveEventSectionProps {
   section: HomeSection;

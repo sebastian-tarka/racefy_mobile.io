@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -9,6 +9,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize, fontWeight, borderRadius } from '../../theme';
 import type { RootStackParamList } from '../../navigation/types';
 import type { SubscriptionTier } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface LockedInsightCardProps {
   title: string;

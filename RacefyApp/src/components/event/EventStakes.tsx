@@ -1,11 +1,12 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { rankingModeLabel } from './eventFormat';
 import { useTheme } from '../../hooks/useTheme';
 import { msFont } from '../../theme';
 import type { Event } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface Props {
   event: Pick<Event, 'ranking_mode' | 'point_rewards' | 'prizes' | 'coupons'>;

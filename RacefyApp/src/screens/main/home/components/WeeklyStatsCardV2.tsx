@@ -1,5 +1,5 @@
 import React from 'react';
-import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../../hooks/useTheme';
 import { useUnits } from '../../../../hooks/useUnits';
@@ -8,6 +8,7 @@ import { borderRadius, fontSize, fontWeight, spacing } from '../../../../theme';
 import { formatDurationCompact } from '../../../../utils/formatDuration';
 import { StatCard } from './StatCard';
 import type { ActivityStats } from '../../../../types/api';
+import { Text } from '../../../../components/ui/Text';
 
 interface WeeklyStatsCardV2Props {
   stats?: ActivityStats | null; // Opcjonalne statystyki z zewnątrz

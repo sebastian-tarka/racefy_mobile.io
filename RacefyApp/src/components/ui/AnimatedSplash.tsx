@@ -1,3 +1,4 @@
+import { fontFamily } from '../../theme/typography';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
@@ -137,6 +138,7 @@ const styles = StyleSheet.create({
     height: 140,
   },
   wordmark: {
+    fontFamily: fontFamily.base,
     marginTop: 20,
     color: lightColors.onPrimary,
     fontSize: fontSize.title,

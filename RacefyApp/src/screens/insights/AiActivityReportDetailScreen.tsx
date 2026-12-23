@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
@@ -23,6 +22,7 @@ import type { RootStackParamList } from '../../navigation/types';
 import type { AiActivityReport, AiActivityReportStatus } from '../../types/reports';
 import { REPORT_STATUS_COLORS } from './reportStatusColors';
 import { getErrorMessage, getErrorStatus } from '../../utils/errors';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'AiActivityReportDetail'>;
 

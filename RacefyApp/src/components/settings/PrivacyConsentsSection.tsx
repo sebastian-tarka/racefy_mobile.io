@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Switch, ActivityIndicator } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, Switch, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
@@ -12,6 +12,7 @@ import { spacing, fontSize } from '../../theme';
 import type { RootStackParamList } from '../../navigation/types';
 import type { UserConsent, LegalDocumentType } from '../../types/legal';
 import { formatIntlDate } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 

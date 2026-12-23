@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -7,6 +7,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize, borderRadius, type ThemeColors } from '../../theme';
 import { Card } from '../ui';
 import type { OverallRating } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface Props {
   overallRating: OverallRating;

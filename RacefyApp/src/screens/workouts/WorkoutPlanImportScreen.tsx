@@ -4,7 +4,6 @@ import {
   Alert,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -22,6 +21,7 @@ import type { RootStackParamList } from '../../navigation/types';
 import type { WorkoutPlanImportPreview } from '../../types/workouts';
 import { formatPrescription, weekdayShort } from '../../utils/workoutPlanFormat';
 import { getErrorMessage, isApiError } from '../../utils/errors';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'WorkoutPlanImport'>;
 

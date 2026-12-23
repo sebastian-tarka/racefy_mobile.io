@@ -1,7 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
@@ -29,6 +28,7 @@ import { getErrorMessage, getErrorStatus, isApiError } from '../../utils/errors'
 import { stripImagesMetadata } from '../../utils/imageMetadata';
 import { getFilename, getImageMimeType } from '../../utils/mime';
 import { alertImagesLeftOut } from '../../utils/pickImages';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'FeedbackForm'>;
 

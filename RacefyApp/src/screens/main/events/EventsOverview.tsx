@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { EventCard, LiveEventCard } from '../../../components';
@@ -7,6 +7,7 @@ import { useTheme } from '../../../hooks/useTheme';
 import { useUnits } from '../../../hooks/useUnits';
 import { borderRadius, fontSize, spacing } from '../../../theme';
 import type { EventsOverviewData } from './useEventsOverview';
+import { Text } from '../../../components/ui/Text';
 
 export type EventsFilter = 'all' | 'upcoming' | 'ongoing' | 'completed';
 

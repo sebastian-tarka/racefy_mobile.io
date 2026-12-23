@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Card } from '../ui/Card';
 import { EventStakes } from './EventStakes';
@@ -10,6 +10,7 @@ import { borderRadius, fontSize, spacing, msFont } from '../../theme';
 import { getSportIcon } from '../../utils/sportIcon';
 import type { Event } from '../../types/api';
 import { formatDate } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 interface EventCardProps {
   event: Event;
@@ -131,7 +132,7 @@ const styles = StyleSheet.create({
     marginTop: -2,
   },
   badgeSub: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     fontWeight: '800',
     marginTop: 1,
   },

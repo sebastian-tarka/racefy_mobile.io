@@ -6,7 +6,6 @@ import {
   Platform,
   Pressable,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -16,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../../hooks/useTheme';
 import { borderRadius, fontSize, spacing } from '../../../theme';
+import { Text } from '../../../components/ui/Text';
 
 type Choice = 'keep' | 'today' | 'other';
 

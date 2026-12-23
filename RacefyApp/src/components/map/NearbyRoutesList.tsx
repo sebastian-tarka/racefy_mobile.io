@@ -4,14 +4,7 @@
  */
 
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  FlatList,
-  TouchableOpacity,
-  ActivityIndicator,
-} from 'react-native';
+import { View, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
@@ -20,6 +13,7 @@ import { spacing, borderRadius } from '../../theme/spacing';
 import type { NearbyRoute } from './MapboxLiveMap';
 import { fontSize } from '../../theme';
 import { routeKey } from '../../utils/routeKey';
+import { Text } from '../ui/Text';
 
 interface NearbyRoutesListProps {
   routes: NearbyRoute[];

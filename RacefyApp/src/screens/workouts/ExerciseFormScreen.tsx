@@ -5,7 +5,6 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -22,6 +21,7 @@ import type { RootStackParamList } from '../../navigation/types';
 import type { MuscleGroup } from '../../types/workouts';
 import { MUSCLE_GROUPS } from '../../types/workouts';
 import { getErrorMessage, isApiError } from '../../utils/errors';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'ExerciseForm'>;
 

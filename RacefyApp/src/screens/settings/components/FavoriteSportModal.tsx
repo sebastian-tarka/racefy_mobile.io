@@ -4,7 +4,6 @@ import {
   FlatList,
   Modal,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -14,6 +13,7 @@ import { ScreenContainer } from '../../../components';
 import type { SportTypeWithIcon } from '../../../hooks/useSportTypes';
 import { useTheme } from '../../../hooks/useTheme';
 import { fontSize, spacing } from '../../../theme';
+import { Text } from '../../../components/ui/Text';
 
 interface Props {
   visible: boolean;

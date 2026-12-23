@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
@@ -8,6 +8,7 @@ import { formatDurationCompact } from '../../utils/formatDuration';
 import { SegmentedControl } from '../ui/SegmentedControl';
 import { borderRadius, fontSize, msFont, spacing, FONT_CAP } from '../../theme';
 import type { ActivityStats } from '../../types/api';
+import { Text } from '../ui/Text';
 
 export type StatsMetric = 'distance' | 'count' | 'time';
 
@@ -137,7 +138,7 @@ const styles = StyleSheet.create({
   },
   eyebrow: {
     flex: 1,
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '700',
     letterSpacing: 1.4,
   },

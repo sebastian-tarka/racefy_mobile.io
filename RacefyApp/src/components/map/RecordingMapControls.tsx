@@ -4,7 +4,7 @@
  */
 
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
@@ -14,6 +14,7 @@ import { formatTime, formatDistance } from '../../utils/formatters';
 import { calculateAveragePace } from '../../utils/paceCalculator';
 import { fontSize, msFont } from '../../theme';
 import { formatPaceFromSecPerKm } from '../../utils/unitConversions';
+import { Text } from '../ui/Text';
 
 interface RecordingMapControlsProps {
   duration: number;

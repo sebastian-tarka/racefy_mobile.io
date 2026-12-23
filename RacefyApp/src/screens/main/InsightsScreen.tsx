@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { View, Text, ScrollView, RefreshControl, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, ScrollView, RefreshControl, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useFocusEffect } from '@react-navigation/native';
@@ -29,6 +29,7 @@ import type { RootStackParamList } from '../../navigation/types';
 import type { InsightsRangeKey, InsightsResponse, LockedSection } from '../../types/insights';
 import { formatIntlDate } from '../../utils/dateFormat';
 import { getErrorMessage } from '../../utils/errors';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Insights'>;
 

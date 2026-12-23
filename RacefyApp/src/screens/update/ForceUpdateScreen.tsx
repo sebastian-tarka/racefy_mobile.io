@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
@@ -10,6 +10,7 @@ import { useAppConfig } from '../../contexts/AppConfigContext';
 import { BrandLogo, Button } from '../../components';
 import { openUpdateUrl } from '../../utils/externalLinks';
 import { borderRadius, fontSize, spacing } from '../../theme';
+import { Text } from '../../components/ui/Text';
 
 /**
  * Full-screen blocker shown when the running native app version is below

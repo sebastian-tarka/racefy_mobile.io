@@ -1,11 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import React from 'react';
-import { View, Text, StyleSheet, useWindowDimensions } from 'react-native';
+import { View, StyleSheet, useWindowDimensions } from 'react-native';
 import { LineChart } from 'react-native-chart-kit';
 import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';
 import { spacing, fontSize } from '../../theme';
 import type { ActivitySplit } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface BaseChartProps {
   splits: ActivitySplit[];

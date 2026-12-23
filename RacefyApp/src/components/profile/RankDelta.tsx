@@ -1,8 +1,9 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { heroColors, msFont } from '../../theme';
+import { Text } from '../ui/Text';
 
 interface Props {
   /** Places gained since the previously seen rank. Positive = moved up. */

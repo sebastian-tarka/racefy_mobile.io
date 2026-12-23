@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +13,7 @@ import type { SharedPost } from '../../types/api';
 import { formatVolume, hasStrengthSession, isAutoStrengthText, weightUnit } from '../strength';
 import { useUnits } from '../../hooks/useUnits';
 import { PHOTO_LADDER, pickVariantForWidth } from '../../utils/imageVariants';
+import { Text } from '../ui/Text';
 
 const PHOTO_THUMB = 60;
 

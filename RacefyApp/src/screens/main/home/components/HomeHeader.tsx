@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Avatar, NotificationBadge } from '../../../../components';
@@ -7,6 +7,7 @@ import { useTheme } from '../../../../hooks/useTheme';
 import { spacing, borderRadius, fontSize, fontWeight } from '../../../../theme';
 
 import type { ImageVariants, SubscriptionTier } from '../../../../types/api';
+import { Text } from '../../../../components/ui/Text';
 
 interface HomeHeaderProps {
   userName?: string;

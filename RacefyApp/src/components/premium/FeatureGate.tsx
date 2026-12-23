@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
@@ -9,6 +9,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize, borderRadius } from '../../theme';
 import type { RootStackParamList } from '../../navigation/types';
 import type { SubscriptionFeatures } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface FeatureGateProps {
   feature: keyof SubscriptionFeatures;

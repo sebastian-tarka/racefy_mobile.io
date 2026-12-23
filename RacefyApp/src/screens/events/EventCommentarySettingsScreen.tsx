@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   Switch,
@@ -16,10 +15,11 @@ import { useCommentarySettings } from '../../hooks/useCommentarySettings';
 import { useGenerateCommentary } from '../../hooks/useGenerateCommentary';
 import { useTranslation } from 'react-i18next';
 import { spacing, borderRadius, fontSize, msFont } from '../../theme';
-import { ScreenHeader , Card , Button , ErrorState, ScreenContainer } from '../../components';
+import { ScreenHeader, Card, Button, ErrorState, ScreenContainer } from '../../components';
 import { api } from '../../services/api';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { CommentaryStyle, CommentaryLanguage, CommentaryType, Event } from '../../types/api';
+import { Text } from '../../components/ui/Text';
 
 type RootStackParamList = {
   EventCommentarySettings: { eventId: number };

@@ -1,11 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   FlatList,
   TouchableOpacity,
-  TextInput,
   ActivityIndicator,
   Alert,
   Platform,
@@ -20,6 +18,7 @@ import { ScreenContainer, ScreenHeader, Avatar } from '../../components';
 import { spacing, fontSize } from '../../theme';
 import { api } from '../../services/api';
 import type { User } from '../../types/api';
+import { Text, TextInput } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'InviteMember'>;
 

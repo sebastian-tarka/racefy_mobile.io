@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { ImageBackground } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
@@ -11,6 +11,7 @@ import { ProfileActions } from './ProfileActions';
 import { ProfileTabs, TabType } from './ProfileTabs';
 import { spacing, fontSize } from '../../theme';
 import type { UserProfile, FollowStatusValue } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface UserProfileHeaderProps {
   profile: UserProfile;

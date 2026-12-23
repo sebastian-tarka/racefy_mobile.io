@@ -4,8 +4,6 @@ import {
   Alert,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -24,6 +22,7 @@ import { formatTime } from '../../../utils/formatters';
 import { upgradePromptEmitter } from '../../../services/upgradePromptEmitter';
 import { useSubscription } from '../../../hooks/useSubscription';
 import { borderRadius, fontSize, msFont, spacing } from '../../../theme';
+import { Text, TextInput } from '../../../components/ui/Text';
 
 interface FinishViewProps {
   selectedSport: SportTypeWithIcon | null;
@@ -407,7 +406,7 @@ const styles = StyleSheet.create({
     paddingTop: spacing.lg,
   },
   eyebrow: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '700',
     letterSpacing: 1.8,
   },
@@ -466,7 +465,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   rowLabel: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '700',
     letterSpacing: 1.2,
   },

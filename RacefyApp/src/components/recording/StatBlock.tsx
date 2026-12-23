@@ -1,7 +1,8 @@
 import React from 'react';
-import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useTheme } from '../../hooks/useTheme';
 import { FONT_CAP, fontSize, heroColors, msFont, spacing } from '../../theme';
+import { Text } from '../ui/Text';
 
 type StatBlockSize = 'sm' | 'md' | 'lg';
 
@@ -78,7 +79,7 @@ const VALUE_SIZE: Record<StatBlockSize, number> = {
 
 const styles = StyleSheet.create({
   label: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '600',
     letterSpacing: 1.6,
     marginBottom: 3,

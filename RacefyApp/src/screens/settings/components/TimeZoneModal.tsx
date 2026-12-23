@@ -1,11 +1,12 @@
 import React from 'react';
-import { Modal, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { Modal, StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { ScreenContainer, TimeZoneList } from '../../../components';
 import { useTheme } from '../../../hooks/useTheme';
 import { fontSize, spacing } from '../../../theme';
 import { type TimeZoneChoice, getDeviceTimeZone } from '../../../utils/timezone';
+import { Text } from '../../../components/ui/Text';
 
 interface Props {
   visible: boolean;

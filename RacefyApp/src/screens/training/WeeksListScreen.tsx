@@ -4,7 +4,6 @@ import {
   RefreshControl,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -31,7 +30,9 @@ import {
   OptionList,
   ScreenContainer,
   ScreenHeader,
- TrainingPlansSheet , PlanWarningsBanner } from '../../components';
+  TrainingPlansSheet,
+  PlanWarningsBanner,
+} from '../../components';
 import { ProgramSettingsModal } from './components/ProgramSettingsModal';
 import { SessionRow, WeekTile } from './components/WeekListItems';
 import { HintStatusRow } from './components/HintStatusRow';
@@ -47,6 +48,8 @@ import type { RootStackParamList } from '../../navigation/types';
 import type { PausedReason, PlanWarning, TrainingProgram, TrainingWeek } from '../../types/api';
 import { getErrorMessage } from '../../utils/errors';
 import { formatIntlDate, parseLocalDate } from '../../utils/dateFormat';
+import { Text } from '../../components/ui/Text';
+import { HorizontalFade } from '../../components/ui/HorizontalFade';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 type RoutePropType = RouteProp<RootStackParamList, 'TrainingWeeksList'>;
@@ -594,20 +597,22 @@ export function WeeksListScreen({ navigation, route }: Props) {
             <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>
               {t('training.weeksList.browseWeeks')}
             </Text>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.weekStrip}
-            >
-              {weeks.map((week) => (
-                <WeekTile
-                  key={week.id}
-                  week={week}
-                  isSelected={week.id === selectedWeekId}
-                  onSelect={setSelectedWeekId}
-                />
-              ))}
-            </ScrollView>
+            <HorizontalFade>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.weekStrip}
+              >
+                {weeks.map((week) => (
+                  <WeekTile
+                    key={week.id}
+                    week={week}
+                    isSelected={week.id === selectedWeekId}
+                    onSelect={setSelectedWeekId}
+                  />
+                ))}
+              </ScrollView>
+            </HorizontalFade>
           </View>
         )}
 

@@ -1,11 +1,12 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { openExternalUrl } from '../../utils/externalLinks';
 import { useTheme } from '../../hooks/useTheme';
 import { ExpandableContent, PostMedia } from './FeedCard.Media';
 import { styles } from './FeedCard.utils';
 import { borderRadius, fontSize, spacing } from '../../theme';
 import type { Post } from '../../types/api';
+import { Text } from '../ui/Text';
 
 export function SponsoredBody({ post }: { post: Post }) {
   const { colors } = useTheme();

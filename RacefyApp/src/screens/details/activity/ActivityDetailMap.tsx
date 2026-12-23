@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Animated, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { RoutePreview } from '../../../components';
@@ -9,6 +9,7 @@ import { useTheme } from '../../../hooks/useTheme';
 import { isRouteMapPending } from '../../../utils/routeMap';
 import { borderRadius, fontSize, spacing } from '../../../theme';
 import type { Activity, GpsTrack } from '../../../types/api';
+import { Text } from '../../../components/ui/Text';
 
 type CheerPins = React.ComponentProps<typeof RoutePreview>['cheerPins'];
 

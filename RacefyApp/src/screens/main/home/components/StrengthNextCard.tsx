@@ -1,11 +1,12 @@
 import React from 'react';
-import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../../hooks/useTheme';
 import { borderRadius, msFont, spacing } from '../../../../theme';
 import type { NextWorkoutSession } from '../../../../types/workouts';
 import { STRENGTH_ACCENT } from '../../../../utils/workoutPlanFormat';
+import { Text } from '../../../../components/ui/Text';
 
 interface Props {
   next: NextWorkoutSession;
@@ -160,7 +161,7 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   eyebrow: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '600',
     letterSpacing: 1.4,
     textTransform: 'uppercase',

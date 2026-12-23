@@ -5,7 +5,6 @@ import {
   ScrollView,
   StatusBar,
   StyleSheet,
-  Text,
   TouchableOpacity,
   useWindowDimensions,
   View,
@@ -24,6 +23,7 @@ import { VideoPlayerManager } from '../../services/VideoPlayerManager';
 
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
+import { Text } from '../../components/ui/Text';
 
 // All available hero videos — one is picked at random each mount
 const HERO_VIDEOS = [

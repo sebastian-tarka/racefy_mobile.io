@@ -1,7 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
@@ -31,6 +30,7 @@ import { api } from '../../services/api';
 import { getErrorMessage, getErrorStatus } from '../../utils/errors';
 import { stripImageMetadata } from '../../utils/imageMetadata';
 import { alertImagesLeftOut } from '../../utils/pickImages';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'TeamDetail'>;
 type TabType = 'members' | 'stats' | 'events' | 'activities';

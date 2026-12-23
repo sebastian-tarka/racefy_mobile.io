@@ -1,10 +1,11 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { logger } from '../../services/logger';
 import { fontSize, msFont } from '../../theme';
 // Class component — no useTheme(); the error screen is a fixed dark surface, so the static palette is fine.
 import { lightColors } from '../../theme/colors';
 import i18n from '../../i18n';
+import { Text } from './Text';
 
 interface Props {
   children: React.ReactNode;

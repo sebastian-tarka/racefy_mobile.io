@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -8,6 +8,7 @@ import { useTheme } from '../../../hooks/useTheme';
 import { useCurrentWorkoutSession } from '../../../hooks/useCurrentWorkoutSession';
 import type { RootStackParamList } from '../../../navigation/types';
 import { borderRadius, fontSize, spacing, withAlpha } from '../../../theme';
+import { Text } from '../../../components/ui/Text';
 
 /**
  * "Session in progress — Resume" strip. Renders nothing when there is no

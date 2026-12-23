@@ -5,7 +5,6 @@ import {
   Modal,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -19,6 +18,7 @@ import { borderRadius, fontSize, spacing } from '../../../theme';
 import type { SportTypeWithIcon } from '../../../hooks/useSportTypes';
 import type { AiMode, MentalBudget, TrainingProgram } from '../../../types/api';
 import { getErrorMessage } from '../../../utils/errors';
+import { Text } from '../../../components/ui/Text';
 
 interface Props {
   visible: boolean;

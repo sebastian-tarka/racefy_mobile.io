@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { borderRadius, fontSize, spacing } from '../../theme';
 import { logger } from '../../services/logger';
+import { Text } from '../ui/Text';
 
 // Conditional import — only loads if @rnmapbox/maps is installed (native builds).
 let MapboxGL: any = null;

@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   View,
-  Text,
   TouchableOpacity,
   FlatList,
   StyleSheet,
@@ -16,6 +15,7 @@ import { useBlockUser } from '../../hooks/useBlockUser';
 import { ScreenHeader, Avatar, EmptyState, ScreenContainer } from '../../components';
 import { spacing, fontSize, borderRadius } from '../../theme';
 import type { BlockedUser } from '../../types/api';
+import { Text } from '../../components/ui/Text';
 
 export function BlockedUsersScreen() {
   const { t } = useTranslation();

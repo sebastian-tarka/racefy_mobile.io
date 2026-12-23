@@ -5,7 +5,6 @@ import {
   Modal,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -17,6 +16,7 @@ import { api } from '../../../services/api';
 import { logger } from '../../../services/logger';
 import type { ExerciseHistoryEntry } from '../../../types/workouts';
 import { borderRadius, fontSize, spacing } from '../../../theme';
+import { Text } from '../../../components/ui/Text';
 
 interface Props {
   exerciseId: number | null;

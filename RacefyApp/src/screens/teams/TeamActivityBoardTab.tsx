@@ -1,10 +1,11 @@
 import React, { useMemo } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useUnits } from '../../hooks';
 import type { TeamActivityBoardState } from '../../hooks/useTeamActivityBoard';
 import { Button, Card, EmptyState, FilterChip, TeamActivityRow } from '../../components';
 import { fontSize, spacing } from '../../theme';
+import { Text } from '../../components/ui/Text';
 
 interface TeamActivityBoardTabProps {
   board: TeamActivityBoardState;

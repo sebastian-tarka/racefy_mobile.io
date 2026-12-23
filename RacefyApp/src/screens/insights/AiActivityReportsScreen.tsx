@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   FlatList,
   TouchableOpacity,
@@ -23,6 +22,7 @@ import { REPORT_STATUS_COLORS } from './reportStatusColors';
 import { getErrorMessage } from '../../utils/errors';
 import { useMarkSectionSeen } from '../../hooks/useNavBadges';
 import { formatIntlDateTime } from '../../utils/dateFormat';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'AiActivityReports'>;
 

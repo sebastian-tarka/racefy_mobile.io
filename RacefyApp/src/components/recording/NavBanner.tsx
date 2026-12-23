@@ -1,11 +1,12 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { useUnits } from '../../hooks/useUnits';
 import { turnIcon, turnLabelKey, type NavBannerState } from '../../utils/navigationCues';
 import { borderRadius, fontSize, heroColors, msFont, spacing, withAlpha } from '../../theme';
+import { Text } from '../ui/Text';
 
 const IMMINENT_BORDER = 'rgba(147,197,253,0.7)';
 
@@ -280,7 +281,7 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   thenLabel: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '700',
     letterSpacing: 1.2,
   },

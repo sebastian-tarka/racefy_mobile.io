@@ -5,7 +5,6 @@ import {
   Modal,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -28,6 +27,7 @@ import type {
 import { getErrorMessage, getErrorStatus, isApiError } from '../../utils/errors';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
+import { Text } from '../ui/Text';
 
 interface EventAiCoverModalProps {
   visible: boolean;

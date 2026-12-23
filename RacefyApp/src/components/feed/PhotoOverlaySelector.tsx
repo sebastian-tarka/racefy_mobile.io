@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   View,
-  Text,
   TouchableOpacity,
   Image,
   ActivityIndicator,
@@ -23,6 +22,7 @@ import { fixStorageUrl } from '../../config/api';
 import type { Photo, PhotoOverlayFormat } from '../../types/api';
 import { getErrorMessage } from '../../utils/errors';
 import { discardShareFileLater } from '../../utils/shareFiles';
+import { Text } from '../ui/Text';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const GRID_GAP = 2;

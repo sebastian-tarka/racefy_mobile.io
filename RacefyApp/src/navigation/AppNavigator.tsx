@@ -1,3 +1,4 @@
+import { fontFamily } from '../theme/typography';
 import React, { useCallback, useMemo, useState } from 'react';
 import {
   createNavigationContainerRef,
@@ -127,6 +128,16 @@ import {
 } from '../screens/workouts';
 
 // Create navigation ref for use outside of React components (e.g., push notification handlers)
+function withAppFont(fonts: typeof DefaultTheme.fonts): typeof DefaultTheme.fonts {
+  const family = fontFamily.base;
+  return {
+    regular: { ...fonts.regular, fontFamily: family },
+    medium: { ...fonts.medium, fontFamily: family },
+    bold: { ...fonts.bold, fontFamily: family },
+    heavy: { ...fonts.heavy, fontFamily: family },
+  };
+}
+
 const navigationRef = createNavigationContainerRef<RootStackParamList>();
 
 // Deep linking: /reset-password?token=XXX&email=YYY opens the reset flow
@@ -306,7 +317,8 @@ const TAB_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
 
 const styles = StyleSheet.create({
   tabLabel: {
-    fontSize: msFont(10),
+    fontFamily: fontFamily.base,
+    fontSize: msFont(11),
     fontWeight: '600',
   },
 });
@@ -394,7 +406,7 @@ function MainTabNavigator() {
           tabBarBadgeStyle: {
             backgroundColor: colors.primary,
             color: colors.onPrimary,
-            fontSize: msFont(10),
+            fontSize: msFont(11),
             fontWeight: '700',
           },
           tabBarStyle: {
@@ -523,7 +535,8 @@ export function AppNavigator() {
         border: colors.border,
         notification: colors.primary,
       },
-      fonts: isDark ? DarkTheme.fonts : DefaultTheme.fonts,
+      // Headers and tab labels drawn by React Navigation
+      fonts: withAppFont(isDark ? DarkTheme.fonts : DefaultTheme.fonts),
     }),
     [isDark, colors],
   );

@@ -4,7 +4,6 @@ import {
   FlatList,
   RefreshControl,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -16,6 +15,7 @@ import { api } from '../../../services/api';
 import { logger } from '../../../services/logger';
 import { borderRadius, fontSize, spacing } from '../../../theme';
 import type { Reward } from '../../../types/api';
+import { Text } from '../../../components/ui/Text';
 
 type RewardFilterOption = 'all' | 'points' | 'coupon' | 'badge' | 'prize';
 

@@ -1,9 +1,10 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { fontSize, spacing } from '../../theme';
 import type { EventSponsor } from '../../types/api';
+import { Text } from '../ui/Text';
 
 /** "PRESENTED BY {sponsor}" row. */
 export function SponsorRow({ sponsor }: { sponsor: EventSponsor | null | undefined }) {

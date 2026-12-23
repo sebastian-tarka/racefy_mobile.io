@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import {
   View,
-  Text,
-  TextInput,
   TouchableOpacity,
   Modal,
   Pressable,
@@ -18,6 +16,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize, borderRadius } from '../../theme';
 import type { Post } from '../../types/api';
 import { getErrorStatus } from '../../utils/errors';
+import { Text, TextInput } from '../ui/Text';
 
 interface ReshareModalProps {
   visible: boolean;

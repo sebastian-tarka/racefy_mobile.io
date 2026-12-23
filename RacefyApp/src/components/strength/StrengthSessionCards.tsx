@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
 import { useTheme } from '../../hooks/useTheme';
@@ -10,6 +10,7 @@ import { StrengthProgressCard } from './StrengthProgressCard';
 import { StrengthVolumeCard } from './StrengthVolumeCard';
 import { cardStyles } from './cardStyles';
 import { hasStrengthSession } from './strengthSession';
+import { Text } from '../ui/Text';
 
 /**
  * Below the metrics of a strength activity: the athlete's note (owner only —

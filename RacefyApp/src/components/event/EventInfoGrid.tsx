@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
 import { useTheme } from '../../hooks/useTheme';
@@ -10,6 +10,7 @@ import { formatCutoff, rankingModeLabel } from './eventFormat';
 import type { Event } from '../../types/api';
 import { formatDate, getAppLocale } from '../../utils/dateFormat';
 import { eventLocalTimeLine, getDeviceTimeZone } from '../../utils/timezone';
+import { Text } from '../ui/Text';
 
 interface InfoCell {
   label: string;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Card } from '../ui/Card';
 import { useTheme } from '../../hooks/useTheme';
@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { borderRadius, fontSize, spacing, msFont } from '../../theme';
 import type { Reward, RewardType } from '../../types/api';
 import { formatDate } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 interface RewardCardProps {
   reward: Reward;

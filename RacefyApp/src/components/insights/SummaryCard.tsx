@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { InsightCard } from './InsightCard';
@@ -8,6 +8,7 @@ import { useUnits } from '../../hooks/useUnits';
 import { spacing, fontSize, fontWeight, borderRadius } from '../../theme';
 import type { ActivitySummary } from '../../types/insights';
 import { formatCompactNumber } from '../../utils/formatters';
+import { Text } from '../ui/Text';
 
 interface SummaryCardProps {
   data: ActivitySummary;

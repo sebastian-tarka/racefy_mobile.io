@@ -1,13 +1,14 @@
 import React from 'react';
-import { StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
 import { useTheme } from '../../hooks/useTheme';
-import { fontFamily, fontSize, fontWeight, spacing } from '../../theme';
+import { fontSize, fontWeight, spacing } from '../../theme';
 import type { StrengthSessionSummary } from '../../types/api';
 import { percent, skippedExercises, volumeShares } from './strengthSession';
 import { cardStyles } from './cardStyles';
 import { useStrengthFormat } from './useStrengthFormat';
+import { Text } from '../ui/Text';
 
 /** One bar per exercise (scaled to the biggest), kg and share; skipped ones listed below. */
 export function StrengthVolumeCard({
@@ -87,7 +88,6 @@ const styles = StyleSheet.create({
     fontWeight: fontWeight.bold,
   },
   value: {
-    fontFamily: fontFamily.mono,
     fontSize: fontSize.sm,
   },
   track: {

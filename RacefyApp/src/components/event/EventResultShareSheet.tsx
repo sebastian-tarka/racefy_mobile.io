@@ -4,7 +4,6 @@ import {
   ScrollView,
   StyleSheet,
   Switch,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -28,6 +27,7 @@ import type {
   EventResultShareFormat,
   Photo,
 } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface EventResultShareSheetProps {
   visible: boolean;

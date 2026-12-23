@@ -1,10 +1,8 @@
 import React, { useState, useEffect, memo } from 'react';
 import {
   View,
-  Text,
   TouchableOpacity,
   StyleSheet,
-  TextInput,
   ScrollView,
   ActivityIndicator,
   Share,
@@ -23,6 +21,7 @@ import { shareActivityWithImage } from '../../utils/share';
 import type { ShareLinkResponse } from '../../types/api';
 import { SheetModal } from '../ui/SheetModal';
 import { getErrorMessage } from '../../utils/errors';
+import { Text, TextInput } from '../ui/Text';
 
 type ShareableType = 'activity' | 'post' | 'event' | 'comment';
 

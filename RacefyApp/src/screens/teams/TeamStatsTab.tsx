@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useMemo } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useSportTypes } from '../../hooks';
@@ -11,6 +11,7 @@ import { spacing, fontSize, borderRadius, msFont } from '../../theme';
 import { formatCompactNumber, formatTotalTime } from '../../utils/formatters';
 import type { StatsPeriod, RankingSortBy, TrendGranularity } from '../../types/api';
 import { useTeamDistanceFormat } from './useTeamDistanceFormat';
+import { Text } from '../../components/ui/Text';
 
 interface TeamStatsTabProps {
   slug: string;
@@ -505,7 +506,7 @@ const styles = StyleSheet.create({
     minHeight: 4,
   },
   barLabel: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     marginTop: 4,
   },
   barValue: {

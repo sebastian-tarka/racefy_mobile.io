@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, within } from '@testing-library/react-native';
 
 import { StrengthFeedPanel } from '../StrengthFeedPanel';
 import { StrengthRhythm } from '../StrengthRhythm';
@@ -50,8 +50,10 @@ describe('StrengthFeedPanel', () => {
 
   it('paints a heavier-than-last-time set amber and a done one with the accent', () => {
     render(<StrengthFeedPanel session={makeSession()} />);
-    const heavier = screen.getAllByText('55×8')[0].parent?.parent;
-    const same = screen.getByText('50×8').parent?.parent;
+    const tile = (text: string) =>
+      screen.getAllByTestId('set-tile').find((node) => within(node).queryByText(text));
+    const heavier = tile('55×8');
+    const same = tile('50×8');
     expect(heavier).toHaveStyle({ backgroundColor: lightColors.warning });
     expect(same).toHaveStyle({ backgroundColor: lightColors.primary });
   });

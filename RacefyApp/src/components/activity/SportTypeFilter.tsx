@@ -1,11 +1,13 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize, borderRadius } from '../../theme';
 import { sportColor } from '../../utils/sportColor';
 import type { SportTypeWithIcon } from '../../hooks/useSportTypes';
+import { Text } from '../ui/Text';
+import { HorizontalFade } from '../ui/HorizontalFade';
 
 interface SportTypeFilterProps {
   sportTypes: SportTypeWithIcon[];
@@ -32,78 +34,80 @@ export function SportTypeFilter({
 
   return (
     <View style={styles.container}>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-      >
-        {/* All Sports Option */}
-        <TouchableOpacity
-          style={[
-            styles.sportItem,
-            {
-              backgroundColor: isAllSelected ? colors.textPrimary : colors.cardBackground,
-              borderColor: isAllSelected ? colors.textPrimary : colors.border,
-            },
-          ]}
-          onPress={() => onSelectSportType(null)}
-          disabled={isLoading}
-          activeOpacity={0.8}
-          accessibilityRole="radio"
-          accessibilityState={{ selected: isAllSelected }}
+      <HorizontalFade>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.scrollContent}
         >
-          <Ionicons
-            name="grid-outline"
-            size={16}
-            color={isAllSelected ? colors.cardBackground : colors.primary}
-          />
-          <Text
+          {/* All Sports Option */}
+          <TouchableOpacity
             style={[
-              styles.sportLabel,
-              { color: isAllSelected ? colors.cardBackground : colors.textSecondary },
+              styles.sportItem,
+              {
+                backgroundColor: isAllSelected ? colors.textPrimary : colors.cardBackground,
+                borderColor: isAllSelected ? colors.textPrimary : colors.border,
+              },
             ]}
+            onPress={() => onSelectSportType(null)}
+            disabled={isLoading}
+            activeOpacity={0.8}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: isAllSelected }}
           >
-            {t('profile.stats.allSports')}
-          </Text>
-        </TouchableOpacity>
-
-        {/* Individual Sport Types */}
-        {sportTypes.map((sport) => {
-          const isSelected = selectedSportTypeId === sport.id;
-          const tone = sportColor(sport);
-          return (
-            <TouchableOpacity
-              key={sport.id}
+            <Ionicons
+              name="grid-outline"
+              size={16}
+              color={isAllSelected ? colors.cardBackground : colors.primary}
+            />
+            <Text
               style={[
-                styles.sportItem,
-                {
-                  backgroundColor: isSelected ? colors.textPrimary : colors.cardBackground,
-                  borderColor: isSelected ? colors.textPrimary : colors.border,
-                },
+                styles.sportLabel,
+                { color: isAllSelected ? colors.cardBackground : colors.textSecondary },
               ]}
-              onPress={() => onSelectSportType(sport.id)}
-              disabled={isLoading}
-              activeOpacity={0.8}
-              accessibilityRole="radio"
-              accessibilityState={{ selected: isSelected }}
             >
-              <Ionicons
-                name={sport.icon}
-                size={16}
-                color={isSelected ? colors.cardBackground : tone}
-              />
-              <Text
+              {t('profile.stats.allSports')}
+            </Text>
+          </TouchableOpacity>
+
+          {/* Individual Sport Types */}
+          {sportTypes.map((sport) => {
+            const isSelected = selectedSportTypeId === sport.id;
+            const tone = sportColor(sport);
+            return (
+              <TouchableOpacity
+                key={sport.id}
                 style={[
-                  styles.sportLabel,
-                  { color: isSelected ? colors.cardBackground : colors.textSecondary },
+                  styles.sportItem,
+                  {
+                    backgroundColor: isSelected ? colors.textPrimary : colors.cardBackground,
+                    borderColor: isSelected ? colors.textPrimary : colors.border,
+                  },
                 ]}
+                onPress={() => onSelectSportType(sport.id)}
+                disabled={isLoading}
+                activeOpacity={0.8}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: isSelected }}
               >
-                {sport.name}
-              </Text>
-            </TouchableOpacity>
-          );
-        })}
-      </ScrollView>
+                <Ionicons
+                  name={sport.icon}
+                  size={16}
+                  color={isSelected ? colors.cardBackground : tone}
+                />
+                <Text
+                  style={[
+                    styles.sportLabel,
+                    { color: isSelected ? colors.cardBackground : colors.textSecondary },
+                  ]}
+                >
+                  {sport.name}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+      </HorizontalFade>
     </View>
   );
 }

@@ -7,7 +7,6 @@ import {
   Dimensions,
   StatusBar,
   ActivityIndicator,
-  Text,
   Platform,
 } from 'react-native';
 import { useVideoPlayer, VideoView } from 'expo-video';
@@ -16,6 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { spacing, fontSize } from '../../theme';
 import { logger } from '../../services/logger';
 import { useTranslation } from 'react-i18next';
+import { Text } from '../ui/Text';
 
 interface VideoPlayerProps {
   uri: string;

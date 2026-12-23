@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, TouchableOpacity, Text, StyleSheet } from 'react-native';
+import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useSubscription } from '../../hooks/useSubscription';
@@ -7,6 +7,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { upgradePromptEmitter } from '../../services/upgradePromptEmitter';
 import { spacing, fontSize, borderRadius, msFont } from '../../theme';
 import type { SubscriptionFeatures } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface PremiumTeaserProps {
   feature: keyof SubscriptionFeatures;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
@@ -7,6 +7,7 @@ import { borderRadius, fontSize, spacing, msFont } from '../../theme';
 import type { TrainingProgram } from '../../types/api';
 import { TrainingProgramRow } from './TrainingProgramRow';
 import { SheetModal } from '../ui/SheetModal';
+import { Text } from '../ui/Text';
 
 interface TrainingPlansSheetProps {
   visible: boolean;

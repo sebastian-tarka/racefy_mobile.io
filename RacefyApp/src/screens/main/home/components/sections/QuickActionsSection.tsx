@@ -1,9 +1,10 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTheme } from '../../../../../hooks/useTheme';
 import { spacing, fontSize } from '../../../../../theme';
 import { QuickActionsBar } from '../QuickActionsBar';
 import type { HomeSection } from '../../../../../types/api';
+import { Text } from '../../../../../components/ui/Text';
 
 interface QuickActionsSectionProps {
   section: HomeSection;

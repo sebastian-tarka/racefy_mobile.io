@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   Alert,
@@ -30,6 +29,7 @@ import { stripMentionsForApi, apiTokensToLibraryFormat } from '../../utils/menti
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
 import type { Post, Media, Photo, Video, MediaItem } from '../../types/api';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'PostForm'>;
 

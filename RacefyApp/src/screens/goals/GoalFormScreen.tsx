@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
@@ -34,6 +33,7 @@ import type { RootStackParamList } from '../../navigation/types';
 import type { GoalMetric, GoalPeriod, UserGoal } from '../../types/goals';
 import { getErrorMessage, isApiError } from '../../utils/errors';
 import { localDateString, parseLocalDate } from '../../utils/dateFormat';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'GoalForm'>;
 

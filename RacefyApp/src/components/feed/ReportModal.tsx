@@ -1,12 +1,10 @@
 import React, { useState, memo } from 'react';
 import {
   View,
-  Text,
   TouchableOpacity,
   TouchableWithoutFeedback,
   Modal,
   StyleSheet,
-  TextInput,
   ScrollView,
   ActivityIndicator,
 } from 'react-native';
@@ -17,6 +15,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { useReportContent } from '../../hooks/useReportContent';
 import { spacing, fontSize, borderRadius, msFont } from '../../theme';
 import type { ReportableType, ReportReason } from '../../types/api';
+import { Text, TextInput } from '../ui/Text';
 
 interface ReportModalProps {
   visible: boolean;

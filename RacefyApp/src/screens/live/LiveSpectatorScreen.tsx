@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 // Same import as ChatScreen and PostFormScreen: the react-native version does
 // not handle Android, which is exactly how the input ended up under the keyboard.
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
@@ -19,9 +19,11 @@ import {
   MapboxLiveMap,
   ScreenContainer,
   ScreenHeader,
- LiveMessagePanel } from '../../components';
+  LiveMessagePanel,
+} from '../../components';
 import type { RootStackParamList } from '../../navigation/types';
 import type { GpsPoint, LiveMessage } from '../../types/api';
+import { Text } from '../../components/ui/Text';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 type RoutePropType = RouteProp<RootStackParamList, 'LiveSpectator'>;

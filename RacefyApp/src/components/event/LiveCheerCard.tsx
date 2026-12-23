@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Avatar } from '../ui/Avatar';
 import { Card } from '../ui/Card';
@@ -9,6 +9,7 @@ import { useUnits } from '../../hooks/useUnits';
 import { fixStorageUrl } from '../../config/api';
 import { borderRadius, fontSize, spacing, withAlpha } from '../../theme';
 import type { RankedRow } from '../../utils/eventStandings';
+import { Text } from '../ui/Text';
 
 const MAX_ROWS = 5;
 

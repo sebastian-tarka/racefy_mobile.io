@@ -1,8 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
   View,
-  Text,
-  TextInput,
   StyleSheet,
   TouchableOpacity,
   ActivityIndicator,
@@ -26,6 +24,7 @@ import type {
   MentionSearchActivity,
 } from '../../types/api';
 import { pickImages } from '../../utils/pickImages';
+import { Text, TextInput } from '../ui/Text';
 
 const DEBOUNCE_MS = 300;
 

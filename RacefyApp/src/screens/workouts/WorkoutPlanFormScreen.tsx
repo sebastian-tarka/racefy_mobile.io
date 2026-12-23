@@ -1,13 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Alert, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -22,6 +14,7 @@ import type { ScheduleNotes, WorkoutPlan } from '../../types/workouts';
 import { WEEKDAYS } from '../../types/workouts';
 import { weekdayLong } from '../../utils/workoutPlanFormat';
 import { getErrorMessage, isApiError } from '../../utils/errors';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'WorkoutPlanForm'>;
 

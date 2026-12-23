@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Text, TextStyle } from 'react-native';
+import { TextStyle } from 'react-native';
 import {
   useSharedValue,
   withTiming,
@@ -7,6 +7,7 @@ import {
   runOnJS,
   useAnimatedReaction,
 } from 'react-native-reanimated';
+import { Text } from './Text';
 
 interface AnimatedNumberProps {
   value: number;

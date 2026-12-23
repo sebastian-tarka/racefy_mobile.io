@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  ActivityIndicator,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -26,6 +19,8 @@ import type { SportTypeWithIcon } from '../../../hooks/useSportTypes';
 import type { TrackingStatus } from '../../../hooks/useLiveActivity';
 import { EventBar, LivePulse, MapboxLiveMap, NavPreview } from '../../../components';
 import type { MapStyleType } from '../../../components';
+import { Text } from '../../../components/ui/Text';
+import { HorizontalFade } from '../../../components/ui/HorizontalFade';
 
 /** The route layer paints planned routes in blue — the design's own accent. */
 
@@ -390,86 +385,88 @@ export function IdleView({
         {sportsLoading ? (
           <ActivityIndicator color={colors.primary} style={{ marginVertical: spacing.md }} />
         ) : (
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.sportRail}
-          >
-            {railSports.map((sport) => {
-              const active = selectedSport?.id === sport.id;
-              const off = sportLocked && !active;
-              return (
-                <TouchableOpacity
-                  key={sport.id}
-                  style={[
-                    styles.sportChip,
-                    {
-                      backgroundColor: active ? colors.textPrimary : colors.cardBackground,
-                      borderColor: active ? colors.textPrimary : colors.border,
-                      opacity: off ? 0.32 : 1,
-                    },
-                  ]}
-                  onPress={() => onSelectSport(sport)}
-                  disabled={sportLocked}
-                  activeOpacity={0.85}
-                  accessibilityRole="radio"
-                  accessibilityState={{ selected: active, disabled: off }}
-                >
-                  <View
-                    style={[
-                      styles.sportChipIcon,
-                      { backgroundColor: active ? colors.primary : colors.primary + '1A' },
-                    ]}
-                  >
-                    {hasSportTile(sport) ? (
-                      <Image
-                        source={getSportTile(sport, isDark)}
-                        style={StyleSheet.absoluteFill}
-                        contentFit="cover"
-                        transition={120}
-                      />
-                    ) : (
-                      <Ionicons
-                        name={sport.icon}
-                        size={20}
-                        color={active ? colors.onPrimary : colors.primary}
-                      />
-                    )}
-                  </View>
-                  <Text
-                    style={[
-                      styles.sportChipText,
-                      { color: active ? colors.cardBackground : colors.textSecondary },
-                    ]}
-                    numberOfLines={2}
-                  >
-                    {sport.name}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
-
-            <TouchableOpacity
-              style={[
-                styles.sportChip,
-                styles.sportChipGhost,
-                { borderColor: colors.border, opacity: sportLocked ? 0.32 : 1 },
-              ]}
-              onPress={onOpenAllSports}
-              disabled={sportLocked}
-              activeOpacity={0.85}
+          <HorizontalFade>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.sportRail}
             >
-              <View style={[styles.sportChipIcon, { backgroundColor: colors.cardBackground }]}>
-                <Ionicons name="add" size={20} color={colors.textSecondary} />
-              </View>
-              <Text
-                style={[styles.sportChipText, { color: colors.textSecondary }]}
-                numberOfLines={1}
+              {railSports.map((sport) => {
+                const active = selectedSport?.id === sport.id;
+                const off = sportLocked && !active;
+                return (
+                  <TouchableOpacity
+                    key={sport.id}
+                    style={[
+                      styles.sportChip,
+                      {
+                        backgroundColor: active ? colors.textPrimary : colors.cardBackground,
+                        borderColor: active ? colors.textPrimary : colors.border,
+                        opacity: off ? 0.32 : 1,
+                      },
+                    ]}
+                    onPress={() => onSelectSport(sport)}
+                    disabled={sportLocked}
+                    activeOpacity={0.85}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: active, disabled: off }}
+                  >
+                    <View
+                      style={[
+                        styles.sportChipIcon,
+                        { backgroundColor: active ? colors.primary : colors.primary + '1A' },
+                      ]}
+                    >
+                      {hasSportTile(sport) ? (
+                        <Image
+                          source={getSportTile(sport, isDark)}
+                          style={StyleSheet.absoluteFill}
+                          contentFit="cover"
+                          transition={120}
+                        />
+                      ) : (
+                        <Ionicons
+                          name={sport.icon}
+                          size={20}
+                          color={active ? colors.onPrimary : colors.primary}
+                        />
+                      )}
+                    </View>
+                    <Text
+                      style={[
+                        styles.sportChipText,
+                        { color: active ? colors.cardBackground : colors.textSecondary },
+                      ]}
+                      numberOfLines={2}
+                    >
+                      {sport.name}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+
+              <TouchableOpacity
+                style={[
+                  styles.sportChip,
+                  styles.sportChipGhost,
+                  { borderColor: colors.border, opacity: sportLocked ? 0.32 : 1 },
+                ]}
+                onPress={onOpenAllSports}
+                disabled={sportLocked}
+                activeOpacity={0.85}
               >
-                {t('recording.allSports')}
-              </Text>
-            </TouchableOpacity>
-          </ScrollView>
+                <View style={[styles.sportChipIcon, { backgroundColor: colors.cardBackground }]}>
+                  <Ionicons name="add" size={20} color={colors.textSecondary} />
+                </View>
+                <Text
+                  style={[styles.sportChipText, { color: colors.textSecondary }]}
+                  numberOfLines={1}
+                >
+                  {t('recording.allSports')}
+                </Text>
+              </TouchableOpacity>
+            </ScrollView>
+          </HorizontalFade>
         )}
 
         {/* Goal + route */}
@@ -774,7 +771,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.sm,
   },
   sectionLabel: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '700',
     letterSpacing: 1.4,
   },
@@ -869,7 +866,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   setupChipLabel: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     fontWeight: '700',
     letterSpacing: 1,
   },

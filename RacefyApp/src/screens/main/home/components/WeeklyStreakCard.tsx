@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +7,7 @@ import { useTheme } from '../../../../hooks/useTheme';
 import { triggerHaptic } from '../../../../hooks/useHaptics';
 import { spacing, borderRadius, fontSize, fontWeight } from '../../../../theme';
 import type { TrainingDay } from '../../../../hooks/useTrainingReminders';
+import { Text } from '../../../../components/ui/Text';
 
 interface WeeklyStreakCardProps {
   activeDays: boolean[];

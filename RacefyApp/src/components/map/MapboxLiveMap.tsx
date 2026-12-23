@@ -15,7 +15,6 @@ import {
   ActivityIndicator,
   Animated,
   Linking,
-  Text,
   TouchableOpacity,
 } from 'react-native';
 import * as Location from 'expo-location';
@@ -25,6 +24,7 @@ import { useTheme } from '../../hooks/useTheme';
 import type { GpsPoint, GeoJSONLineString, ImageVariants } from '../../types/api';
 import { borderRadius, fontSize, spacing } from '../../theme';
 import { Avatar } from '../ui/Avatar';
+import { Text } from '../ui/Text';
 
 // Conditional import - only loads if @rnmapbox/maps is installed
 let MapboxGL: any = null;

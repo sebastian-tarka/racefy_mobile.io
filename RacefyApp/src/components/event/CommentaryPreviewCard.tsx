@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
@@ -9,6 +9,7 @@ import { api } from '../../services/api';
 import { borderRadius, fontSize, spacing } from '../../theme';
 import type { CommentaryListResponse } from '../../types/api';
 import { formatDate } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 const ACCENT = '#8b5cf6'; // commentary purple accent (matches mockup)
 

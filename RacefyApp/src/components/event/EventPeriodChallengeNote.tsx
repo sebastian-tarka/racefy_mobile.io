@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
@@ -7,6 +7,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { fontSize, spacing } from '../../theme';
 import type { Event } from '../../types/api';
 import { formatDate } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 /** A "most km in a period" event: several activities summed over its window. */
 function isPeriodChallenge(event: Event): boolean {

@@ -4,8 +4,6 @@ import {
   FlatList,
   Modal,
   StyleSheet,
-  Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -18,6 +16,7 @@ import { logger } from '../../../services/logger';
 import { isNetworkFailure } from '../../../utils/errors';
 import type { Exercise, ExerciseReference } from '../../../types/workouts';
 import { borderRadius, fontSize, spacing } from '../../../theme';
+import { Text, TextInput } from '../../../components/ui/Text';
 
 interface Props {
   visible: boolean;

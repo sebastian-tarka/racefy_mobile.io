@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Avatar } from '../ui/Avatar';
 import { useTheme } from '../../hooks/useTheme';
@@ -8,6 +8,7 @@ import { borderRadius, fontSize, spacing } from '../../theme';
 import { formatDurationCompact } from '../../utils/formatDuration';
 import { getSportTheme } from '../../utils/sportTheme';
 import type { Activity } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface ActivityCompactCardProps {
   activity: Activity;

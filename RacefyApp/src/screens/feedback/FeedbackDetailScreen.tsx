@@ -1,13 +1,5 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  TextInput,
-  Alert,
-} from 'react-native';
+import { View, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import {
@@ -31,6 +23,7 @@ import {
 } from './feedbackColors';
 import { getErrorStatus } from '../../utils/errors';
 import { formatIntlDate } from '../../utils/dateFormat';
+import { Text, TextInput } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'FeedbackDetail'>;
 

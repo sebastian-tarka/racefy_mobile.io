@@ -5,8 +5,6 @@ import {
   FlatList,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -26,6 +24,8 @@ import type { RootStackParamList } from '../../navigation/types';
 import type { Exercise, MuscleGroup } from '../../types/workouts';
 import { MUSCLE_GROUPS } from '../../types/workouts';
 import { getErrorMessage, isApiError } from '../../utils/errors';
+import { Text, TextInput } from '../../components/ui/Text';
+import { HorizontalFade } from '../../components/ui/HorizontalFade';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'ExerciseLibrary'>;
 type Scope = 'all' | 'mine' | 'global';
@@ -191,34 +191,39 @@ export function ExerciseLibraryScreen({ navigation }: Props) {
           </TouchableOpacity>
         ))}
       </View>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.groupRow}
-      >
-        {MUSCLE_GROUPS.map((g) => {
-          const active = group === g;
-          return (
-            <TouchableOpacity
-              key={g}
-              style={[
-                styles.groupChip,
-                {
-                  backgroundColor: active ? colors.primary + '22' : colors.cardBackground,
-                  borderColor: active ? colors.primary : colors.border,
-                },
-              ]}
-              onPress={() => setGroup(active ? null : g)}
-            >
-              <Text
-                style={[styles.chipText, { color: active ? colors.primary : colors.textSecondary }]}
+      <HorizontalFade>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.groupRow}
+        >
+          {MUSCLE_GROUPS.map((g) => {
+            const active = group === g;
+            return (
+              <TouchableOpacity
+                key={g}
+                style={[
+                  styles.groupChip,
+                  {
+                    backgroundColor: active ? colors.primary + '22' : colors.cardBackground,
+                    borderColor: active ? colors.primary : colors.border,
+                  },
+                ]}
+                onPress={() => setGroup(active ? null : g)}
               >
-                {t(`strengthPlans.muscleGroups.${g}`)}
-              </Text>
-            </TouchableOpacity>
-          );
-        })}
-      </ScrollView>
+                <Text
+                  style={[
+                    styles.chipText,
+                    { color: active ? colors.primary : colors.textSecondary },
+                  ]}
+                >
+                  {t(`strengthPlans.muscleGroups.${g}`)}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+      </HorizontalFade>
 
       <FlatList
         data={items}

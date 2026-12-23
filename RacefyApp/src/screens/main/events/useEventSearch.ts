@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Animated, Keyboard, TextInput } from 'react-native';
+import { Animated, Keyboard } from 'react-native';
+import type { TextInput } from '../../../components/ui/Text';
 import { api } from '../../../services/api';
 import { logger } from '../../../services/logger';
 import type { Event } from '../../../types/api';

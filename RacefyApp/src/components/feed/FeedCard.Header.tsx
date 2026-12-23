@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, Modal, StyleSheet, Pressable } from 'react-native';
+import { View, TouchableOpacity, Modal, StyleSheet, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Avatar } from '../ui/Avatar';
@@ -9,6 +9,7 @@ import { spacing, fontSize, borderRadius } from '../../theme';
 import type { Post } from '../../types/api';
 import { type FeedPostType, getTypeColors, getTypeIcon, styles } from './FeedCard.utils';
 import { formatTimeAgo } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 interface MenuBottomSheetProps {
   isOwner: boolean;

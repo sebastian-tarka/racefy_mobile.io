@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import { View, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RouteProp } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
@@ -28,6 +28,7 @@ import type { TrainingWeek, Activity } from '../../types/api';
 import { getErrorMessage } from '../../utils/errors';
 import { formatIntlDate } from '../../utils/dateFormat';
 import { formatMinutes } from '../../utils/formatDuration';
+import { Text } from '../../components/ui/Text';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 type RoutePropType = RouteProp<RootStackParamList, 'TrainingWeekDetail'>;

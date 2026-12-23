@@ -1,9 +1,7 @@
 import React, { useState, useCallback, useRef } from 'react';
 import {
   View,
-  TextInput,
   ScrollView,
-  Text,
   TouchableOpacity,
   StyleSheet,
   type ViewStyle,
@@ -17,6 +15,7 @@ import { api } from '../../services/api';
 import { logger } from '../../services/logger';
 import { spacing, fontSize, borderRadius } from '../../theme';
 import type { MentionSearchUser, MentionSearchEvent, MentionSearchActivity } from '../../types/api';
+import { TextInput, Text } from '../ui/Text';
 
 interface MentionInputProps {
   value: string;

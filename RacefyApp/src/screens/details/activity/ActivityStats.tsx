@@ -1,8 +1,8 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { Card, PremiumTeaser , StrengthMetricStrip, strengthMetrics } from '../../../components';
+import { Card, PremiumTeaser, StrengthMetricStrip, strengthMetrics } from '../../../components';
 import { useSubscription } from '../../../hooks/useSubscription';
 import { useTheme } from '../../../hooks/useTheme';
 import { useUnits } from '../../../hooks/useUnits';
@@ -10,6 +10,7 @@ import { fontSize, spacing } from '../../../theme';
 import type { Activity } from '../../../types/api';
 import { formatDuration } from '../../../utils/formatDuration';
 import { paceSeconds, visibleMovingTime } from '../../../utils/movingTime';
+import { Text } from '../../../components/ui/Text';
 
 type StrengthSession = NonNullable<Activity['strength_session']>;
 

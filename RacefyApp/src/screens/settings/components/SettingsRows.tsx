@@ -1,10 +1,11 @@
 import React from 'react';
-import { StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { triggerHaptic } from '../../../hooks/useHaptics';
 import { useTheme } from '../../../hooks/useTheme';
 import { fontSize, spacing } from '../../../theme';
 import type { NotificationChannelSettings, UserPreferences } from '../../../types/api';
+import { Text } from '../../../components/ui/Text';
 
 interface SettingsRowProps {
   icon: keyof typeof Ionicons.glyphMap;

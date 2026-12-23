@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, LayoutChangeEvent } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, LayoutChangeEvent } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import Animated, {
@@ -12,6 +12,7 @@ import { useTheme } from '../../../../hooks/useTheme';
 import { spacing, fontSize, borderRadius, fontWeight } from '../../../../theme';
 import type { TrainingTip } from '../../../../types/api';
 import { TIP_CATEGORY_CONFIG } from '../../../../utils/tipCategory';
+import { Text } from '../../../../components/ui/Text';
 
 interface CollapsibleTipCardProps {
   tip: TrainingTip;

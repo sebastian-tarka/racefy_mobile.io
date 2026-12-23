@@ -1,10 +1,11 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { InsightCard } from './InsightCard';
 import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize, fontWeight, borderRadius, msFont } from '../../theme';
 import type { TimePatterns } from '../../types/insights';
+import { Text } from '../ui/Text';
 
 interface TimePatternsCardProps {
   data: TimePatterns;
@@ -188,7 +189,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   hourLabel: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
   },
   dayRow: {
     flexDirection: 'row',

@@ -5,7 +5,6 @@ import {
   RefreshControl,
   SectionList,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -54,6 +53,7 @@ import type {
   User,
   UserStats,
 } from '../../types/api';
+import { Text } from '../../components/ui/Text';
 
 type Props = BottomTabScreenProps<MainTabParamList, 'Profile'>;
 

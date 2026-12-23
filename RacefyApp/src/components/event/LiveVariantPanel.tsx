@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Avatar } from '../ui/Avatar';
 import { Card } from '../ui/Card';
@@ -15,6 +15,7 @@ import {
   sumBy,
 } from '../../utils/eventStandings';
 import type { Event } from '../../types/api';
+import { Text } from '../ui/Text';
 
 const EVEREST_M = 8849;
 const MAX_MARKERS = 6;
@@ -299,7 +300,7 @@ const styles = StyleSheet.create({
     borderRadius: borderRadius.sm,
   },
   flagText: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     fontWeight: '800',
     letterSpacing: 0.5,
   },

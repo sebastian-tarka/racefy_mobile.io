@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { rankingModeLabel } from './eventFormat';
@@ -7,6 +7,7 @@ import { EventRewardsSheet, type RewardGroup, type RewardItem } from './EventRew
 import { useTheme } from '../../hooks/useTheme';
 import { borderRadius, msFont, spacing } from '../../theme';
 import type { Event } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface Props {
   event: Event;

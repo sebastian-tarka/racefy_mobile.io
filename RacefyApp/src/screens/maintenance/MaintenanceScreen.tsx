@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, StyleSheet, ActivityIndicator } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -8,6 +8,7 @@ import { useMaintenance } from '../../hooks/useMaintenance';
 import { Button, BrandLogo } from '../../components';
 import { spacing, fontSize, borderRadius } from '../../theme';
 import { formatIntlDate, formatIntlTime } from '../../utils/dateFormat';
+import { Text } from '../../components/ui/Text';
 
 export function MaintenanceScreen() {
   const { t } = useTranslation();

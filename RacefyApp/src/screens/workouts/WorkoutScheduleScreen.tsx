@@ -5,7 +5,6 @@ import {
   FlatList,
   RefreshControl,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -30,6 +29,7 @@ import { ResumeSessionSheet } from './components/ResumeSessionSheet';
 import { SessionConflictDialog, type SessionConflict } from './components/SessionConflictDialog';
 import { getErrorMessage } from '../../utils/errors';
 import { formatIntlDate, localDateString, parseLocalDate } from '../../utils/dateFormat';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'WorkoutSchedule'>;
 

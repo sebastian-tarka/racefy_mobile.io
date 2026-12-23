@@ -4,8 +4,6 @@ import {
   Animated,
   FlatList,
   StyleSheet,
-  Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -15,6 +13,7 @@ import { EmptyState, EventCard } from '../../../components';
 import { useTheme } from '../../../hooks/useTheme';
 import { borderRadius, fontSize, spacing } from '../../../theme';
 import type { EventSearch } from './useEventSearch';
+import { Text, TextInput } from '../../../components/ui/Text';
 
 /** The sliding search field under the header. */
 export function EventsSearchBar({ search }: { search: EventSearch }) {

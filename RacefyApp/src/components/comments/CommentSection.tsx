@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { CommentItem } from './CommentItem';
@@ -12,6 +12,7 @@ import { logger } from '../../services/logger';
 import { emitRefresh } from '../../services/refreshEvents';
 import { fontSize, spacing } from '../../theme';
 import type { Comment, CommentableType, MediaItem, User } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface CommentSectionParts {
   header: React.ReactNode;
@@ -134,24 +135,27 @@ export function CommentSection({
     emitRefresh('feed');
   };
 
-  const handleDeleteComment = useCallback(async (commentId: number) => {
-    await api.deleteComment(commentId);
-    // The API removes a top-level comment together with its replies and takes all of them out of
-    // comments_count (API 2026-11-09), so the local count drops by the whole thread.
-    const deletedTopLevel = comments.find((c) => c.id === commentId);
-    const removed = 1 + (deletedTopLevel?.replies?.length ?? 0);
-    setComments((prev) => {
-      // Remove from top-level
-      const filtered = prev.filter((c) => c.id !== commentId);
-      // Only recreate comment objects that actually have the deleted reply
-      return filtered.map((c) => {
-        if (!c.replies?.some((r) => r.id === commentId)) return c;
-        return { ...c, replies: c.replies!.filter((r) => r.id !== commentId) };
+  const handleDeleteComment = useCallback(
+    async (commentId: number) => {
+      await api.deleteComment(commentId);
+      // The API removes a top-level comment together with its replies and takes all of them out of
+      // comments_count (API 2026-11-09), so the local count drops by the whole thread.
+      const deletedTopLevel = comments.find((c) => c.id === commentId);
+      const removed = 1 + (deletedTopLevel?.replies?.length ?? 0);
+      setComments((prev) => {
+        // Remove from top-level
+        const filtered = prev.filter((c) => c.id !== commentId);
+        // Only recreate comment objects that actually have the deleted reply
+        return filtered.map((c) => {
+          if (!c.replies?.some((r) => r.id === commentId)) return c;
+          return { ...c, replies: c.replies!.filter((r) => r.id !== commentId) };
+        });
       });
-    });
-    setLocalCommentsCount((prev) => Math.max(0, prev - removed));
-    emitRefresh('feed');
-  }, [comments]);
+      setLocalCommentsCount((prev) => Math.max(0, prev - removed));
+      emitRefresh('feed');
+    },
+    [comments],
+  );
 
   const handleEditComment = useCallback(
     async (

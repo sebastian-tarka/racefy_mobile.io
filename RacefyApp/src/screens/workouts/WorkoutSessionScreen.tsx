@@ -4,7 +4,6 @@ import {
   Alert,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -38,6 +37,7 @@ import { ExerciseHistoryModal } from './components/ExerciseHistoryModal';
 import { ExercisePickerModal } from './components/ExercisePickerModal';
 import { getErrorMessage, isNetworkFailure } from '../../utils/errors';
 import { LONG_SESSION_SECONDS, MAX_SESSION_DURATION_SECONDS } from '../../utils/sessionDuration';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'WorkoutSession'>;
 
@@ -813,7 +813,7 @@ const styles = StyleSheet.create({
   },
   sessionVolume: {
     color: heroColors.inkSoft,
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontVariant: ['tabular-nums'],
   },
   segments: {
@@ -870,7 +870,7 @@ const styles = StyleSheet.create({
   },
   column: {
     flex: 1,
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '600',
     letterSpacing: 1,
     textAlign: 'center',

@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Avatar } from '../../../../components';
@@ -9,6 +9,7 @@ import { borderRadius, msFont, spacing } from '../../../../theme';
 import type { FriendTodayActivity } from '../../../../types/api';
 import { sportColor } from '../../../../utils/sportColor';
 import { getSportIcon } from '../../../../utils/sportIcon';
+import { Text } from '../../../../components/ui/Text';
 
 interface Props {
   rows: FriendTodayActivity[];

@@ -7,7 +7,6 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -41,6 +40,7 @@ import type {
 } from '../../types/api';
 import { getErrorMessage, getErrorStatus, isTimeoutError } from '../../utils/errors';
 import { formatIntlDate, localDateString } from '../../utils/dateFormat';
+import { Text } from '../../components/ui/Text';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 

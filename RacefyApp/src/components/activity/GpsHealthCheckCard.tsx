@@ -6,7 +6,7 @@
  */
 
 import React, { useCallback } from 'react';
-import { Alert, Linking, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Linking, Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import * as Location from 'expo-location';
@@ -18,6 +18,7 @@ import {
   requestIgnoreBatteryOptimizations,
 } from '../../services/batteryOptimization';
 import { borderRadius, fontSize, spacing } from '../../theme';
+import { Text } from '../ui/Text';
 
 interface Props {
   health: GpsHealthState;

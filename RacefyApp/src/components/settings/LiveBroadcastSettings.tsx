@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -7,6 +7,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { useLivePreferences } from '../../hooks/useLivePreferences';
 import { borderRadius, fontSize, spacing } from '../../theme';
 import type { LiveVisibility } from '../../types/api';
+import { Text } from '../ui/Text';
 
 const VISIBILITY_ORDER: LiveVisibility[] = ['followers', 'public', 'selected'];
 

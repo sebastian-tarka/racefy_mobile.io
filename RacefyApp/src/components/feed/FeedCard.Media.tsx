@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { FeedVideo } from '../media/FeedVideo';
 import { AutoDisplayImage } from '../media/AutoDisplayImage';
@@ -22,6 +22,7 @@ import {
   useImageGallery,
   styles,
 } from './FeedCard.utils';
+import { Text } from '../ui/Text';
 
 export function ExpandableContent({
   text,

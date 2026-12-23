@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -8,6 +8,7 @@ import { borderRadius, fontSize, spacing } from '../../theme';
 import { reverseGeocode } from '../../services/geocoding';
 import { getAppLocale } from '../../utils/dateFormat';
 import { Button } from '../ui/Button';
+import { Text } from '../ui/Text';
 
 export interface PickedLocation {
   latitude: number;

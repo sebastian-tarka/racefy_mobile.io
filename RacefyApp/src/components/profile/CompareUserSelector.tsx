@@ -1,7 +1,6 @@
 import React, { useState, memo } from 'react';
 import {
   View,
-  Text,
   TouchableOpacity,
   Modal,
   FlatList,
@@ -14,6 +13,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { Avatar } from '../ui/Avatar';
 import { spacing, fontSize, borderRadius } from '../../theme';
 import type { User } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface CompareUserSelectorProps {
   following: User[];

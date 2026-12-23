@@ -1,7 +1,8 @@
 import React from 'react';
-import { StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
 import { useTheme } from '../../hooks/useTheme';
-import { borderRadius, fontFamily, fontSize, fontWeight, spacing } from '../../theme';
+import { borderRadius, fontSize, fontWeight, spacing } from '../../theme';
+import { Text } from '../ui/Text';
 
 /**
  * Amber "record" chip: "↑ Wiosłowanie sztangą +5 kg", "+5 kg vs plan".
@@ -66,7 +67,5 @@ const styles = StyleSheet.create({
   label: {
     flexShrink: 1,
   },
-  value: {
-    fontFamily: fontFamily.mono,
-  },
+  value: {},
 });

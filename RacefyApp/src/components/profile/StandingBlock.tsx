@@ -1,11 +1,12 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { RankDelta } from './RankDelta';
 import { useTheme } from '../../hooks/useTheme';
 import { heroColors, msFont, spacing } from '../../theme';
 import type { UserPointStats } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface Props {
   stats: UserPointStats | null;

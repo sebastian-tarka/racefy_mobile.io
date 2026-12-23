@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, StyleSheet, Alert, Switch, Text, Platform, ScrollView } from 'react-native';
+import { View, StyleSheet, Alert, Switch, Platform, ScrollView } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -17,6 +17,7 @@ import {
 import { spacing, fontSize } from '../../theme';
 import { api } from '../../services/api';
 import { emitRefresh } from '../../services/refreshEvents';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'TeamForm'>;
 

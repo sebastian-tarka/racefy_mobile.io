@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dimensions, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Dimensions, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
@@ -27,6 +27,7 @@ import {
 } from '../strength';
 import { formatDate, formatTimeAgo } from '../../utils/dateFormat';
 import { paceSeconds } from '../../utils/movingTime';
+import { Text } from '../ui/Text';
 
 interface PostCardProps {
   post: Post;

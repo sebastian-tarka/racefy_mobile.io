@@ -2,6 +2,14 @@
 
 This document describes the UI patterns and conventions used in the Racefy Mobile app.
 
+## Text and font
+
+The app is set in **Barlow**. Always import `Text` and `TextInput` from
+`components/ui/Text`, never from `react-native` (ESLint enforces it). Pick the
+weight with `fontWeight` (400–800); do not name per-weight families. Figures are
+tabular everywhere. Text drawn by something else (`Animated.Text`, SVG, a
+library) needs `fontFamily: fontFamily.base` from `theme/typography`.
+
 ## Components
 
 ### ScreenHeader

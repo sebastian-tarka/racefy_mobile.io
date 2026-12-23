@@ -1,15 +1,16 @@
 import React from 'react';
-import { StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
 import { useTheme } from '../../hooks/useTheme';
-import { borderRadius, fontFamily, fontSize, fontWeight, spacing } from '../../theme';
+import { borderRadius, fontSize, fontWeight, spacing } from '../../theme';
 import { formatTarget } from '../../utils/workoutPlanFormat';
 import type { StrengthExercise, StrengthSessionSummary } from '../../types/api';
 import { StrengthChip } from './StrengthChip';
 import { cardStyles } from './cardStyles';
 import { isSkippedExercise, overPlanKg } from './strengthSession';
 import { useStrengthFormat } from './useStrengthFormat';
+import { Text } from '../ui/Text';
 
 /**
  * The exercises set by set. On a phone one tile per exercise instead of the
@@ -164,12 +165,10 @@ const styles = StyleSheet.create({
     fontWeight: fontWeight.bold,
   },
   plan: {
-    fontFamily: fontFamily.mono,
     fontSize: fontSize.sm,
     marginTop: 2,
   },
   volume: {
-    fontFamily: fontFamily.mono,
     fontSize: fontSize.md,
     fontWeight: fontWeight.semibold,
   },
@@ -201,7 +200,6 @@ const styles = StyleSheet.create({
     fontSize: fontSize.xs,
   },
   setValue: {
-    fontFamily: fontFamily.mono,
     fontSize: fontSize.xs,
     fontWeight: fontWeight.semibold,
     marginTop: 1,

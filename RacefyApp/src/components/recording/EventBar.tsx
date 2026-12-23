@@ -1,10 +1,11 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { msFont, spacing } from '../../theme';
 import type { Event } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface Props {
   /** The pinned event, or null when nothing is pinned. */
@@ -181,7 +182,7 @@ const styles = StyleSheet.create({
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   metaItem: { flexDirection: 'row', alignItems: 'center', gap: 3, flexShrink: 1, opacity: 0.8 },
   label: { fontSize: msFont(9.5), fontWeight: '700', letterSpacing: 1.1 },
-  metaText: { fontSize: msFont(10), fontWeight: '600', flexShrink: 1 },
+  metaText: { fontSize: msFont(11), fontWeight: '600', flexShrink: 1 },
   title: { fontSize: msFont(13), fontWeight: '700', marginTop: 1 },
   clear: {
     width: 30,

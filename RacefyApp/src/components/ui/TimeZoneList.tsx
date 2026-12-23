@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { FlatList, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { borderRadius, fontSize, spacing } from '../../theme';
 import { filterTimeZones, formatTimeZone, listTimeZones } from '../../utils/timezone';
+import { Text, TextInput } from './Text';
 
 interface Props {
   selected: string | null;

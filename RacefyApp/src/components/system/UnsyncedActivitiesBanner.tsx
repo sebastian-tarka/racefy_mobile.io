@@ -1,10 +1,11 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { useUnsyncedActivitiesCount } from '../../hooks/useUnsyncedActivities';
 import { spacing, msFont } from '../../theme';
+import { Text } from '../ui/Text';
 
 interface Props {
   onPress: () => void;

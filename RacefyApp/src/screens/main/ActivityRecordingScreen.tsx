@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Alert, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Alert, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import {
@@ -88,6 +88,7 @@ import { api } from '../../services/api';
 import { logger } from '../../services/logger';
 import { getErrorMessage } from '../../utils/errors';
 import { formatTime } from '../../utils/formatters';
+import { Text } from '../../components/ui/Text';
 
 const MILESTONE_ORDER = [
   'first_5km',

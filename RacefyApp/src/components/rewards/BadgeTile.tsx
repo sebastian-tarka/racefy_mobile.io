@@ -1,11 +1,12 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { lightColors, msFont, type ThemeColors } from '../../theme';
 import type { BadgeReward } from '../../types/api';
+import { Text } from '../ui/Text';
 
 /** Fallback tints for the four tiers, used when the server sends no colour. */
 const rarityFallback = (colors: ThemeColors): Record<BadgeReward['badge']['rarity'], string> => ({
@@ -162,7 +163,7 @@ const styles = StyleSheet.create({
     lineHeight: msFont(13),
   },
   rarity: {
-    fontSize: msFont(9),
+    fontSize: msFont(11),
     fontWeight: '700',
     letterSpacing: 0.9,
     textTransform: 'uppercase',

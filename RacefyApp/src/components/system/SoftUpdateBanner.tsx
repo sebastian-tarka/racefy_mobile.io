@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Alert, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -9,6 +9,7 @@ import { useAppVersion } from '../../hooks/useAppVersion';
 import { logger } from '../../services/logger';
 import { openUpdateUrl } from '../../utils/externalLinks';
 import { borderRadius, fontSize, spacing } from '../../theme';
+import { Text } from '../ui/Text';
 
 /**
  * Top-of-screen dismissable banner shown when a newer (but not mandatory)

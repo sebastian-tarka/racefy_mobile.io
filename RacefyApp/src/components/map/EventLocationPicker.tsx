@@ -1,12 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  Keyboard,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Keyboard, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
@@ -21,6 +14,7 @@ import {
 import type { GeoJSONLineString } from '../../types/api';
 import { Input } from '../ui/Input';
 import { LocationMapModal, PickedLocation } from './LocationMapModal';
+import { Text } from '../ui/Text';
 
 // Conditional import — only loads if @rnmapbox/maps is installed (native builds).
 let MapboxGL: any = null;

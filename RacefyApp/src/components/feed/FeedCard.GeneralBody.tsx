@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
@@ -13,6 +13,7 @@ import { borderRadius, fontSize, spacing, msFont, withAlpha } from '../../theme'
 import type { ThemeColors } from '../../theme/colors';
 import type { Post, TaggedEvent } from '../../types/api';
 import { formatIntlDate } from '../../utils/dateFormat';
+import { Text } from '../ui/Text';
 
 /** Accent of the tagged-event block per post type; the tint and border follow it. */
 function tagEventColors(postType: string, colors: ThemeColors) {

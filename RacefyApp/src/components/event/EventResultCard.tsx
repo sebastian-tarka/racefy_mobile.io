@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Avatar } from '../ui/Avatar';
@@ -13,6 +13,7 @@ import { type RankedRow, metricForMode, rowUsername } from '../../utils/eventSta
 import { formatPrimaryMetric } from './EventLiveResults';
 import { BibBox } from './LiveMyPlaceCard';
 import type { EventRankingMode, EventViewerResult } from '../../types/api';
+import { Text } from '../ui/Text';
 
 interface EventResultCardProps {
   result: EventViewerResult;
@@ -350,7 +351,7 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   statLabel: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     fontWeight: '700',
     letterSpacing: 0.4,
     marginTop: 2,

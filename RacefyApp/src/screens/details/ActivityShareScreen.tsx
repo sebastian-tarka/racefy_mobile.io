@@ -1,10 +1,15 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, ScrollView, TouchableOpacity, Text, Alert } from 'react-native';
+import { View, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import * as Clipboard from 'expo-clipboard';
 import { useTranslation } from 'react-i18next';
-import { ScreenHeader, ShareFormatSelector, ScreenContainer , PhotoOverlaySelector } from '../../components';
+import {
+  ScreenHeader,
+  ShareFormatSelector,
+  ScreenContainer,
+  PhotoOverlaySelector,
+} from '../../components';
 import { useTheme } from '../../hooks/useTheme';
 import { spacing, fontSize, borderRadius } from '../../theme';
 import { shareActivityWithImage, shareToApp } from '../../utils/share';
@@ -13,6 +18,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
 import type { ShareLinkResponse } from '../../types/api';
 import { getErrorMessage } from '../../utils/errors';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'ActivityShare'>;
 

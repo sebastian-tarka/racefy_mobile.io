@@ -1,9 +1,10 @@
 import React, { useRef, useState } from 'react';
-import { LayoutChangeEvent, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { LayoutChangeEvent, StyleSheet, TouchableOpacity, View } from 'react-native';
 import YoutubePlayer, { YoutubeIframeRef } from 'react-native-youtube-iframe';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import { fontSize, spacing } from '../../theme';
+import { Text } from '../ui/Text';
 
 interface YouTubeEmbedProps {
   embedId: string;

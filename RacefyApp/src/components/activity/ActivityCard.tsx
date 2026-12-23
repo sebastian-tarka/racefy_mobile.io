@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { Card } from '../ui/Card';
@@ -20,6 +20,7 @@ import { formatDate } from '../../utils/dateFormat';
 import { paceSeconds } from '../../utils/movingTime';
 import { isRouteMapPending } from '../../utils/routeMap';
 import { RouteMapPlaceholder } from '../map/RouteMapPlaceholder';
+import { Text } from '../ui/Text';
 
 interface ActivityCardProps {
   activity: Activity;

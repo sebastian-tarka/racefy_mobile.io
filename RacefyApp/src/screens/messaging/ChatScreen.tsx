@@ -1,10 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   FlatList,
-  TextInput,
   TouchableOpacity,
   Platform,
   ActivityIndicator,
@@ -18,7 +16,7 @@ import { isSameDay } from 'date-fns/isSameDay';
 import { isToday } from 'date-fns/isToday';
 import { isYesterday } from 'date-fns/isYesterday';
 import { isThisYear } from 'date-fns/isThisYear';
-import { Avatar, Loading, ParticipantsSheet, ScreenContainer , SheetModal } from '../../components';
+import { Avatar, Loading, ParticipantsSheet, ScreenContainer, SheetModal } from '../../components';
 import { useFeatureFlags } from '../../hooks/useFeatureFlags';
 import { useMessages } from '../../hooks/useMessages';
 import { useTheme } from '../../hooks/useTheme';
@@ -44,6 +42,7 @@ import {
 } from '../../utils/chatAttachments';
 
 import { linkId } from '../../navigation/linkingGuards';
+import { Text, TextInput } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Chat'>;
 

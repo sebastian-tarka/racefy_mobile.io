@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
@@ -11,6 +11,7 @@ import { findSportTypeStat, normalizeSportTypeStats } from '../../utils/sportTyp
 import { sportColor } from '../../utils/sportColor';
 import type { ActivityStats } from '../../types/api';
 import type { StatsMetric } from './StatsHeadlineCard';
+import { Text } from '../ui/Text';
 
 interface Props {
   stats: ActivityStats | null;
@@ -233,7 +234,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs,
   },
   meta: {
-    fontSize: msFont(10),
+    fontSize: msFont(11),
     marginTop: spacing.xs + 1,
   },
 });

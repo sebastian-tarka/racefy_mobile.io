@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { Image } from 'expo-image';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
@@ -7,6 +7,7 @@ import { spacing, fontSize, borderRadius, msFont, withAlpha } from '../../theme'
 import type { ThemeColors } from '../../theme';
 import { fixStorageUrl } from '../../config/api';
 import type { Post } from '../../types/api';
+import { Text } from '../ui/Text';
 
 function getRarityConfig(
   colors: ThemeColors,

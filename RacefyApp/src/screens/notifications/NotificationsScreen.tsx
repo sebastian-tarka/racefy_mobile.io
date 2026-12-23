@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   FlatList,
   RefreshControl,
@@ -22,6 +21,7 @@ import { emitRefresh } from '../../services/refreshEvents';
 import { spacing, fontSize } from '../../theme';
 import { resolveNotificationTarget } from '../../utils/notificationRouting';
 import type { Notification } from '../../types/api';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Notifications'>;
 

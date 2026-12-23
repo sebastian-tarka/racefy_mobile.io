@@ -1,11 +1,9 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   FlatList,
   TouchableOpacity,
-  TextInput,
   RefreshControl,
   ActivityIndicator,
 } from 'react-native';
@@ -18,6 +16,7 @@ import { useTeamsStanding } from '../../hooks/useTeamsStanding';
 import { ScreenContainer, ScreenHeader, TeamCard } from '../../components';
 import { useRefreshOn } from '../../services/refreshEvents';
 import { spacing, fontSize } from '../../theme';
+import { Text, TextInput } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'TeamsList'>;
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { SocialShareModal } from './SocialShareModal';
 import { InteractionButton } from '../ui/InteractionButton';
@@ -7,6 +7,7 @@ import { useTheme } from '../../hooks/useTheme';
 import type { Post } from '../../types/api';
 import { spacing } from '../../theme';
 import { styles } from './FeedCard.utils';
+import { Text } from '../ui/Text';
 
 interface FeedCardActionsProps {
   post: Post;

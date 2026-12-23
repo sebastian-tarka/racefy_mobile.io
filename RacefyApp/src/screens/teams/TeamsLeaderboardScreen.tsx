@@ -1,7 +1,6 @@
 import React, { useState, useCallback, useMemo } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   FlatList,
   TouchableOpacity,
@@ -25,6 +24,7 @@ import { spacing, fontSize, msFont } from '../../theme';
 import { formatTotalTime } from '../../utils/formatters';
 import type { StatsPeriod, LeaderboardSortBy, TeamLeaderboardEntry } from '../../types/api';
 import { useTeamDistanceFormat } from './useTeamDistanceFormat';
+import { Text } from '../../components/ui/Text';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'TeamsLeaderboard'>;
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
@@ -10,6 +10,7 @@ import type { EventSeriesStatus, EventSeriesSummary } from '../../types/api';
 import { formatDate } from '../../utils/dateFormat';
 import { getErrorMessage } from '../../utils/errors';
 import { Button } from '../ui/Button';
+import { Text } from '../ui/Text';
 
 interface EventSeriesCardProps {
   series: EventSeriesSummary;

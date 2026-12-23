@@ -1,8 +1,9 @@
 import React from 'react';
-import { Text } from 'react-native';
+
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../../hooks/useTheme';
 import { splitCommentaryMentions, type CommentaryMention } from '../../utils/mentions';
+import { Text } from '../ui/Text';
 
 /**
  * Commentary text (rendered inside a parent <Text>) with each participant's "@handle" from the API

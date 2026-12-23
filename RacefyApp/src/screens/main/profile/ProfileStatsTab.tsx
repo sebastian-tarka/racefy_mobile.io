@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import {
@@ -22,6 +22,7 @@ import type { User, UserPointStats } from '../../../types/api';
 import type { PeriodOption, TimeRange } from '../../../utils/dateRanges';
 import type { ProfileStatsFilters } from './useProfileStatsFilters';
 import type { ProfileScreenNavigationProp } from './ProfileHeader';
+import { Text } from '../../../components/ui/Text';
 
 const TIME_RANGE_OPTIONS: PeriodOption<TimeRange>[] = [
   { value: 'all_time', labelKey: 'profile.stats.timeRange.allTime' },

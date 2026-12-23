@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Polyline } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 import { InsightCard } from './InsightCard';
@@ -11,6 +11,8 @@ import { api } from '../../services/api';
 import { fontSize, fontWeight, spacing } from '../../theme';
 import type { TempoMetric, WeeklyVolume, WeeklyVolumeWeek } from '../../types/insights';
 import { formatDuration } from '../../utils/formatDuration';
+import { Text } from '../ui/Text';
+import { HorizontalFade } from '../ui/HorizontalFade';
 
 const BAR_HEIGHT = 96;
 const TEMPO_HEIGHT = 56;
@@ -62,25 +64,27 @@ export function WeeklyVolumeCard() {
   return (
     <InsightCard title={t('insights.weekly.title')} icon="bar-chart">
       {sports.length > 1 && (
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.chips}
-        >
-          <FilterChip
-            label={t('insights.weekly.allSports')}
-            active={sportId == null}
-            onPress={() => setSportId(null)}
-          />
-          {sports.map((s) => (
+        <HorizontalFade color={colors.cardBackground}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.chips}
+          >
             <FilterChip
-              key={s.sport_type_id}
-              label={s.name}
-              active={sportId === s.sport_type_id}
-              onPress={() => setSportId(s.sport_type_id)}
+              label={t('insights.weekly.allSports')}
+              active={sportId == null}
+              onPress={() => setSportId(null)}
             />
-          ))}
-        </ScrollView>
+            {sports.map((s) => (
+              <FilterChip
+                key={s.sport_type_id}
+                label={s.name}
+                active={sportId === s.sport_type_id}
+                onPress={() => setSportId(s.sport_type_id)}
+              />
+            ))}
+          </ScrollView>
+        </HorizontalFade>
       )}
 
       {isLoading && !data ? (
