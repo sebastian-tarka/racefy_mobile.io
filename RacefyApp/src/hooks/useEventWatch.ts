@@ -3,6 +3,7 @@ import { Alert } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { api } from '../services/api';
 import { logger } from '../services/logger';
+import { getErrorMessage } from '../utils/errors';
 
 interface UseEventWatchParams {
   eventId: number;
@@ -53,7 +54,9 @@ export function useEventWatch({
     } catch (err: unknown) {
       setIsWatching(!next); // revert
       const message =
-        err instanceof Error ? err.message : t('eventDetail.watchFailed', 'Could not update');
+        err instanceof Error
+          ? getErrorMessage(err)
+          : t('eventDetail.watchFailed', 'Could not update');
       logger.error('api', 'Watch toggle failed', { eventId, error: err });
       Alert.alert(t('common.error'), message);
     } finally {

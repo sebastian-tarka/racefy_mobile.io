@@ -197,7 +197,6 @@ export function EventLiveScreen({ route, navigation }: Props) {
     try {
       await api.registerForEvent(event.id);
       await refetchEvent();
-      Alert.alert(t('common.success'), t('eventDetail.registrationSuccess'));
     } catch (err: unknown) {
       logger.error('api', 'Live join failed', { eventId, error: err });
       const message = getErrorMessage(err, t('eventDetail.registrationFailed'));
