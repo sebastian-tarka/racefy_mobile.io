@@ -728,6 +728,17 @@
     },
     "create": "Utwórz"
   },
+  "race": {
+    "title": "Zawody",
+    "register": "Zapisz się",
+    "interested": "Interesuje mnie",
+    "notInterested": "Usuń z moich zawodów",
+    "website": "Strona zawodów",
+    "youAreRegistered": "Masz już zapis na te zawody.",
+    "cancelled": "Ta edycja została odwołana.",
+    "unavailable": "Te zawody nie są dostępne.",
+    "loadFailed": "Nie udało się wczytać zawodów."
+  },
   "eventDetail": {
     "title": "Szczegóły wydarzenia",
     "loading": "Ładowanie wydarzenia...",

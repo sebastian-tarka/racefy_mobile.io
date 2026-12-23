@@ -7,6 +7,7 @@ export * from './commentary';
 export * from './common';
 export * from './effortAnalysis';
 export * from './events';
+export * from './races';
 export * from './feedback';
 export * from './home';
 export * from './live';
