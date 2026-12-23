@@ -22,7 +22,7 @@ Para do API `feat/multi-device-push` (tabela `user_devices`, migracja). Najpierw
 - [ ] dwa telefony na jednym koncie → powiadomienie dochodzi na oba
 - [ ] wylogowanie na jednym → drugi dalej dostaje
 - [ ] wylogowanie i logowanie na inne konto → nie przychodzą powiadomienia poprzedniego
-- [ ] po zmianie hasła i ponownym uruchomieniu aplikacji powiadomienia wracają
+- [ ] po zmianie hasła telefon, na którym ją zmieniono, dalej dostaje powiadomienia (bez restartu); drugi przestaje
 
 ## Na `main`, ale niezweryfikowane runtime
 
