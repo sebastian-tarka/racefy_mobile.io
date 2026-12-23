@@ -9,13 +9,21 @@
 import React, { useRef, useEffect, useState, useMemo, useCallback } from 'react';
 import { routeKey, type RouteSource } from '../../utils/routeKey';
 import { routeFeature, settledBoundary } from '../../utils/routeChunks';
-import { View, StyleSheet, ActivityIndicator, Animated, Text } from 'react-native';
+import {
+  View,
+  StyleSheet,
+  ActivityIndicator,
+  Animated,
+  Linking,
+  Text,
+  TouchableOpacity,
+} from 'react-native';
 import * as Location from 'expo-location';
 import { logger } from '../../services/logger';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
 import type { GpsPoint, GeoJSONLineString, ImageVariants } from '../../types/api';
-import { fontSize } from '../../theme';
+import { borderRadius, fontSize, spacing } from '../../theme';
 import { Avatar } from '../ui/Avatar';
 
 // Conditional import - only loads if @rnmapbox/maps is installed
@@ -161,26 +169,52 @@ function MapboxLiveMapBase({
     }
   }, [isFollowing, onFollowUserChanged]);
 
-  // Fetch current location for preview when currentPosition is null (idle state)
+  // Preview position for the idle map. Retried while there is none: the permission
+  // is granted or refused outside this component (the parent's prompt, system
+  // settings) and the first read after that often fails. Never prompts.
+  const [locationDenied, setLocationDenied] = useState(false);
+  const waiting = !currentPosition && !previewLocation;
+  // `athlete` is a new object on every parent render, so depend on the flag.
+  const isSpectator = !!athlete;
+
   useEffect(() => {
-    if (!mapboxAvailable) return;
-    if (!currentPosition && !previewLocation) {
-      Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced })
-        .then((loc) => {
-          setPreviewLocation({
-            lat: loc.coords.latitude,
-            lng: loc.coords.longitude,
-          });
-          logger.debug('gps', 'Preview location acquired', {
-            lat: loc.coords.latitude,
-            lng: loc.coords.longitude,
-          });
-        })
-        .catch((err) => {
-          logger.warn('gps', 'Failed to get preview location', { error: err?.message });
+    if (!mapboxAvailable || !waiting) return;
+    let alive = true;
+    let busy = false;
+    const attempt = async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        const { status } = await Location.getForegroundPermissionsAsync();
+        if (!alive) return;
+        // A spectator waits for the athlete's position, so no message about their own.
+        setLocationDenied(!isSpectator && status === 'denied');
+        if (status !== 'granted') return;
+        const loc = await Location.getCurrentPositionAsync({
+          accuracy: Location.Accuracy.Balanced,
+          // With location services off this would open the system dialog on every
+          // retry. Asking is left to the parent, which does it once.
+          mayShowUserSettingsDialog: false,
         });
-    }
-  }, [currentPosition, previewLocation, mapboxAvailable]);
+        if (!alive) return;
+        setPreviewLocation({ lat: loc.coords.latitude, lng: loc.coords.longitude });
+        logger.debug('gps', 'Preview location acquired', {
+          lat: loc.coords.latitude,
+          lng: loc.coords.longitude,
+        });
+      } catch (error) {
+        logger.debug('gps', 'Failed to get preview location', { error });
+      } finally {
+        busy = false;
+      }
+    };
+    attempt();
+    const timer = setInterval(attempt, 2000);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+    };
+  }, [mapboxAvailable, waiting, isSpectator]);
 
   // Use preview location if tracking hasn't started, otherwise use live position
   const displayPosition = currentPosition || previewLocation;
@@ -307,10 +341,32 @@ function MapboxLiveMapBase({
       >
         {/* Full screen, the recording sheet covers the lower half: keep the message above it. */}
         <View style={[styles.loadingOverlay, !height && styles.loadingAboveSheet]}>
-          <ActivityIndicator size="large" color={colors.primary} />
-          <Text style={[styles.loadingText, { color: colors.textMuted }]}>
-            {t('recording.fetchingLocation')}
-          </Text>
+          {locationDenied ? (
+            <>
+              <Text style={[styles.loadingText, { color: colors.textPrimary }]}>
+                {t('permissions.settings.locationTitle')}
+              </Text>
+              <Text style={[styles.deniedMessage, { color: colors.textMuted }]}>
+                {t('permissions.settings.locationMessage')}
+              </Text>
+              <TouchableOpacity
+                style={[styles.deniedButton, { borderColor: colors.primary }]}
+                onPress={() => Linking.openSettings()}
+                accessibilityRole="button"
+              >
+                <Text style={[styles.deniedButtonText, { color: colors.primary }]}>
+                  {t('permissions.settings.open')}
+                </Text>
+              </TouchableOpacity>
+            </>
+          ) : (
+            <>
+              <ActivityIndicator size="large" color={colors.primary} />
+              <Text style={[styles.loadingText, { color: colors.textMuted }]}>
+                {t('recording.fetchingLocation')}
+              </Text>
+            </>
+          )}
         </View>
       </View>
     );
@@ -630,5 +686,24 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 12,
     fontSize: fontSize.md,
+  },
+  deniedMessage: {
+    marginTop: spacing.xs,
+    // Clear of the map controls on the right.
+    paddingHorizontal: spacing.xl * 2,
+    textAlign: 'center',
+    fontSize: fontSize.sm,
+  },
+  deniedButton: {
+    marginTop: spacing.md,
+    minHeight: 44,
+    justifyContent: 'center',
+    paddingHorizontal: spacing.lg,
+    borderWidth: 1,
+    borderRadius: borderRadius.lg,
+  },
+  deniedButtonText: {
+    fontSize: fontSize.md,
+    fontWeight: '600',
   },
 });
