@@ -270,13 +270,10 @@ export function useSportTypes(): UseSportTypesResult {
     [sportTypes],
   );
 
-  const getSportName = useCallback(
-    (id: number | null | undefined): string | undefined =>
-      cachedSportTypes && sportTypes === cachedSportTypes
-        ? sportTypes.find((sport) => sport.id === id)?.name
-        : undefined,
-    [sportTypes],
-  );
+  // Read from the cache, which only ever holds the server's answer. Each hook
+  // instance fetches for itself, so comparing it with `sportTypes` is no test.
+  const getSportName = (id: number | null | undefined): string | undefined =>
+    cachedSportTypes?.find((sport) => sport.id === id)?.name;
 
   const getSportBySlug = useCallback(
     (slug: string): SportTypeWithIcon | undefined => {

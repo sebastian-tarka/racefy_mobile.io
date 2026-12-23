@@ -53,7 +53,11 @@ export function SportSplitCard({
         metric === 'count' ? entry.count : metric === 'time' ? entry.duration : entry.distance;
       return {
         ...entry,
-        name: getSportName(entry.sportTypeId) ?? entry.name ?? sport?.name,
+        name:
+          getSportName(entry.sportTypeId) ??
+          // A sport the catalogue no longer lists still has a translation by slug.
+          (entry.slug ? t(`sports.${entry.slug}`, entry.name ?? '') || undefined : entry.name) ??
+          sport?.name,
         icon: sport?.icon,
         // Same colour the chip above uses, so a sport is recognisable by hue.
         tone: sportColor({ slug: entry.slug ?? sport?.slug, id: entry.sportTypeId ?? undefined }),
