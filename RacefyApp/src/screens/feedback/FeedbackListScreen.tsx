@@ -24,6 +24,7 @@ import {
 import { formatIntlDate } from '../../utils/dateFormat';
 import { useMarkSectionSeen } from '../../hooks/useNavBadges';
 import { Text } from '../../components/ui/Text';
+import { HorizontalFade } from '../../components/ui/HorizontalFade';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'FeedbackList'>;
 
@@ -170,13 +171,15 @@ export function FeedbackListScreen({ navigation }: Props) {
       />
 
       <View style={styles.filtersContainer}>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.filtersContent}
-        >
-          {STATUS_FILTERS.map(renderFilterChip)}
-        </ScrollView>
+        <HorizontalFade>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.filtersContent}
+          >
+            {STATUS_FILTERS.map(renderFilterChip)}
+          </ScrollView>
+        </HorizontalFade>
       </View>
 
       <FlatList

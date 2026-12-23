@@ -81,6 +81,7 @@ import {
 import { formatTimeZone } from '../../utils/timezone';
 import { formatDate } from '../../utils/dateFormat';
 import { Text } from '../../components/ui/Text';
+import { HorizontalFade } from '../../components/ui/HorizontalFade';
 
 export function EventFormScreen({ navigation, route }: Props) {
   const { eventId } = route.params || {};
@@ -543,67 +544,69 @@ export function EventFormScreen({ navigation, route }: Props) {
         />
 
         {/* Tab bar */}
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{
-            paddingHorizontal: spacing.md,
-            paddingVertical: spacing.sm,
-            gap: spacing.sm,
-          }}
-          style={{ flexGrow: 0, borderBottomWidth: 1, borderBottomColor: colors.border }}
-        >
-          {(['basic', 'scoring', 'rewards', 'team', 'ai'] as EventFormTab[]).map((tab) => {
-            const isActive = activeTab === tab;
-            const errCount = getTabErrorCount(tab);
-            return (
-              <TouchableOpacity
-                key={tab}
-                onPress={() => setActiveTab(tab)}
-                style={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  paddingHorizontal: spacing.md,
-                  paddingVertical: spacing.sm,
-                  borderRadius: 999,
-                  backgroundColor: isActive ? colors.primary : colors.cardBackground,
-                  borderWidth: 1,
-                  borderColor: isActive ? colors.primary : colors.border,
-                  gap: spacing.xs,
-                }}
-              >
-                <Text
+        <HorizontalFade>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{
+              paddingHorizontal: spacing.md,
+              paddingVertical: spacing.sm,
+              gap: spacing.sm,
+            }}
+            style={{ flexGrow: 0, borderBottomWidth: 1, borderBottomColor: colors.border }}
+          >
+            {(['basic', 'scoring', 'rewards', 'team', 'ai'] as EventFormTab[]).map((tab) => {
+              const isActive = activeTab === tab;
+              const errCount = getTabErrorCount(tab);
+              return (
+                <TouchableOpacity
+                  key={tab}
+                  onPress={() => setActiveTab(tab)}
                   style={{
-                    color: isActive ? colors.onPrimary : colors.textPrimary,
-                    fontWeight: '600',
-                    fontSize: fontSize.md,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    paddingHorizontal: spacing.md,
+                    paddingVertical: spacing.sm,
+                    borderRadius: 999,
+                    backgroundColor: isActive ? colors.primary : colors.cardBackground,
+                    borderWidth: 1,
+                    borderColor: isActive ? colors.primary : colors.border,
+                    gap: spacing.xs,
                   }}
                 >
-                  {t(`eventForm.tabs.${tab}`)}
-                </Text>
-                {errCount > 0 && (
-                  <View
+                  <Text
                     style={{
-                      backgroundColor: colors.error,
-                      minWidth: 18,
-                      height: 18,
-                      borderRadius: 9,
-                      paddingHorizontal: 5,
-                      alignItems: 'center',
-                      justifyContent: 'center',
+                      color: isActive ? colors.onPrimary : colors.textPrimary,
+                      fontWeight: '600',
+                      fontSize: fontSize.md,
                     }}
                   >
-                    <Text
-                      style={{ color: colors.onPrimary, fontSize: msFont(11), fontWeight: '700' }}
+                    {t(`eventForm.tabs.${tab}`)}
+                  </Text>
+                  {errCount > 0 && (
+                    <View
+                      style={{
+                        backgroundColor: colors.error,
+                        minWidth: 18,
+                        height: 18,
+                        borderRadius: 9,
+                        paddingHorizontal: 5,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
                     >
-                      {errCount}
-                    </Text>
-                  </View>
-                )}
-              </TouchableOpacity>
-            );
-          })}
-        </ScrollView>
+                      <Text
+                        style={{ color: colors.onPrimary, fontSize: msFont(11), fontWeight: '700' }}
+                      >
+                        {errCount}
+                      </Text>
+                    </View>
+                  )}
+                </TouchableOpacity>
+              );
+            })}
+          </ScrollView>
+        </HorizontalFade>
 
         <ScrollView
           style={styles.scrollView}

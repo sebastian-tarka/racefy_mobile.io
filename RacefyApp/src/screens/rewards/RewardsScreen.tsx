@@ -26,6 +26,7 @@ import { borderRadius, msFont, spacing } from '../../theme';
 import type { RootStackParamList } from '../../navigation/types';
 import type { BadgeReward } from '../../types/api';
 import { Text } from '../../components/ui/Text';
+import { HorizontalFade } from '../../components/ui/HorizontalFade';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Rewards'>;
 
@@ -121,21 +122,23 @@ export function RewardsScreen({ navigation }: Props) {
           </View>
 
           {!isEmpty && (
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.filters}
-              style={styles.filtersScroll}
-            >
-              {FILTERS.map((id) => (
-                <FilterChip
-                  key={id}
-                  label={t(`rewards.filters.${id}`)}
-                  active={filter === id}
-                  onPress={() => setFilter(id)}
-                />
-              ))}
-            </ScrollView>
+            <HorizontalFade>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.filters}
+                style={styles.filtersScroll}
+              >
+                {FILTERS.map((id) => (
+                  <FilterChip
+                    key={id}
+                    label={t(`rewards.filters.${id}`)}
+                    active={filter === id}
+                    onPress={() => setFilter(id)}
+                  />
+                ))}
+              </ScrollView>
+            </HorizontalFade>
           )}
 
           {isEmpty && (

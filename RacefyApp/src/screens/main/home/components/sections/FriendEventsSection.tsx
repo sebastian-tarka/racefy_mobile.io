@@ -8,6 +8,7 @@ import type { HomeSection, HomeSectionEvent } from '../../../../../types/api';
 import { pickEventCoverUrl } from '../../../../../components/event/eventFormat';
 import { formatShortDate } from '../../../../../utils/formatters';
 import { Text } from '../../../../../components/ui/Text';
+import { HorizontalFade } from '../../../../../components/ui/HorizontalFade';
 
 interface FriendEventsSectionProps {
   section: HomeSection;
@@ -110,20 +111,22 @@ export function FriendEventsSection({ section, onPress, onEventPress }: FriendEv
         )}
       </View>
 
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-      >
-        {events.map((event) => (
-          <EventCard
-            key={event.id}
-            event={event}
-            onPress={() => onEventPress?.(event.id)}
-            colors={colors}
-          />
-        ))}
-      </ScrollView>
+      <HorizontalFade>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.scrollContent}
+        >
+          {events.map((event) => (
+            <EventCard
+              key={event.id}
+              event={event}
+              onPress={() => onEventPress?.(event.id)}
+              colors={colors}
+            />
+          ))}
+        </ScrollView>
+      </HorizontalFade>
     </View>
   );
 }

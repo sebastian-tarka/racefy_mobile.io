@@ -25,6 +25,7 @@ import { spacing, fontSize, borderRadius } from '../../theme';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
 import { Text } from '../../components/ui/Text';
+import { HorizontalFade } from '../../components/ui/HorizontalFade';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'RoutePlanner'>;
 
@@ -274,51 +275,53 @@ export function RoutePlannerScreen({ navigation }: Props) {
                   )}
                 </View>
 
-                <ScrollView
-                  horizontal
-                  showsHorizontalScrollIndicator
-                  contentContainerStyle={{
-                    paddingHorizontal: spacing.md,
-                    gap: spacing.sm,
-                    paddingBottom: spacing.sm,
-                  }}
-                >
-                  {waypoints.map((wp, idx) => (
-                    <View
-                      key={idx}
-                      style={[
-                        styles.waypointChip,
-                        { backgroundColor: colors.cardBackground, borderColor: colors.border },
-                      ]}
-                    >
+                <HorizontalFade>
+                  <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator
+                    contentContainerStyle={{
+                      paddingHorizontal: spacing.md,
+                      gap: spacing.sm,
+                      paddingBottom: spacing.sm,
+                    }}
+                  >
+                    {waypoints.map((wp, idx) => (
                       <View
+                        key={idx}
                         style={[
-                          styles.waypointDot,
-                          {
-                            backgroundColor:
-                              idx === 0
-                                ? colors.success
-                                : idx === waypoints.length - 1
-                                  ? colors.error
-                                  : colors.info,
-                          },
+                          styles.waypointChip,
+                          { backgroundColor: colors.cardBackground, borderColor: colors.border },
                         ]}
-                      />
-                      <Text style={[styles.waypointLabel, { color: colors.textPrimary }]}>
-                        {wp.label || `${t('routeDetail.waypoints', 'Waypoint')} ${idx + 1}`}
-                      </Text>
-                      <TouchableOpacity onPress={() => removeWaypoint(idx)}>
-                        <Ionicons name="close-circle" size={18} color={colors.textSecondary} />
-                      </TouchableOpacity>
-                    </View>
-                  ))}
-                  {/* Trailing chevron hint */}
-                  {waypoints.length > 2 && (
-                    <View style={styles.endHint}>
-                      <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
-                    </View>
-                  )}
-                </ScrollView>
+                      >
+                        <View
+                          style={[
+                            styles.waypointDot,
+                            {
+                              backgroundColor:
+                                idx === 0
+                                  ? colors.success
+                                  : idx === waypoints.length - 1
+                                    ? colors.error
+                                    : colors.info,
+                            },
+                          ]}
+                        />
+                        <Text style={[styles.waypointLabel, { color: colors.textPrimary }]}>
+                          {wp.label || `${t('routeDetail.waypoints', 'Waypoint')} ${idx + 1}`}
+                        </Text>
+                        <TouchableOpacity onPress={() => removeWaypoint(idx)}>
+                          <Ionicons name="close-circle" size={18} color={colors.textSecondary} />
+                        </TouchableOpacity>
+                      </View>
+                    ))}
+                    {/* Trailing chevron hint */}
+                    {waypoints.length > 2 && (
+                      <View style={styles.endHint}>
+                        <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+                      </View>
+                    )}
+                  </ScrollView>
+                </HorizontalFade>
               </View>
             )}
 

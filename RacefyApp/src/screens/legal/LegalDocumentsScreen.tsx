@@ -11,6 +11,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
 import type { LegalDocument, LegalDocumentType } from '../../types/legal';
 import { Text } from '../../components/ui/Text';
+import { HorizontalFade } from '../../components/ui/HorizontalFade';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'LegalDocuments'>;
 
@@ -180,37 +181,39 @@ export function LegalDocumentsScreen({ navigation, route }: Props) {
       </View>
 
       {/* Document Type Tabs */}
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={styles.tabsContainer}
-        contentContainerStyle={styles.tabsContent}
-      >
-        {documentTypes.map((type) => (
-          <TouchableOpacity
-            key={type}
-            style={[
-              styles.tab,
-              { borderColor: colors.border },
-              selectedType === type && {
-                borderColor: colors.primary,
-                backgroundColor: colors.primaryLight,
-              },
-            ]}
-            onPress={() => setSelectedType(type)}
-          >
-            <Text
+      <HorizontalFade>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={styles.tabsContainer}
+          contentContainerStyle={styles.tabsContent}
+        >
+          {documentTypes.map((type) => (
+            <TouchableOpacity
+              key={type}
               style={[
-                styles.tabText,
-                { color: colors.textSecondary },
-                selectedType === type && { color: colors.primary, fontWeight: '600' },
+                styles.tab,
+                { borderColor: colors.border },
+                selectedType === type && {
+                  borderColor: colors.primary,
+                  backgroundColor: colors.primaryLight,
+                },
               ]}
+              onPress={() => setSelectedType(type)}
             >
-              {getDocumentTitle(type, t)}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
+              <Text
+                style={[
+                  styles.tabText,
+                  { color: colors.textSecondary },
+                  selectedType === type && { color: colors.primary, fontWeight: '600' },
+                ]}
+              >
+                {getDocumentTitle(type, t)}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </HorizontalFade>
 
       {/* Document Content */}
       <ScrollView style={styles.contentContainer} contentContainerStyle={styles.contentScroll}>

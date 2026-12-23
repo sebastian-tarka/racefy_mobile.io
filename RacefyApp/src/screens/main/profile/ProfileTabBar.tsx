@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../hooks/useTheme';
 import { msFont, spacing } from '../../../theme';
 import { Text } from '../../../components/ui/Text';
+import { HorizontalFade } from '../../../components/ui/HorizontalFade';
 
 export type ProfileTabType = 'posts' | 'drafts' | 'stats' | 'activities' | 'events';
 
@@ -44,56 +45,58 @@ export const ProfileTabBar = React.memo(function ProfileTabBar({
         {/* Packed to the left and scrollable rather than five equal columns:
             the labels are different lengths, and stretching them apart makes
             the marker under the active one harder to attach to a word. */}
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.tabScroll}
-        >
-          {tabs.map((tab) => {
-            const active = activeTab === tab.value;
-            return (
-              <TouchableOpacity
-                key={tab.value}
-                style={[styles.tab, active && { borderBottomColor: colors.primary }]}
-                onPress={() => onChange(tab.value)}
-                accessibilityRole="tab"
-                accessibilityState={{ selected: active }}
-              >
-                <Ionicons
-                  name={tab.icon}
-                  size={18}
-                  color={active ? colors.primaryDark : colors.textSecondary}
-                />
-                <Text
-                  style={[
-                    styles.tabText,
-                    {
-                      color: active ? colors.primaryDark : colors.textSecondary,
-                      fontWeight: active ? '700' : '600',
-                    },
-                  ]}
-                  numberOfLines={1}
+        <HorizontalFade>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.tabScroll}
+          >
+            {tabs.map((tab) => {
+              const active = activeTab === tab.value;
+              return (
+                <TouchableOpacity
+                  key={tab.value}
+                  style={[styles.tab, active && { borderBottomColor: colors.primary }]}
+                  onPress={() => onChange(tab.value)}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: active }}
                 >
-                  {tab.label}
-                </Text>
-                {tab.value === 'activities' && newActivities > 0 && (
-                  <View style={[styles.draftsBadge, { backgroundColor: colors.primary }]}>
-                    <Text style={[styles.draftsBadgeText, { color: colors.white }]}>
-                      {newActivities > 99 ? '99+' : newActivities}
-                    </Text>
-                  </View>
-                )}
-                {tab.value === 'drafts' && draftsCount > 0 && (
-                  <View style={[styles.draftsBadge, { backgroundColor: colors.error }]}>
-                    <Text style={[styles.draftsBadgeText, { color: colors.white }]}>
-                      {draftsCount > 99 ? '99+' : draftsCount}
-                    </Text>
-                  </View>
-                )}
-              </TouchableOpacity>
-            );
-          })}
-        </ScrollView>
+                  <Ionicons
+                    name={tab.icon}
+                    size={18}
+                    color={active ? colors.primaryDark : colors.textSecondary}
+                  />
+                  <Text
+                    style={[
+                      styles.tabText,
+                      {
+                        color: active ? colors.primaryDark : colors.textSecondary,
+                        fontWeight: active ? '700' : '600',
+                      },
+                    ]}
+                    numberOfLines={1}
+                  >
+                    {tab.label}
+                  </Text>
+                  {tab.value === 'activities' && newActivities > 0 && (
+                    <View style={[styles.draftsBadge, { backgroundColor: colors.primary }]}>
+                      <Text style={[styles.draftsBadgeText, { color: colors.white }]}>
+                        {newActivities > 99 ? '99+' : newActivities}
+                      </Text>
+                    </View>
+                  )}
+                  {tab.value === 'drafts' && draftsCount > 0 && (
+                    <View style={[styles.draftsBadge, { backgroundColor: colors.error }]}>
+                      <Text style={[styles.draftsBadgeText, { color: colors.white }]}>
+                        {draftsCount > 99 ? '99+' : draftsCount}
+                      </Text>
+                    </View>
+                  )}
+                </TouchableOpacity>
+              );
+            })}
+          </ScrollView>
+        </HorizontalFade>
       </View>
     </View>
   );
