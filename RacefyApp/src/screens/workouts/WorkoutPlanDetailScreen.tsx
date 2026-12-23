@@ -30,6 +30,7 @@ import { GhostButton } from './components/GhostButton';
 import { PlanStatusPill } from './components/PlanStatusPill';
 import { ResumeSessionBanner } from './components/ResumeSessionBanner';
 import { getErrorMessage } from '../../utils/errors';
+import { workoutTitle } from '../../utils/workoutTitle';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'WorkoutPlanDetail'>;
 
@@ -297,7 +298,10 @@ export function WorkoutPlanDetailScreen({ navigation, route }: Props) {
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={[styles.workoutName, { color: colors.textPrimary }]} numberOfLines={2}>
-                  {w.day_label || t('strengthPlans.dayNumber', { number: index + 1 })} · {w.name}
+                  {workoutTitle(
+                    w.day_label || t('strengthPlans.dayNumber', { number: index + 1 }),
+                    w.name,
+                  )}
                 </Text>
                 <Text style={[styles.meta, { color: colors.textMuted }]} numberOfLines={1}>
                   {[
