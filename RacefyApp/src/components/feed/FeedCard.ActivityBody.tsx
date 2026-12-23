@@ -40,6 +40,7 @@ import {
   videoMediaItem,
 } from './FeedCard.utils';
 import { pickRouteMapUrl } from '../../utils/imageVariants';
+import { isRouteMapPending } from '../../utils/routeMap';
 import { borderRadius, fontSize, spacing, msFont } from '../../theme';
 import {
   hasStrengthSession,
@@ -136,6 +137,7 @@ function HeroRouteMap({
         routePreviewUrl={fixStorageUrl(activity.route_preview_url)}
         routeMapUrl={fixStorageUrl(pickRouteMapUrl(activity))}
         routeSvg={activity.route_svg}
+        pending={isRouteMapPending(activity)}
         trackData={undefined}
         activityId={activity.id}
         height={280}
@@ -196,7 +198,9 @@ function ActivityMediaSlider({
   const slideStyle = { width: mediaWidth };
   const [activeIndex, setActiveIndex] = useState(0);
   const flatListRef = useRef<FlatList>(null);
-  const hasRouteMap = activity.route_preview_url || activity.route_map_url || activity.route_svg;
+  const mapPending = isRouteMapPending(activity);
+  const hasRouteMap =
+    mapPending || activity.route_preview_url || activity.route_map_url || activity.route_svg;
 
   const onViewableItemsChanged = useRef(({ viewableItems }: { viewableItems: ViewToken[] }) => {
     if (viewableItems.length > 0) setActiveIndex(viewableItems[0].index || 0);
@@ -241,6 +245,7 @@ function ActivityMediaSlider({
               routePreviewUrl={fixStorageUrl(activity.route_preview_url)}
               routeMapUrl={fixStorageUrl(pickRouteMapUrl(activity))}
               routeSvg={activity.route_svg}
+              pending={isRouteMapPending(activity)}
               trackData={undefined}
               activityId={activity.id}
               height={280}
@@ -388,7 +393,9 @@ export function ActivityBody({
     ? truncateDescription(bodyText, 120)
     : { text: '', isTruncated: false };
 
-  const hasRouteMap = activity.route_preview_url || activity.route_map_url || activity.route_svg;
+  const mapPending = isRouteMapPending(activity);
+  const hasRouteMap =
+    mapPending || activity.route_preview_url || activity.route_map_url || activity.route_svg;
 
   const hasMedia = mediaItems.length > 0;
 

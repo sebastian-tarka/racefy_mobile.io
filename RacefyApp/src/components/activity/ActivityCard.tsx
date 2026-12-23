@@ -18,6 +18,8 @@ import { getActivityVerdict, VERDICT_COLORS } from '../../utils/activityVerdict'
 import type { Activity } from '../../types/api';
 import { formatDate } from '../../utils/dateFormat';
 import { paceSeconds } from '../../utils/movingTime';
+import { isRouteMapPending } from '../../utils/routeMap';
+import { RouteMapPlaceholder } from '../map/RouteMapPlaceholder';
 
 interface ActivityCardProps {
   activity: Activity;
@@ -196,6 +198,9 @@ function ActivityCardBase({
               </Text>
             </View>
           </View>
+        )}
+        {isRouteMapPending(activity) && (
+          <RouteMapPlaceholder height={120} style={styles.mapContainer} />
         )}
 
         {/* Main Stats Row (Max 3) */}

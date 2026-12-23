@@ -370,6 +370,21 @@ try {
 Do not delete right after `shareAsync` returns. Files left behind when the app is closed first are swept by
 `purgeStaleShareFiles()` on the next start (`App.tsx`).
 
+### Route map still generating (`RouteMapPlaceholder`, `utils/routeMap`)
+
+The API draws route images in a queued job, so a fresh activity has a GPS track and no
+picture yet. `isRouteMapPending(activity)` is true for up to an hour in that state
+(never for strength sessions). A card that hides its map area when there is no image
+must also open it when pending:
+
+```tsx
+const mapPending = isRouteMapPending(activity);
+{(mapPending || hasRouteImage) && <RoutePreview {...route} pending={mapPending} />}
+
+// Without RoutePreview (plain <Image> thumbnails)
+<RouteMapPlaceholder height={64} compact />
+```
+
 ## Spacing
 
 Use theme spacing tokens consistently:

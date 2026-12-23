@@ -9,20 +9,13 @@ zielonym `tsc`.
 Rzeczy prywatne/robocze (surowe analizy, prompty do backendu) zostają w `.notes/`,
 które jest w `.gitignore`. Tu trafia tylko to, co ma widzieć każdy, kto klonuje repo.
 
-Stan na: **2026-12-21**
+Stan na: **2026-12-23**
 
 ---
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
-### `feat/route-map-placeholder` — „Mapa się generuje…” zamiast pustego miejsca po mapie (od 2026-12-21)
-
-Build TestFlight (profil `production`) zbudowany z tej gałęzi, przed mergem.
-
-- [ ] Tuż po zakończeniu aktywności z GPS placeholder widać w feedzie (także ze zdjęciami, jako pierwszy slajd), na karcie posta, na profilu i tablicy drużyny
-- [ ] Po wygenerowaniu mapy i pull-to-refresh placeholder zastępuje mapa
-- [ ] Trening siłowy i aktywność bez GPS wyglądają jak dotąd
-- [ ] Motyw jasny i ciemny: etykieta i plakietka dystansu na placeholderze czytelne
+_Pusto (2026-12-23: `feat/route-map-placeholder` zmergowane — niżej)._
 
 ## Na `main`, ale niezweryfikowane runtime
 
@@ -2073,6 +2066,7 @@ Zmergowane i bezpieczne do skasowania lokalnie: `feature/voice-turn-instructions
 
 | Data | Branch | Co weszło |
 |---|---|---|
+| 2026-12-23 | `feat/route-map-placeholder` | Placeholder „Mapa się generuje…” zanim API narysuje trasę (feed, karta posta, profil, tablica drużyny, szczegóły); sprawdzone na telefonie przed mergem |
 | 2026-11-01 | `feature/public-event-notifications` | Ustawienia → Powiadomienia: przełącznik „Nowe publiczne wydarzenia” (`public_event`, e-mail + push), widoczny tylko gdy API go zwraca |
 | 2026-11-01 | `chore/appstore-scripts-deps` | `package.json` + lockfile w katalogu głównym dla `scripts/*.mjs` (node-app-store-connect-api 5.0.6, jose 4.15.9), skróty `npm run appstore:*` |
 | 2026-11-01 | `chore/remove-stale-files` | Usunięte nieaktualne pliki: `REACT_NATIVE_API_SPEC.md`, `MOBILE_APP_DEVELOPMENT.md`, `RacefyApp/maps/img.png`, `debug-push-notifications.sh`, pusty `package-lock.json` w katalogu głównym |

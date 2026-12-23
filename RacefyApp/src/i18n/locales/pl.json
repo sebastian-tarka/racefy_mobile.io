@@ -3901,7 +3901,8 @@
     "max": "Maks."
   },
   "activityCard": {
-    "viewRoute": "Zobacz trasę"
+    "viewRoute": "Zobacz trasę",
+    "mapGenerating": "Mapa się generuje…"
   },
   "video": {
     "loadFailed": "Nie udało się wczytać wideo"

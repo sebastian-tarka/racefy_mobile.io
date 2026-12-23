@@ -7,3 +7,4 @@ export * from './RecordingMapControls';
 export * from './NearbyRoutesList';
 export { MapStylePicker } from './MapStylePicker';
 export * from './NavigationOverlay';
+export * from './RouteMapPlaceholder';

@@ -6,6 +6,7 @@ import { RoutePreview } from '../../../components';
 import { fixStorageUrl } from '../../../config/api';
 import { pickRouteMapUrl } from '../../../utils/imageVariants';
 import { useTheme } from '../../../hooks/useTheme';
+import { isRouteMapPending } from '../../../utils/routeMap';
 import { borderRadius, fontSize, spacing } from '../../../theme';
 import type { Activity, GpsTrack } from '../../../types/api';
 
@@ -61,6 +62,7 @@ export function ActivityDetailMap({
         routePreviewUrl={fixStorageUrl(gpsTrack.route_preview_url)}
         routeMapUrl={fixStorageUrl(pickRouteMapUrl(gpsTrack))}
         routeSvg={gpsTrack.route_svg}
+        pending={isRouteMapPending(activity)}
         trackData={gpsTrack?.simplified_track}
         activityId={activity.id}
         height={isMapExpanded ? 500 : 250}

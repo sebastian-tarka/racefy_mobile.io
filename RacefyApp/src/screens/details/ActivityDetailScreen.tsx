@@ -30,11 +30,14 @@ import {
   ScreenHeader,
   ErrorState,
 } from '../../components';
+import { isRouteMapPending } from '../../utils/routeMap';
 import {
   hasStrengthSession,
+  RouteMapPlaceholder,
   StrengthRhythm,
   StrengthSessionCards,
- VisibilityBadge } from '../../components';
+  VisibilityBadge,
+} from '../../components';
 import { api } from '../../services/api';
 import { logger } from '../../services/logger';
 import { emitRefresh, useRefreshOn } from '../../services/refreshEvents';
@@ -326,6 +329,7 @@ export function ActivityDetailScreen({ route, navigation }: Props) {
   // where the map would be, the set-by-set cards — and no text description
   // while it is the generated sets list (`description_is_auto`).
   const strength = hasStrengthSession(activity.strength_session) ? activity.strength_session : null;
+  const mapPending = isRouteMapPending(activity);
   const hasMap =
     activity.has_gps_track &&
     !!(
@@ -399,6 +403,8 @@ export function ActivityDetailScreen({ route, navigation }: Props) {
                   onSelectCheer={setSelectedCheerId}
                 />
               )}
+            {/* The track itself did not load, so there is nothing to draw yet. */}
+            {mapPending && !hasMap && <RouteMapPlaceholder height={250} />}
 
             {/* Strength: the workout's rhythm where a run shows its map */}
             {strength && !hasMap && <StrengthRhythm session={strength} />}
