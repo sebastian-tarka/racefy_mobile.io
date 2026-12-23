@@ -1,5 +1,6 @@
 {
   "common": {
+    "byAuthor": "Autor: {{name}}",
     "imagePrepareFailed": "Nie udało się przygotować zdjęcia do wysłania. Wybierz inne.",
     "loading": "Ładowanie...",
     "loadingMore": "Ładowanie więcej...",
@@ -2586,8 +2587,10 @@
   "rewards": {
     "title": "Nagrody",
     "subtitle": "Twoje osiągnięcia i nagrody",
-    "reward": "nagroda",
-    "rewards": "nagrody",
+    "count_one": "{{count}} nagroda",
+    "count_few": "{{count}} nagrody",
+    "count_many": "{{count}} nagród",
+    "count_other": "{{count}} nagrody",
     "tabs": {
       "events": "Wydarzenia",
       "rewards": "Nagrody"

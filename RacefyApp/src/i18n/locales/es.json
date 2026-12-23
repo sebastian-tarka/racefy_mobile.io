@@ -1,5 +1,6 @@
 {
   "common": {
+    "byAuthor": "de {{name}}",
     "imagePrepareFailed": "No se pudo preparar la foto para enviarla. Prueba con otra.",
     "rateLimited": "Demasiadas solicitudes, inténtalo de nuevo en un momento",
     "loading": "Cargando...",
@@ -2550,8 +2551,8 @@
   "rewards": {
     "title": "Recompensas",
     "subtitle": "Tus logros y premios",
-    "reward": "recompensa",
-    "rewards": "recompensas",
+    "count_one": "{{count}} recompensa",
+    "count_other": "{{count}} recompensas",
     "tabs": {
       "events": "Eventos",
       "rewards": "Recompensas"

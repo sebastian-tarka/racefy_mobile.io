@@ -43,8 +43,8 @@ export function SportSplitCard({
   const { t } = useTranslation();
   const { formatDistance } = useUnits();
 
-  // The API names each sport itself; the local catalogue only has to supply an
-  // icon, and covers the older response shape that carried the id alone.
+  // The catalogue is translated, the names in the stats payload are not, so it
+  // goes first; the payload covers a sport the catalogue does not list.
   const rows = normalizeSportTypeStats(stats?.by_sport_type)
     .map((entry) => {
       const sport = sportTypes.find((s) => s.id === entry.sportTypeId);
@@ -52,7 +52,7 @@ export function SportSplitCard({
         metric === 'count' ? entry.count : metric === 'time' ? entry.duration : entry.distance;
       return {
         ...entry,
-        name: entry.name ?? sport?.name,
+        name: sport?.name ?? entry.name,
         icon: sport?.icon,
         // Same colour the chip above uses, so a sport is recognisable by hue.
         tone: sportColor({ slug: entry.slug ?? sport?.slug, id: entry.sportTypeId ?? undefined }),
