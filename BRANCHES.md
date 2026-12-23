@@ -15,6 +15,13 @@ Stan na: **2026-12-23**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
+### `fix/ux-next` — Start z widoku tygodnia, język kart Home, przyciski repostu (od 2026-12-23, tylko lokalnie)
+
+Na emulatorze: „Start” przy długim biegu → bieg + 17 km. Zmiana języka na Home tylko w testach.
+
+- [ ] zmiana języka w ustawieniach → karty Home od razu w nowym języku
+- [ ] po nagraniu sesji jej „Start” znika z widoku tygodnia
+
 ## Na `main`, ale niezweryfikowane runtime
 
 Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
