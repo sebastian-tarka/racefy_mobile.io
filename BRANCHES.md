@@ -27,6 +27,11 @@ ciemny motyw) oglądane tylko Home, Feed i Profil.
 - [ ] nagrywanie aktywności, sesja siłowa, formularze, ustawienia
 - [ ] rozmycie: jasny motyw i listy poza profilem
 
+## Na `main`, ale niezweryfikowane runtime
+
+Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
+i nigdy nie zostały obejrzane na urządzeniu.
+
 ### `fix/audit-regressions` — poprawki po audycie UI (zmergowane 2026-12-23)
 
 Na emulatorze (Android, PL i EN, czcionka 1.0 i 1.3): filtry wydarzeń i nagród, rozmycie
@@ -36,18 +41,13 @@ w Nagrodach, dolne menu, kafelki sportów, pasek eventu, strefa czasowa.
 - [ ] skala 1.3: łamane nazwy i ucięte rangi odznak na profilu (nienaprawione)
 - [ ] iOS
 
-## Na `main`, ale niezweryfikowane runtime
-
-Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
-i nigdy nie zostały obejrzane na urządzeniu.
-
 ### `fix/translations` — tłumaczenia i polskie formy liczby mnogiej (od 2026-12-23, tylko lokalnie)
 
 Na emulatorze (Android, PL): licznik nagród („6 nagród”), cele na profilu („4 aktywne”),
-nazwy sportów w profilu treningowym.
+nazwy sportów w profilu treningowym i w podziale na sporty na profilu.
 
-- [ ] podpis „Autor: …” na karcie aktywności i na liście pobliskich tras
-- [ ] karta tygodniowa i podział na sporty na profilu po polsku
+- [ ] podpis „Autor: …” (lista tras w pobliżu była pusta)
+- [ ] karta tygodniowa w profilu treningowym po polsku
 - [ ] ES i iOS
 
 ### `feat/strength-card-interior` — wnętrze karty siłowej w feedzie (zmergowane 2026-12-23)
