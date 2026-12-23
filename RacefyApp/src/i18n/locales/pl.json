@@ -320,7 +320,9 @@
   },
   "network": {
     "offline": "Brak połączenia z internetem",
-    "backOnline": "Połączono ponownie"
+    "backOnline": "Połączono ponownie",
+    "requestFailed": "Nie udało się połączyć z serwerem. Sprawdź połączenie i spróbuj ponownie.",
+    "timeout": "Serwer zbyt długo nie odpowiada. Spróbuj ponownie."
   },
   "feed": {
     "title": "Aktualności",

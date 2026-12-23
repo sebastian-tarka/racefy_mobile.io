@@ -304,7 +304,9 @@
   },
   "network": {
     "offline": "No internet connection",
-    "backOnline": "Back online"
+    "backOnline": "Back online",
+    "requestFailed": "Could not reach the server. Check your connection and try again.",
+    "timeout": "The server took too long to respond. Try again."
   },
   "feed": {
     "title": "Feed",

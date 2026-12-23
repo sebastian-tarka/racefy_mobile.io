@@ -3,7 +3,7 @@ import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'rea
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { Card, EventPinDialog, Loading, ScreenContainer , CountdownTimer } from '../../components';
+import { Card, EventPinDialog, Loading, ScreenContainer, CountdownTimer } from '../../components';
 import {
   EventRewardsCard,
   EventScoreboard,
@@ -38,6 +38,7 @@ import {
 import type { Event } from '../../types/api';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
+import { getErrorMessage } from '../../utils/errors';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'EventLive'>;
 
@@ -199,7 +200,7 @@ export function EventLiveScreen({ route, navigation }: Props) {
       Alert.alert(t('common.success'), t('eventDetail.registrationSuccess'));
     } catch (err: unknown) {
       logger.error('api', 'Live join failed', { eventId, error: err });
-      const message = err instanceof Error ? err.message : t('eventDetail.registrationFailed');
+      const message = getErrorMessage(err, t('eventDetail.registrationFailed'));
       Alert.alert(t('common.error'), message);
     } finally {
       setIsJoining(false);

@@ -13,7 +13,8 @@ import {
   ScreenHeader,
   SocialShareModal,
   ErrorState,
- RoutePreview } from '../../components';
+  RoutePreview,
+} from '../../components';
 import {
   CommentaryPreviewCard,
   EventActionSection,
@@ -43,6 +44,7 @@ import { formatTotalTime } from '../../utils/formatters';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
 import type { User } from '../../types/api';
+import { getErrorMessage } from '../../utils/errors';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'EventDetail'>;
 
@@ -135,10 +137,10 @@ export function EventDetailScreen({ route, navigation }: Props) {
                 t('eventDetail.resultsFinalized', 'Results finalized · points awarded'),
               );
             } catch (err: unknown) {
-              const message =
-                err instanceof Error
-                  ? err.message
-                  : t('eventDetail.finalizeFailed', 'Could not finalize results');
+              const message = getErrorMessage(
+                err,
+                t('eventDetail.finalizeFailed', 'Could not finalize results'),
+              );
               logger.error('api', 'Finalize results failed', { eventId: event.id, error: err });
               Alert.alert(t('common.error'), message);
             } finally {
