@@ -27,6 +27,15 @@ ciemny motyw) oglądane tylko Home, Feed i Profil.
 - [ ] nagrywanie aktywności, sesja siłowa, formularze, ustawienia
 - [ ] rozmycie: jasny motyw i listy poza profilem
 
+### `fix/audit-regressions` — poprawki po audycie UI (od 2026-12-23, tylko lokalnie)
+
+Na emulatorze (Android, PL i EN, czcionka 1.0 i 1.3): filtry wydarzeń i nagród, rozmycie
+w Nagrodach, dolne menu, kafelki sportów, pasek eventu, strefa czasowa.
+
+- [ ] ikony sportów w feedzie i szczegółach po polsku (na emulatorze widziana tylko lista wydarzeń)
+- [ ] skala 1.3: łamane nazwy i ucięte rangi odznak na profilu (nienaprawione)
+- [ ] iOS
+
 ## Na `main`, ale niezweryfikowane runtime
 
 Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
