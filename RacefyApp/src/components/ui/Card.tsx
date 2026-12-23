@@ -26,7 +26,9 @@ export function Card({ children, style, noPadding = false, testID }: CardProps) 
               shadowOffset: { width: 0, height: 4 },
               shadowOpacity: 0.15,
               shadowRadius: 12,
-              elevation: 3,
+              // No elevation: Android draws its shadow through the translucent
+              // background, as a darker rectangle inside the card.
+              elevation: 0,
             }
           : {
               backgroundColor: colors.cardBackground,

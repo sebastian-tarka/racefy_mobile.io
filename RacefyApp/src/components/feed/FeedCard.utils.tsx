@@ -266,12 +266,12 @@ export function useImageGallery() {
 // ============ STYLES ============
 
 export const styles = StyleSheet.create({
+  // No horizontal padding in these rows: the Card provides it, so text, media
+  // and buttons share one edge.
   headerRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.lg,
   },
   headerUserBlock: { flexDirection: 'row', alignItems: 'center', flex: 1 },
   headerTextBlock: { flex: 1, marginLeft: spacing.sm },
@@ -295,11 +295,10 @@ export const styles = StyleSheet.create({
   typeBadgeText: { fontSize: fontSize.xs, fontWeight: '600' },
   visibilityPill: { flexDirection: 'row', alignItems: 'center', gap: 3 },
   visibilityPillText: { fontSize: fontSize.xs },
-  menuButton: { padding: spacing.sm },
+  menuButton: { padding: spacing.sm, marginRight: -spacing.sm },
   actionsRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
     borderTopWidth: 1,
     marginTop: spacing.sm,
@@ -320,7 +319,7 @@ export const styles = StyleSheet.create({
     marginLeft: 'auto',
   },
   actionText: { marginLeft: spacing.xs, fontSize: fontSize.sm },
-  bodyPadding: { paddingHorizontal: spacing.lg, paddingTop: spacing.md },
+  bodyPadding: { paddingTop: spacing.md },
   bodyTitle: { fontSize: fontSize.lg, fontWeight: '700', marginBottom: spacing.xs },
   expandableText: { fontSize: fontSize.md, lineHeight: 22 },
   expandableToggle: { fontSize: fontSize.sm, fontWeight: '600', marginTop: spacing.xs },
@@ -364,16 +363,6 @@ export const styles = StyleSheet.create({
   statLabel: {
     fontSize: fontSize.xs,
     textAlign: 'center',
-  },
-  accentBar: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    height: 4,
-    width: 40,
-    borderTopLeftRadius: borderRadius.xl,
-    borderBottomRightRadius: borderRadius.md,
-    zIndex: 1,
   },
   typeIndicator: {
     flexDirection: 'row',

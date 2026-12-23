@@ -62,7 +62,6 @@ const spStyles = StyleSheet.create({
     marginBottom: spacing.xs,
   },
   ctaContainer: {
-    paddingHorizontal: spacing.lg,
     paddingBottom: spacing.sm,
     paddingTop: spacing.sm,
   },

@@ -2,7 +2,6 @@ import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import { Card } from '../ui/Card';
 import { ReshareModal } from './ReshareModal';
-import { useTheme } from '../../hooks/useTheme';
 import { FeedCardHeader } from './FeedCard.Header';
 import { FeedCardActions } from './FeedCard.Actions';
 import {
@@ -13,13 +12,7 @@ import {
   GeneralBody,
   SponsoredBody,
 } from './FeedCard.Bodies';
-import {
-  type FeedCardProps,
-  type FeedPostType,
-  getEffectiveType,
-  getTypeColors,
-  styles,
-} from './FeedCard.utils';
+import { type FeedCardProps, type FeedPostType, getEffectiveType, styles } from './FeedCard.utils';
 
 // Re-export types for backward compatibility
 const BODY_COMPONENTS: Record<FeedPostType, React.ComponentType<any>> = {
@@ -49,9 +42,7 @@ export const FeedCard = React.memo(function FeedCard({
   onUnreshare,
   onOriginalPostUserPress,
 }: FeedCardProps) {
-  const { colors } = useTheme();
   const type = getEffectiveType(post);
-  const typeColors = getTypeColors(type, colors);
   const Body = BODY_COMPONENTS[type];
   const marginBottom = type === 'general' ? 12 : 20;
   const [menuOpen, setMenuOpen] = useState(false);
@@ -82,9 +73,6 @@ export const FeedCard = React.memo(function FeedCard({
       }}
       noPadding={type === 'challenge'}
     >
-      {type !== 'challenge' && typeColors.accent && (
-        <View style={[styles.accentBar, { backgroundColor: typeColors.accent, opacity: 0.8 }]} />
-      )}
       {type !== 'challenge' && (
         <FeedCardHeader
           post={post}
