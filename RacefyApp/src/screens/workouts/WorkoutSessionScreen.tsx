@@ -666,7 +666,7 @@ export function WorkoutSessionScreen({ navigation, route }: Props) {
                 style={[
                   styles.footerPrimary,
                   currentDone
-                    ? { backgroundColor: colors.primary }
+                    ? [styles.footerShadow, { backgroundColor: colors.primary }]
                     : [styles.footerSecondary, { borderColor: colors.border }],
                 ]}
                 onPress={() => setCurrentOrder(next.exercise_order)}
@@ -696,6 +696,7 @@ export function WorkoutSessionScreen({ navigation, route }: Props) {
               <TouchableOpacity
                 style={[
                   styles.footerPrimary,
+                  styles.footerShadow,
                   { backgroundColor: colors.primary, shadowColor: colors.primary },
                 ]}
                 onPress={openFinish}
@@ -925,6 +926,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: spacing.sm,
     paddingHorizontal: spacing.md,
+  },
+  // Filled buttons only: Android draws the elevation shadow through a
+  // transparent background.
+  footerShadow: {
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.3,
     shadowRadius: 12,

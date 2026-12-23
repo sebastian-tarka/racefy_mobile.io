@@ -1,6 +1,6 @@
 import React from 'react';
 import { Linking } from 'react-native';
-import { fireEvent, render, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import * as Location from 'expo-location';
 import { MapboxLiveMap } from '../MapboxLiveMap';
 
@@ -28,6 +28,21 @@ describe('MapboxLiveMap without a position', () => {
     const view = render(map);
     await waitFor(() => expect(permission).toHaveBeenCalled());
     expect(view.getByText('recording.fetchingLocation')).toBeTruthy();
+  });
+
+  it('tries again when the first read after a grant fails', async () => {
+    jest.useFakeTimers();
+    permission.mockResolvedValue({ status: 'granted' });
+    const read = Location.getCurrentPositionAsync as jest.Mock;
+    read.mockClear();
+    read.mockRejectedValueOnce(new Error('Current location is unavailable'));
+
+    const view = render(map);
+    await act(() => jest.advanceTimersByTimeAsync(2100));
+
+    expect(read).toHaveBeenCalledTimes(2);
+    view.unmount();
+    jest.useRealTimers();
   });
 
   it('explains a refusal and leads to system settings', async () => {

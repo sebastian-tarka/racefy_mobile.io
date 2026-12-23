@@ -18,7 +18,6 @@ import {
   Text,
   TouchableOpacity,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
 import { logger } from '../../services/logger';
 import { useTranslation } from 'react-i18next';
@@ -170,52 +169,49 @@ function MapboxLiveMapBase({
     }
   }, [isFollowing, onFollowUserChanged]);
 
-  // Without the permission no position will ever come, so say that instead of
-  // spinning. Re-checked while waiting (never prompts): it is granted or refused
-  // outside this component, by the parent's prompt or in system settings.
+  // Preview position for the idle map. Retried while there is none: the permission
+  // is granted or refused outside this component (the parent's prompt, system
+  // settings) and the first read after that often fails. Never prompts.
   const [locationDenied, setLocationDenied] = useState(false);
   const waiting = !currentPosition && !previewLocation;
+  // `athlete` is a new object on every parent render, so depend on the flag.
+  const isSpectator = !!athlete;
 
   useEffect(() => {
-    // A spectator is waiting for the athlete's position, not their own.
-    if (!mapboxAvailable || !waiting || athlete) return;
+    if (!mapboxAvailable || !waiting) return;
     let alive = true;
-    const check = async () => {
+    let busy = false;
+    const attempt = async () => {
+      if (busy) return;
+      busy = true;
       try {
         const { status } = await Location.getForegroundPermissionsAsync();
-        if (alive) setLocationDenied(status === 'denied');
+        if (!alive) return;
+        // A spectator waits for the athlete's position, so no message about their own.
+        setLocationDenied(!isSpectator && status === 'denied');
+        if (status !== 'granted') return;
+        const loc = await Location.getCurrentPositionAsync({
+          accuracy: Location.Accuracy.Balanced,
+        });
+        if (!alive) return;
+        setPreviewLocation({ lat: loc.coords.latitude, lng: loc.coords.longitude });
+        logger.debug('gps', 'Preview location acquired', {
+          lat: loc.coords.latitude,
+          lng: loc.coords.longitude,
+        });
       } catch (error) {
-        logger.debug('gps', 'Location permission check failed', { error });
+        logger.debug('gps', 'Failed to get preview location', { error });
+      } finally {
+        busy = false;
       }
     };
-    check();
-    const timer = setInterval(check, 2000);
+    attempt();
+    const timer = setInterval(attempt, 2000);
     return () => {
       alive = false;
       clearInterval(timer);
     };
-  }, [mapboxAvailable, waiting, athlete]);
-
-  // Fetch current location for preview when currentPosition is null (idle state)
-  useEffect(() => {
-    if (!mapboxAvailable || locationDenied) return;
-    if (!currentPosition && !previewLocation) {
-      Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced })
-        .then((loc) => {
-          setPreviewLocation({
-            lat: loc.coords.latitude,
-            lng: loc.coords.longitude,
-          });
-          logger.debug('gps', 'Preview location acquired', {
-            lat: loc.coords.latitude,
-            lng: loc.coords.longitude,
-          });
-        })
-        .catch((err) => {
-          logger.warn('gps', 'Failed to get preview location', { error: err?.message });
-        });
-    }
-  }, [currentPosition, previewLocation, mapboxAvailable, locationDenied]);
+  }, [mapboxAvailable, waiting, isSpectator]);
 
   // Use preview location if tracking hasn't started, otherwise use live position
   const displayPosition = currentPosition || previewLocation;
@@ -344,7 +340,6 @@ function MapboxLiveMapBase({
         <View style={[styles.loadingOverlay, !height && styles.loadingAboveSheet]}>
           {locationDenied ? (
             <>
-              <Ionicons name="location-outline" size={32} color={colors.textMuted} />
               <Text style={[styles.loadingText, { color: colors.textPrimary }]}>
                 {t('permissions.settings.locationTitle')}
               </Text>
@@ -691,7 +686,8 @@ const styles = StyleSheet.create({
   },
   deniedMessage: {
     marginTop: spacing.xs,
-    paddingHorizontal: spacing.xl,
+    // Clear of the map controls on the right.
+    paddingHorizontal: spacing.xl * 2,
     textAlign: 'center',
     fontSize: fontSize.sm,
   },
