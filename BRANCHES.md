@@ -15,6 +15,15 @@ Stan na: **2026-12-23**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
+### `feat/event-invitation-screen` — ekran zaproszenia na wydarzenie niepubliczne (od 2026-12-23)
+
+Wychodzi z `fix/notification-tap-routes` — mergować po niej albo razem. Test: **uczestnik** (nie organizator) zaprasza na wydarzenie niepubliczne kogoś, kto go nie widzi.
+
+- [ ] Push i lista powiadomień otwierają ekran; „Poproś o dołączenie” i „Odrzuć” działają
+- [ ] Po akceptacji przez organizatora „Otwórz wydarzenie” prowadzi na event
+- [ ] Link `/event-invitations/{id}` z e-maila otwiera ekran (także apka ubita)
+- [ ] Motyw jasny i ciemny czytelne
+
 ### `fix/notification-tap-routes` — tapnięcie w powiadomienie prowadzi na ekran (od 2026-12-23)
 
 W API gałąź o tej samej nazwie (ustawienia domyślne `activity_report_ready`, link wzmianki w komentarzu pod aktywnością).
