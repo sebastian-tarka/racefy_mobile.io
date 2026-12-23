@@ -20,6 +20,13 @@ Stan na: **2026-12-23**
 Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
 i nigdy nie zostały obejrzane na urządzeniu.
 
+### `feat/strength-card-interior` — wnętrze karty siłowej w feedzie (zmergowane 2026-12-23)
+
+Na emulatorze (Android, ciemny motyw, EN): serie w jednym rzędzie, licznik pominiętych ćwiczeń, bez ramki w ramce.
+
+- [ ] pasek statystyk bez własnego tła (feed i szczegóły posta) — nieoglądane
+- [ ] jasny motyw, PL i iOS; ciężar typu „102.5×12” czytelny przy 5 seriach
+
 ### `fix/feed-card-frame` — ramka i układ kart w feedzie (zmergowane 2026-12-23)
 
 Na emulatorze (Android, ciemny motyw): karty tekstowe, siłowe i wydarzenie bez okładki.
