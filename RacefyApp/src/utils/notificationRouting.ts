@@ -14,6 +14,8 @@ interface NotificationRouteData {
   commentable_type?: string;
   commentable_id?: number | string;
   actor_username?: string;
+  team_slug?: string;
+  feedback_id?: number | string;
 }
 
 /** Where a notification leads. Screen names match `RootStackParamList`. */
@@ -31,6 +33,12 @@ type NotificationTarget =
   | { screen: 'AiActivityReports' }
   | { screen: 'WeekFeedback'; params: { weekId: number } }
   | { screen: 'TrainingWeeksList' }
+  | { screen: 'TeamDetail'; params: { slug: string } }
+  | { screen: 'FeedbackDetail'; params: { feedbackId: number } }
+  | { screen: 'FeedbackList' }
+  | { screen: 'Paywall' }
+  | { screen: 'Notifications' }
+  | { screen: 'Rewards' }
   | { screen: 'Main'; params: { screen: 'Profile'; params: { initialTab: 'stats' } } };
 
 interface Input {
@@ -112,6 +120,18 @@ function targetFromUrl(url: string): NotificationTarget | null {
     return { screen: 'Chat', params: { conversationId: Number(conversation[1]) } };
   }
   if (url.startsWith('/messages')) return { screen: 'ConversationsList' };
+
+  const team = url.match(/^\/teams\/([\w-]+)/);
+  if (team) return { screen: 'TeamDetail', params: { slug: team[1] } };
+
+  const feedback = url.match(/^(?:\/admin)?\/feedback\/(\d+)/);
+  if (feedback) return { screen: 'FeedbackDetail', params: { feedbackId: Number(feedback[1]) } };
+
+  if (url === '/pricing') return { screen: 'Paywall' };
+  if (url === '/profile/prizes') return { screen: 'Rewards' };
+  // An invitation awaiting the organiser's approval: the event itself is still
+  // hidden from the invitee, and the app has no invitation preview screen.
+  if (url.startsWith('/event-invitations/')) return { screen: 'Notifications' };
 
   return null;
 }
@@ -195,6 +215,34 @@ function targetFromType(
         ? { screen: 'WeekFeedback', params: { weekId } }
         : { screen: 'TrainingWeeksList' };
     }
+
+    case 'team_invitation':
+    case 'team_join_request':
+      return d.team_slug ? { screen: 'TeamDetail', params: { slug: d.team_slug } } : null;
+
+    case 'feedback': {
+      const feedbackId = pushId(d.feedback_id);
+      return feedbackId
+        ? { screen: 'FeedbackDetail', params: { feedbackId } }
+        : { screen: 'FeedbackList' };
+    }
+
+    case 'trial_expiring':
+    case 'trial_expired':
+      return { screen: 'Paywall' };
+
+    case 'training_reminder':
+      return { screen: 'TrainingWeeksList' };
+
+    case 'prize_won':
+      return { screen: 'Rewards' };
+
+    // The app has no screen for races or moderation: the list at least shows
+    // what the push said.
+    case 'race_updates':
+    case 'race_suggestions':
+    case 'moderation':
+      return { screen: 'Notifications' };
 
     default:
       return null;
