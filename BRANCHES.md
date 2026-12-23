@@ -34,7 +34,7 @@ Plan: `RacefyApp/docs/REDESIGN_PLAN.md`. Zrobione kroki 0 (ikony sportu), 1 (dol
       wydarzeń, wyników i podsumowania tygodnia (na emulatorze tylko z danymi zmyślonymi),
       ostatniej aktywności i motywacji (wcale)
 - [ ] karta aktywności: prawdziwy bieg i jazda z trasą i zdjęciami (na emulatorze tylko
-      przykładowe posty), stuknięcie w mapę, iOS
+      przykładowe posty), iOS
 - [ ] dolne menu: nagrywanie, pauza i siłowy (pierścień, glify), redukcja ruchu, jasny motyw, iOS
 
 ### `feat/type-scale` → `feat/barlow` → `feat/scroll-fade` (zmergowane 2026-12-23)
