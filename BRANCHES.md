@@ -27,7 +27,7 @@ ciemny motyw) oglądane tylko Home, Feed i Profil.
 - [ ] nagrywanie aktywności, sesja siłowa, formularze, ustawienia
 - [ ] rozmycie: jasny motyw i listy poza profilem
 
-### `fix/audit-regressions` — poprawki po audycie UI (od 2026-12-23, tylko lokalnie)
+### `fix/audit-regressions` — poprawki po audycie UI (zmergowane 2026-12-23)
 
 Na emulatorze (Android, PL i EN, czcionka 1.0 i 1.3): filtry wydarzeń i nagród, rozmycie
 w Nagrodach, dolne menu, kafelki sportów, pasek eventu, strefa czasowa.
