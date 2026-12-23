@@ -41,6 +41,9 @@ describe('MapboxLiveMap without a position', () => {
     await act(() => jest.advanceTimersByTimeAsync(2100));
 
     expect(read).toHaveBeenCalledTimes(2);
+    expect(read).toHaveBeenLastCalledWith(
+      expect.objectContaining({ mayShowUserSettingsDialog: false }),
+    );
     view.unmount();
     jest.useRealTimers();
   });

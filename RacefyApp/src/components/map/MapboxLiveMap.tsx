@@ -192,6 +192,9 @@ function MapboxLiveMapBase({
         if (status !== 'granted') return;
         const loc = await Location.getCurrentPositionAsync({
           accuracy: Location.Accuracy.Balanced,
+          // With location services off this would open the system dialog on every
+          // retry. Asking is left to the parent, which does it once.
+          mayShowUserSettingsDialog: false,
         });
         if (!alive) return;
         setPreviewLocation({ lat: loc.coords.latitude, lng: loc.coords.longitude });
