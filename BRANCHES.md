@@ -24,6 +24,17 @@ Para do API `feat/multi-device-push` (tabela `user_devices`, migracja). Najpierw
 - [ ] wylogowanie i logowanie na inne konto → nie przychodzą powiadomienia poprzedniego
 - [ ] po zmianie hasła telefon, na którym ją zmieniono, dalej dostaje powiadomienia (bez restartu); drugi przestaje
 
+### `fix/ux-audit` — poprawki z przeglądu UX (od 2026-12-23, tylko lokalnie)
+
+Sprawdzone częściowo na emulatorze (Android). Para w API: `fix/goal-notification-units`
+(kwoty w powiadomieniach o celach), niezależna — kolejność dowolna.
+
+- [ ] ciemny i jasny motyw: Wydarzenia (Utwórz, filtry), arkusz odznaki, bieżący tydzień planu
+- [ ] powiadomienia: przewinięcie do kolejnej strony bez duplikatów, licznik zgodny z serwerem
+- [ ] zmiana języka bez restartu: nazwy sportów (ekran nagrywania)
+- [ ] siatka informacji o wydarzeniu po polsku („Średniozaawansowany” bez łamania w środku)
+- [ ] ekran nagrywania na iOS: tekst „Pobieranie lokalizacji” widoczny, mapa bez skali
+
 ## Na `main`, ale niezweryfikowane runtime
 
 Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
