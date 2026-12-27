@@ -1,5 +1,5 @@
 import React from 'react';
-import { Platform } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { PaywallScreen } from '../PaywallScreen';
 
@@ -60,5 +60,19 @@ describe('PaywallScreen', () => {
     const screen = render(<PaywallScreen />);
 
     await waitFor(() => screen.getByText(key));
+  });
+
+  it.each([
+    ['ios', 'https://apps.apple.com/account/subscriptions'],
+    ['android', 'https://play.google.com/store/account/subscriptions'],
+  ])('opens subscription management of the %s store', async (os, url) => {
+    Platform.OS = os as typeof Platform.OS;
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    const screen = render(<PaywallScreen />);
+
+    await waitFor(() => screen.getByText('subscription.manageSub'));
+    fireEvent.press(screen.getByText('subscription.manageSub'));
+
+    expect(openURL).toHaveBeenCalledWith(url);
   });
 });
