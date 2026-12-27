@@ -9,7 +9,7 @@ zielonym `tsc`.
 Rzeczy prywatne/robocze (surowe analizy, prompty do backendu) zostają w `.notes/`,
 które jest w `.gitignore`. Tu trafia tylko to, co ma widzieć każdy, kto klonuje repo.
 
-Stan na: **2026-12-23**
+Stan na: **2026-12-27**
 
 ---
 
@@ -56,6 +56,15 @@ ciemny motyw) oglądane tylko Home, Feed i Profil.
 
 Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
 i nigdy nie zostały obejrzane na urządzeniu.
+
+### `feat/manage-subscription` — usuwanie konta i zarządzanie subskrypcją (zmergowane 2026-12-27)
+
+Pod App Review iOS. Testy jednostkowe są, na urządzeniu nie otwierane.
+
+- [ ] iOS: konto założone przez Apple usuwa się bez hasła (przycisk, potwierdzenie, ekran logowania)
+- [ ] konto z hasłem nadal go wymaga
+- [ ] przy usuwaniu konta widać informację o subskrypcji; „Zarządzaj subskrypcją” otwiera listę w App Store
+- [ ] ten sam link na ekranie planów
 
 ### `fix/route-picker-strings` — napisy w wyborze trasy (zmergowane 2026-12-23)
 
