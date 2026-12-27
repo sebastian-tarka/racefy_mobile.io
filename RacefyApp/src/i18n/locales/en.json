@@ -1911,6 +1911,7 @@
     "deleteAccount": "Delete Account",
     "deleteAccountConfirm": "This action cannot be undone. All your data will be permanently deleted.",
     "deleteAccountWarning": "Warning: This will permanently delete your account and all associated data including activities, posts, and events.",
+    "deleteAccountSubscriptionNote": "If you have an active subscription, deleting your account does not cancel it: the store keeps billing you. Cancel it first.",
     "deleteAccountButton": "Delete My Account",
     "deleteAccountFailed": "Failed to delete account",
     "passwordRequiredForDelete": "Password is required to delete your account",

@@ -1951,6 +1951,7 @@
     "deleteAccount": "Usuń konto",
     "deleteAccountConfirm": "Ta operacja jest nieodwracalna. Wszystkie Twoje dane zostaną trwale usunięte.",
     "deleteAccountWarning": "Uwaga: Spowoduje to trwałe usunięcie Twojego konta i wszystkich powiązanych danych, w tym aktywności, postów i wydarzeń.",
+    "deleteAccountSubscriptionNote": "Jeśli masz aktywną subskrypcję, usunięcie konta jej nie anuluje: sklep nadal będzie pobierać opłaty. Najpierw ją anuluj.",
     "deleteAccountButton": "Usuń moje konto",
     "deleteAccountFailed": "Nie udało się usunąć konta",
     "passwordRequiredForDelete": "Hasło jest wymagane do usunięcia konta",

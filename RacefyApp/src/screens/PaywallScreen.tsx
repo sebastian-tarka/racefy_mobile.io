@@ -27,6 +27,7 @@ import { api } from '../services/api';
 import { logger } from '../services/logger';
 import { waitForStorePlan } from '../services/subscriptionSync';
 import { formatPrice } from '../utils/formatters';
+import { openStoreSubscriptions } from '../utils/storeSubscriptions';
 import { spacing, fontSize, borderRadius } from '../theme';
 import type { SubscriptionPlan } from '../types/api';
 import type { RootStackParamList } from '../navigation/types';
@@ -595,6 +596,19 @@ export function PaywallScreen() {
               {t('subscription.restorePurchases')}
             </Text>
           )}
+        </TouchableOpacity>
+
+        {/* Cancelling and changing plans happens in the store that bills the subscription */}
+        <TouchableOpacity
+          accessibilityRole="link"
+          style={styles.restoreLink}
+          onPress={() =>
+            openStoreSubscriptions(t('common.error'), t('subscription.storeUnavailable'))
+          }
+        >
+          <Text style={[styles.restoreLinkText, { color: colors.textMuted }]}>
+            {t('subscription.manageSub')}
+          </Text>
         </TouchableOpacity>
 
         {/* Auto-renewal terms, worded for the store that takes the money */}

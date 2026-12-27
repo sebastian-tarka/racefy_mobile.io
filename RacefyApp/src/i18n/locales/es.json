@@ -1908,6 +1908,7 @@
     "deleteAccount": "Eliminar cuenta",
     "deleteAccountConfirm": "Esta acción no se puede deshacer. Todos tus datos serán eliminados permanentemente.",
     "deleteAccountWarning": "Advertencia: Esto eliminará permanentemente tu cuenta y todos los datos asociados, incluyendo actividades, publicaciones y eventos.",
+    "deleteAccountSubscriptionNote": "Si tienes una suscripción activa, eliminar la cuenta no la cancela: la tienda seguirá cobrándote. Cancélala primero.",
     "deleteAccountButton": "Eliminar mi cuenta",
     "deleteAccountFailed": "Error al eliminar la cuenta",
     "passwordRequiredForDelete": "Se requiere la contraseña para eliminar tu cuenta",

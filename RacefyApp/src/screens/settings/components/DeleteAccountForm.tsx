@@ -9,18 +9,21 @@ import { useTheme } from '../../../hooks/useTheme';
 import { api } from '../../../services/api';
 import { fontSize, spacing } from '../../../theme';
 import { getErrorMessage } from '../../../utils/errors';
+import { openStoreSubscriptions } from '../../../utils/storeSubscriptions';
 import { Text } from '../../../components/ui/Text';
 
 /** Password, then a confirmation dialog, then the account is gone and the user signed out. */
 export function DeleteAccountForm() {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
+  // Apple/Google sign-ups have no password; the server deletes them without one.
+  const hasPassword = user?.has_password !== false;
   const [deletePassword, setDeletePassword] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
 
   const handleDeleteAccount = async () => {
-    if (!deletePassword) {
+    if (hasPassword && !deletePassword) {
       Alert.alert(t('common.error'), t('settings.passwordRequiredForDelete'));
       return;
     }
@@ -63,13 +66,27 @@ export function DeleteAccountForm() {
       <Text style={[styles.dangerText, { color: colors.error }]}>
         {t('settings.deleteAccountWarning')}
       </Text>
-      <Input
-        label={t('settings.confirmPassword')}
-        placeholder={t('settings.enterPasswordToDelete')}
-        value={deletePassword}
-        onChangeText={setDeletePassword}
-        secureTextEntry
+      {/* Deleting the account does not stop the store from billing (Apple 5.1.1(v)) */}
+      <Text style={[styles.dangerText, { color: colors.textSecondary }]}>
+        {t('settings.deleteAccountSubscriptionNote')}
+      </Text>
+      <Button
+        title={t('subscription.manageSub')}
+        onPress={() =>
+          openStoreSubscriptions(t('common.error'), t('subscription.storeUnavailable'))
+        }
+        variant="outline"
+        style={styles.manageButton}
       />
+      {hasPassword && (
+        <Input
+          label={t('settings.confirmPassword')}
+          placeholder={t('settings.enterPasswordToDelete')}
+          value={deletePassword}
+          onChangeText={setDeletePassword}
+          secureTextEntry
+        />
+      )}
       <Button
         title={t('settings.deleteAccountButton')}
         onPress={handleDeleteAccount}
@@ -85,6 +102,9 @@ const styles = StyleSheet.create({
   formSection: {
     padding: spacing.lg,
     borderBottomWidth: 1,
+  },
+  manageButton: {
+    marginBottom: spacing.md,
   },
   formButton: {
     marginTop: spacing.sm,
