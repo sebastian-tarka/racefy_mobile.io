@@ -9,19 +9,11 @@ zielonym `tsc`.
 Rzeczy prywatne/robocze (surowe analizy, prompty do backendu) zostają w `.notes/`,
 które jest w `.gitignore`. Tu trafia tylko to, co ma widzieć każdy, kto klonuje repo.
 
-Stan na: **2026-12-27**
+Stan na: **2026-12-28**
 
 ---
 
 ## W toku — NIE mergować, dopóki nie odhaczone
-
-### `feat/new-logo` — nowy znak Racefy w ikonach i splashu (2026-12-27)
-
-Ikony, ekran startowy, ikona powiadomień i zapasowe logo w kodzie. Logo w samej aplikacji
-pochodzi z API, więc zmieni się dopiero po wdrożeniu web (gałąź API `feature/new-logo-beta`).
-
-- [ ] Android: ikona na pulpicie (koło i squircle), splash, ikona powiadomienia na pasku
-- [ ] iPhone: ikona i splash z builda TestFlight
 
 ### `feat/live-pusher` — Pusher w transmisjach na żywo i czacie (2026-12-23)
 
@@ -64,6 +56,19 @@ ciemny motyw) oglądane tylko Home, Feed i Profil.
 
 Nie blokuje mergów, ale blokuje **release**. Te rzeczy przeszły tsc/eslint/jest
 i nigdy nie zostały obejrzane na urządzeniu.
+
+### `feat/new-logo` — nowy znak Racefy w ikonach i splashu (zmergowane 2026-12-28)
+
+Ikony, ekran startowy, ikona powiadomień i zapasowe logo w kodzie. Logo z API jest już na
+produkcji. W paczce iOS 1.39.1 (64) sprawdzone pliki: ikona i splash są nowe.
+
+- [ ] Android: ikona na pulpicie (koło i squircle), splash, ikona powiadomienia na pasku
+- [ ] iPhone: ikona i splash z builda TestFlight
+
+### `fix(audio-coach)` — głos AI przy wygaszonym ekranie (PR #5, zmergowane 2026-12-28)
+
+- [ ] Android: zablokowany ekran, komunikat po kilometrze słychać głosem AI, bez sieci głosem systemowym
+- [ ] iOS: w tle muzyka przycisza się na czas komunikatu i wraca
 
 ### `feat/manage-subscription` — usuwanie konta i zarządzanie subskrypcją (zmergowane 2026-12-27)
 
@@ -2275,6 +2280,7 @@ Zmergowane i bezpieczne do skasowania lokalnie: `feature/voice-turn-instructions
 
 | Data | Branch | Co weszło |
 |---|---|---|
+| 2026-12-28 | `feat/new-logo` | Nowy znak Racefy: ikony iOS i Android, splash, ikona powiadomień, zapasowe logo |
 | 2026-12-23 | `fix/android-link-paths` | App Links na Androidzie tylko dla obsługiwanych ścieżek |
 | 2026-12-23 | `feat/race-screen` | Ekran zawodów po tapnięciu w powiadomienie |
 | 2026-12-23 | `feat/event-invitation-screen` | Ekran zaproszenia na wydarzenie niepubliczne |
