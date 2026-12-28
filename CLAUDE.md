@@ -463,9 +463,8 @@ eas env:create --name RNMAPBOX_MAPS_DOWNLOAD_TOKEN \
 2. **Gradle reads them** via `System.getenv()` in `build.gradle` (NOT gradle.properties - Gradle doesn't interpolate env vars in properties files)
 3. **Not visible in logs** - Secrets are automatically masked in build logs
 4. **Token lookup order** in `android/build.gradle`:
-   - First: `project.properties['RNMAPBOX_MAPS_DOWNLOAD_TOKEN']` (from `~/.gradle/gradle.properties` for local builds)
-   - Second: `System.getenv('RNMAPBOX_MAPS_DOWNLOAD_TOKEN')` (from EAS environment - standard name)
-   - Third: `System.getenv('MAPBOX_DOWNLOADS_TOKEN')` (custom fallback for backwards compatibility)
+   - First: `project.properties['MAPBOX_DOWNLOADS_TOKEN']` (from `~/.gradle/gradle.properties` — keep it out of there)
+   - Second: `System.getenv('RNMAPBOX_MAPS_DOWNLOAD_TOKEN')` (EAS environment, or `.env` via `expo run:android`)
 
 #### Important Notes
 
@@ -542,10 +541,9 @@ adb install android/app/build/outputs/apk/release/app-release.apk
 **Requirements:**
 - Android Studio with SDK (or standalone SDK)
 - `JAVA_HOME` and `ANDROID_HOME` environment variables
-- Mapbox secret token in `~/.gradle/gradle.properties`:
-  ```properties
-  RNMAPBOX_MAPS_DOWNLOAD_TOKEN=sk.your_secret_token_with_downloads_read_scope
-  ```
+- Mapbox secret token (`downloads:read` scope) in `RacefyApp/.env` as `RNMAPBOX_MAPS_DOWNLOAD_TOKEN`.
+  Do not put it in `~/.gradle/gradle.properties`: `MAPBOX_DOWNLOADS_TOKEN` there wins over `.env`,
+  and a wrong value fails the build with 401
 
 ## Test Credentials
 ```

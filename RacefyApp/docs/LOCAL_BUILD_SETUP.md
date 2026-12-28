@@ -74,7 +74,7 @@ Mapbox requires two tokens:
 | Token Type | Purpose | Format | Where to Use |
 |------------|---------|--------|--------------|
 | Public Token | Runtime API access | `pk.xxx` | `.env` as `MAPBOX_ACCESS_TOKEN` |
-| Secret Token | SDK download during build | `sk.xxx` | `~/.gradle/gradle.properties` |
+| Secret Token | SDK download during build | `sk.xxx` | `.env` as `RNMAPBOX_MAPS_DOWNLOAD_TOKEN` |
 
 ### Create Mapbox Tokens
 
@@ -86,15 +86,16 @@ Mapbox requires two tokens:
 
 **In `.env`:**
 ```env
-MAPBOX_ACCESS_TOKEN=pk.eyJ1IjoieW91ci11c2VybmFtZSIsImEiOiJjbXh4...
-RNMAPBOX_MAPS_DOWNLOAD_TOKEN=sk.eyJ1IjoieW91ci11c2VybmFtZSIsImEiOiJjbXh4...
+MAPBOX_ACCESS_TOKEN=<your public token, starts with pk.>
+RNMAPBOX_MAPS_DOWNLOAD_TOKEN=<your secret token, starts with sk.>
 MAPBOX_ENABLED=true
 ```
 
-**In `~/.gradle/gradle.properties`:**
-```properties
-MAPBOX_DOWNLOADS_TOKEN=sk.eyJ1IjoieW91ci11c2VybmFtZSIsImEiOiJjbXh4...
-```
+`expo run:android` and `racefy-mobile.sh build` load `.env` on their own; plain `./gradlew` does not.
+
+**Do not put the token in `~/.gradle/gradle.properties`.** `MAPBOX_DOWNLOADS_TOKEN` from that file
+wins over `.env`, so a wrong value there (such as a pasted example) gives `401` even when the token
+in `.env` is fine. Mapbox currently serves the SDK without any token, but rejects an invalid one.
 
 ### Verify Token Works
 
@@ -230,20 +231,15 @@ Received status code 401 from server: Unauthorized
 ```
 
 **Causes:**
-1. Token not in `~/.gradle/gradle.properties`
-2. Old token cached
+1. A wrong or placeholder token in `~/.gradle/gradle.properties` (it wins over `.env`)
+2. An invalid `RNMAPBOX_MAPS_DOWNLOAD_TOKEN` in `.env`
 
 **Solution:**
 ```bash
-# Update global gradle.properties
-echo "MAPBOX_DOWNLOADS_TOKEN=sk.your_secret_token" > ~/.gradle/gradle.properties
+# The global file must not hold a Mapbox token
+grep -n MAPBOX ~/.gradle/gradle.properties   # delete any line it finds
 
-# Clear Gradle cache
-rm -rf ~/.gradle/caches/modules-2/files-2.1/com.mapbox*
-
-# Verify token is used
-cd RacefyApp/android
-./gradlew properties -q | grep MAPBOX
+# Then check the token from .env with the curl command in "Verify Token Works"
 ```
 
 ---
@@ -260,7 +256,7 @@ Received status code 403 from server: Forbidden
 **Solution:**
 1. Go to https://account.mapbox.com/access-tokens/
 2. Create new secret token with `DOWNLOADS:READ` scope
-3. Update `~/.gradle/gradle.properties`
+3. Update `RNMAPBOX_MAPS_DOWNLOAD_TOKEN` in `.env`
 
 ---
 
