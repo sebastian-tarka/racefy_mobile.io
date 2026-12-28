@@ -183,10 +183,9 @@ export function useAudioCoach({
     // Check milestone announcement (premium feature)
     const milestoneText = buildMilestoneAnnouncement(settings.language, currentThreshold);
     if (milestoneText) {
-      // Delay milestone so km announcement finishes first
-      setTimeout(() => {
-        speakText(milestoneText, settings, userTier, isOnlineRef.current);
-      }, 4000);
+      // The queue plays it after the km announcement. No setTimeout: Android
+      // freezes JS timers while the screen is locked.
+      speakText(milestoneText, settings, userTier, isOnlineRef.current);
     }
   }, [
     settings,

@@ -5,7 +5,7 @@ jest.mock('../../audioCoach/audioSession', () => ({
   getAudioFocusPrefs: () => ({ mode: 'duck', volume: 0.8 }),
 }));
 
-type StatusCb = (status: { isLoaded: boolean; didJustFinish?: boolean }) => void;
+type StatusCb = (status: { isLoaded: boolean; didJustFinish?: boolean; error?: string }) => void;
 
 const sound = {
   setOnPlaybackStatusUpdate: jest.fn<void, [StatusCb]>(),
@@ -68,7 +68,24 @@ describe('playAudioSource', () => {
     await expect(done).resolves.toBeUndefined();
   });
 
-  it('rejects only when the clip cannot be loaded', async () => {
+  it('rejects when playback cannot start, and still unloads', async () => {
+    sound.playAsync.mockRejectedValueOnce(new Error('Audio focus could not be acquired'));
+
+    await expect(playAudioSource(7, { timeoutMs: 10_000 })).rejects.toThrow('Audio focus');
+    expect(sound.unloadAsync).toHaveBeenCalledTimes(1);
+  });
+
+  it('rejects when the player reports an error mid-play', async () => {
+    const done = playAudioSource(7, { timeoutMs: 10_000 });
+    await Promise.resolve();
+    await Promise.resolve();
+    lastStatusCb()?.({ isLoaded: false, error: 'decoder died' });
+
+    await expect(done).rejects.toThrow('decoder died');
+    expect(sound.unloadAsync).toHaveBeenCalledTimes(1);
+  });
+
+  it('rejects when the clip cannot be loaded', async () => {
     createAsync.mockRejectedValueOnce(new Error('404'));
 
     await expect(playAudioSource({ uri: 'https://gone' }, { timeoutMs: 1000 })).rejects.toThrow(

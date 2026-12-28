@@ -81,16 +81,17 @@ export async function synthesize(
   text: string,
   voice: string,
   language: string,
-  signal?: AbortSignal,
+  timeoutMs: number,
 ): Promise<SynthesizeResponse> {
   const locale = LANG_TO_LOCALE[language] || 'en-US';
   logger.debug('audioCoach', 'Synthesizing speech', { textLength: text.length, voice, locale });
 
   const body: SynthesizeRequest = { text, voice: voice as any, language: locale as any };
-  const response = await api.request<any>('/audio-coach/synthesize', {
+  // Not `request()`: this runs with the screen locked, where fetch never settles on Android.
+  const response = await api.requestWithoutTimers<any>('/audio-coach/synthesize', {
     method: 'POST',
-    body: JSON.stringify(body),
-    signal,
+    body,
+    timeoutMs,
   });
   // API may return { data: { audio_base64, ... } } or { audio_base64, ... } directly
   const result = response.data ?? response;

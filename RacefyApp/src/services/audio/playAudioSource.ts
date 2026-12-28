@@ -14,7 +14,7 @@ interface PlayOptions {
 }
 
 interface LoadedAudio {
-  /** Play to the end (or to the timeout). Never rejects. */
+  /** Play to the end (or to the timeout). Rejects when playback fails, so callers can fall back. */
   play: () => Promise<void>;
   unload: () => Promise<void>;
 }
@@ -36,17 +36,26 @@ export async function loadAudio(
 
   return {
     play: () =>
-      new Promise<void>((resolve) => {
+      new Promise<void>((resolve, reject) => {
         const timer = setTimeout(resolve, timeoutMs);
         const done = () => {
           clearTimeout(timer);
           resolve();
         };
+        const fail = (error: unknown) => {
+          clearTimeout(timer);
+          reject(error);
+        };
         sound.setOnPlaybackStatusUpdate((status) => {
-          // An unloaded status mid-play is an error, not a pause: finish rather than wait.
-          if (!status.isLoaded || status.didJustFinish) done();
+          // An unloaded status mid-play means it is over, not paused: finish rather than wait.
+          if (!status.isLoaded) {
+            if (status.error) fail(new Error(status.error));
+            else done();
+          } else if (status.didJustFinish) {
+            done();
+          }
         });
-        sound.playAsync().catch(done);
+        sound.playAsync().catch(fail);
       }),
     unload: () =>
       sound
@@ -56,7 +65,7 @@ export async function loadAudio(
   };
 }
 
-/** Load, play to the end, unload. Rejects only if the clip cannot be loaded. */
+/** Load, play to the end, unload. Rejects if the clip cannot be loaded or played. */
 export async function playAudioSource(
   source: AVPlaybackSource,
   options: PlayOptions,
