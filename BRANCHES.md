@@ -15,6 +15,14 @@ Stan na: **2026-12-27**
 
 ## W toku — NIE mergować, dopóki nie odhaczone
 
+### `feat/new-logo` — nowy znak Racefy w ikonach i splashu (2026-12-27)
+
+Ikony, ekran startowy, ikona powiadomień i zapasowe logo w kodzie. Logo w samej aplikacji
+pochodzi z API, więc zmieni się dopiero po wdrożeniu web (gałąź API `feature/new-logo-beta`).
+
+- [ ] Android: ikona na pulpicie (koło i squircle), splash, ikona powiadomienia na pasku
+- [ ] iPhone: ikona i splash z builda TestFlight
+
 ### `feat/live-pusher` — Pusher w transmisjach na żywo i czacie (2026-12-23)
 
 Razem z gałęzią API `feat/racefy-pusher`. Domyślnie wyłączone; bez kluczy aplikacja odpytuje.
