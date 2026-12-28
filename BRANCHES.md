@@ -60,9 +60,10 @@ i nigdy nie zostały obejrzane na urządzeniu.
 ### `feat/new-logo` — nowy znak Racefy w ikonach i splashu (zmergowane 2026-12-28)
 
 Ikony, ekran startowy, ikona powiadomień i zapasowe logo w kodzie. Logo z API jest już na
-produkcji. W paczce iOS 1.39.1 (64) sprawdzone pliki: ikona i splash są nowe.
+produkcji. W paczce iOS 1.39.1 (64) sprawdzone pliki: ikona i splash są nowe; build wysłany
+do TestFlight 2026-12-28. Na emulatorze (Android): ikona w kole i splash.
 
-- [ ] Android: ikona na pulpicie (koło i squircle), splash, ikona powiadomienia na pasku
+- [ ] Android, telefon: ikona squircle, ikona powiadomienia na pasku
 - [ ] iPhone: ikona i splash z builda TestFlight
 
 ### `fix(audio-coach)` — głos AI przy wygaszonym ekranie (PR #5, zmergowane 2026-12-28)
