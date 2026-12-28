@@ -2,6 +2,9 @@ import type * as Types from '../../types/api';
 import type { ApiBase } from './base';
 import { withQuery } from './query';
 
+/** The whole cheer waits on this call, and so does every announcement queued behind it. */
+const LIVE_TTS_TIMEOUT_MS = 15_000;
+
 type Constructable<T = object> = new (...args: any[]) => T;
 
 /**
@@ -186,10 +189,10 @@ export function LiveMixin<TBase extends Constructable<ApiBase>>(Base: TBase) {
      * `404` (not the athlete on this broadcast).
      */
     async getLiveMessageTts(commentId: number): Promise<Types.LiveTtsResponse> {
-      const response = await this.request<Types.LiveTtsResponse & { data?: Types.LiveTtsResponse }>(
-        `/live/messages/${commentId}/tts`,
-        { method: 'POST' },
-      );
+      // Cheers play during a locked-screen workout, where fetch never settles on Android.
+      const response = await this.requestWithoutTimers<
+        Types.LiveTtsResponse & { data?: Types.LiveTtsResponse }
+      >(`/live/messages/${commentId}/tts`, { method: 'POST', timeoutMs: LIVE_TTS_TIMEOUT_MS });
       // Some AI endpoints wrap in `data`, others return the payload flat.
       return response.data ?? response;
     }

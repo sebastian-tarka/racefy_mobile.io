@@ -19,7 +19,7 @@
  *    track (which does request focus) for the duration of the utterance.
  */
 
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Audio, InterruptionModeAndroid, InterruptionModeIOS } from 'expo-av';
 import { File, Paths } from 'expo-file-system';
@@ -133,6 +133,16 @@ async function applySessionMode(mode: AudioFocusMode): Promise<void> {
 }
 
 /**
+ * The selected mode, except that `pause` becomes `duck` on a backgrounded
+ * iPhone: iOS refuses to activate a non-mixable session from the background
+ * (AVAudioSession `cannotInterruptOthers`), and a refused session means silence.
+ */
+function sessionMode(): AudioFocusMode {
+  const locked = Platform.OS === 'ios' && AppState.currentState === 'background';
+  return locked && prefs.mode === 'pause' ? 'duck' : prefs.mode;
+}
+
+/**
  * Ensure the audio session is configured for background playback (locked
  * screen, silent mode) and for the selected interaction with other apps.
  *
@@ -141,8 +151,9 @@ async function applySessionMode(mode: AudioFocusMode): Promise<void> {
  */
 export async function ensureAudioMode(): Promise<void> {
   await loadAudioFocusPrefs();
-  if (appliedMode === prefs.mode) return;
-  await applySessionMode(prefs.mode);
+  const mode = sessionMode();
+  if (appliedMode === mode) return;
+  await applySessionMode(mode);
 }
 
 // ---------------------------------------------------------------------------

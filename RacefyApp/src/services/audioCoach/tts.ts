@@ -8,13 +8,29 @@ import { getErrorMessage, getErrorStatus } from '../../utils/errors';
 
 const SYNTH_TIMEOUT_MS = 8000;
 
+/**
+ * A task running longer than this is stuck. The players' own safety timeouts are
+ * JS timers, which Android freezes behind a locked screen, so the queue has to
+ * notice by the clock — otherwise one lost callback silences the whole workout.
+ * Longer than any clip (see MP3_SAFETY_TIMEOUT_MS).
+ */
+const STUCK_TASK_MS = 90_000;
+
+/** "Kilometre 3" is wrong information by the time it has waited this long. */
+const STALE_ANNOUNCEMENT_MS = 60_000;
+
 /** Simple queue to prevent overlapping announcements */
 let isSpeaking = false;
+let taskStartedAt = 0;
+/** Bumped per task, so that an abandoned one ending late does not release the queue. */
+let taskId = 0;
 const queue: (() => Promise<void>)[] = [];
 
 async function processQueue() {
   if (isSpeaking || queue.length === 0) return;
   isSpeaking = true;
+  taskStartedAt = Date.now();
+  const id = ++taskId;
   logger.debug('audioCoach', 'processQueue: starting task', { queueLength: queue.length });
 
   const task = queue.shift()!;
@@ -23,15 +39,21 @@ async function processQueue() {
   } catch (err) {
     logger.error('audioCoach', 'Queue task failed', { error: err });
   } finally {
-    isSpeaking = false;
-    logger.debug('audioCoach', 'processQueue: task done');
-    processQueue();
+    if (id === taskId) {
+      isSpeaking = false;
+      logger.debug('audioCoach', 'processQueue: task done');
+      processQueue();
+    }
   }
 }
 
 function enqueue(task: () => Promise<void>) {
   queue.push(task);
   logger.debug('audioCoach', 'enqueue: added task', { queueLength: queue.length, isSpeaking });
+  if (isSpeaking && Date.now() - taskStartedAt > STUCK_TASK_MS) {
+    logger.warn('audioCoach', 'Audio task stuck, moving on', { queueLength: queue.length });
+    isSpeaking = false;
+  }
   processQueue();
 }
 
@@ -79,13 +101,9 @@ async function speakOffline(text: string, settings: AudioCoachSettings): Promise
  * Attempt AI TTS via backend, with timeout
  */
 async function speakAi(text: string, settings: AudioCoachSettings): Promise<boolean> {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), SYNTH_TIMEOUT_MS);
-
   try {
     await ensureAudioMode();
-    const result = await synthesize(text, settings.aiVoice, settings.language, controller.signal);
-    clearTimeout(timeout);
+    const result = await synthesize(text, settings.aiVoice, settings.language, SYNTH_TIMEOUT_MS);
 
     if (!result.audio_base64) {
       logger.warn('audioCoach', 'Empty audio response from AI TTS');
@@ -98,8 +116,6 @@ async function speakAi(text: string, settings: AudioCoachSettings): Promise<bool
 
     return true;
   } catch (error) {
-    clearTimeout(timeout);
-
     const status = getErrorStatus(error);
     if (status === 403 || status === 402 || status === 429 || status === 502) {
       logger.warn('audioCoach', `AI TTS returned ${status}, falling back to offline`, {
@@ -125,7 +141,13 @@ export function speakText(
   userTier: 'free' | 'plus' | 'pro',
   isOnline: boolean,
 ): void {
+  const requestedAt = Date.now();
   enqueue(async () => {
+    if (Date.now() - requestedAt > STALE_ANNOUNCEMENT_MS) {
+      logger.warn('audioCoach', 'Announcement waited too long, skipping');
+      return;
+    }
+
     logger.info('audioCoach', 'Speaking announcement', {
       textLength: text.length,
       useAi: settings.useAiVoice,

@@ -140,6 +140,19 @@ export class ApiBase {
     return this.doRequestWithStatus<T>(endpoint, options);
   }
 
+  /** Headers every request carries, apart from the content type and the token. */
+  private commonHeaders(): Record<string, string> {
+    const deviceTimeZone = getDeviceTimeZone();
+    return {
+      Accept: 'application/json',
+      'Accept-Language': getCurrentLanguage(),
+      // The phone's IANA zone, read per request: the server keeps it as the
+      // user's zone while `timezone_auto` is on (time zone plan, phase 1).
+      // Omitted when unknown — a 'UTC' would overwrite a zone the server knows.
+      ...(deviceTimeZone && { 'X-Timezone': deviceTimeZone }),
+    };
+  }
+
   private async doRequest<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
     const { data } = await this.doRequestWithStatus<T>(endpoint, options);
     return data as T;
@@ -162,14 +175,8 @@ export class ApiBase {
       });
     }
 
-    const deviceTimeZone = getDeviceTimeZone();
     const headers: HeadersInit = {
-      Accept: 'application/json',
-      'Accept-Language': getCurrentLanguage(),
-      // The phone's IANA zone, read per request: the server keeps it as the
-      // user's zone while `timezone_auto` is on (time zone plan, phase 1).
-      // Omitted when unknown — a 'UTC' would overwrite a zone the server knows.
-      ...(deviceTimeZone && { 'X-Timezone': deviceTimeZone }),
+      ...this.commonHeaders(),
       ...(!isFormData && { 'Content-Type': 'application/json' }),
       ...options.headers,
     };
@@ -218,54 +225,9 @@ export class ApiBase {
           });
         }
 
-        // Handle 503 Maintenance Mode
-        if (response.status === 503 && data?.maintenance) {
-          logger.warn('api', 'Server in maintenance mode', { endpoint });
-          if (this.onMaintenanceModeCallback) {
-            this.onMaintenanceModeCallback(data as any);
-          }
-        }
-
-        // Handle 401 Unauthorized - token expired or invalid
-        if (response.status === 401 && this.rejectsCurrentToken(sentToken)) {
-          logger.warn('auth', 'Received 401 Unauthorized, clearing token', { endpoint });
-          await this.clearToken();
-          if (this.onUnauthorizedCallback) {
-            this.onUnauthorizedCallback();
-          }
-        }
-
-        // Handle 429 Rate Limit — surface a global toast/notification once
-        if (response.status === 429) {
-          logger.warn('api', 'Rate limit exceeded', { endpoint });
-          if (this.onRateLimitCallback) {
-            this.onRateLimitCallback({
-              retryAfter: Number(response.headers.get('Retry-After')) || undefined,
-            });
-          }
-        }
-
-        // Handle 403 with upgrade_required - premium feature access denied
-        if (response.status === 403 && data?.upgrade_required === true) {
-          const premiumData = data as Types.PremiumErrorResponse;
-          logger.warn('api', 'Premium feature access denied', {
-            endpoint,
-            feature: premiumData.feature,
-            currentTier: premiumData.current_tier,
-          });
-          if (this.onUpgradeRequiredCallback) {
-            this.onUpgradeRequiredCallback({
-              feature: premiumData.feature,
-              currentTier: premiumData.current_tier,
-              limit: premiumData.limit,
-            });
-          }
-        }
-
-        // Attach HTTP status so callers can branch on it (409, 429, etc.)
-        const error: Types.ApiError = data ?? { message: `HTTP ${response.status}` };
-        error.status = response.status;
-        throw error;
+        throw await this.toApiError(endpoint, response.status, data, sentToken, () =>
+          response.headers.get('Retry-After'),
+        );
       }
 
       if (shouldLog) {
@@ -290,6 +252,137 @@ export class ApiBase {
     } finally {
       clearTimeout(timeout);
     }
+  }
+
+  /**
+   * React to a non-2xx answer (maintenance, dead session, rate limit, upgrade
+   * prompt) and build the error to throw: the parsed body with `status` attached.
+   */
+  private async toApiError(
+    endpoint: string,
+    status: number,
+    data: any,
+    sentToken: string | null,
+    retryAfter: () => string | null,
+  ): Promise<Types.ApiError> {
+    // Handle 503 Maintenance Mode
+    if (status === 503 && data?.maintenance) {
+      logger.warn('api', 'Server in maintenance mode', { endpoint });
+      if (this.onMaintenanceModeCallback) {
+        this.onMaintenanceModeCallback(data as any);
+      }
+    }
+
+    // Handle 401 Unauthorized - token expired or invalid
+    if (status === 401 && this.rejectsCurrentToken(sentToken)) {
+      logger.warn('auth', 'Received 401 Unauthorized, clearing token', { endpoint });
+      await this.clearToken();
+      if (this.onUnauthorizedCallback) {
+        this.onUnauthorizedCallback();
+      }
+    }
+
+    // Handle 429 Rate Limit — surface a global toast/notification once
+    if (status === 429) {
+      logger.warn('api', 'Rate limit exceeded', { endpoint });
+      if (this.onRateLimitCallback) {
+        this.onRateLimitCallback({
+          retryAfter: Number(retryAfter()) || undefined,
+        });
+      }
+    }
+
+    // Handle 403 with upgrade_required - premium feature access denied
+    if (status === 403 && data?.upgrade_required === true) {
+      const premiumData = data as Types.PremiumErrorResponse;
+      logger.warn('api', 'Premium feature access denied', {
+        endpoint,
+        feature: premiumData.feature,
+        currentTier: premiumData.current_tier,
+      });
+      if (this.onUpgradeRequiredCallback) {
+        this.onUpgradeRequiredCallback({
+          feature: premiumData.feature,
+          currentTier: premiumData.current_tier,
+          limit: premiumData.limit,
+        });
+      }
+    }
+
+    // Attach HTTP status so callers can branch on it (409, 429, etc.)
+    const error: Types.ApiError = data ?? { message: `HTTP ${status}` };
+    error.status = status;
+    return error;
+  }
+
+  /**
+   * JSON request that settles even when JS timers are frozen.
+   *
+   * On Android, React Native stops every JS timer once the app is in the
+   * background (`JavaTimerManager.onHostPause`) — a foreground service does not
+   * change that. `fetch` hands its result over through `setTimeout(…, 0)`, so with
+   * the screen locked it never settles, and neither does an AbortController
+   * timeout. XMLHttpRequest events come straight from native, and `timeout` is
+   * enforced there too.
+   *
+   * Use it for whatever must finish during a locked-screen workout, and keep
+   * timers and `fetch` out of this path.
+   */
+  async requestWithoutTimers<T>(
+    endpoint: string,
+    options: { method: string; body?: unknown; timeoutMs: number },
+  ): Promise<T> {
+    const { method, body, timeoutMs } = options;
+    const startTime = Date.now();
+    const sentToken = this.token;
+    logger.api(`${method} ${endpoint}`, { hasBody: body !== undefined, isFormData: false });
+
+    const xhr = new XMLHttpRequest();
+    try {
+      await new Promise<void>((resolve, reject) => {
+        xhr.open(method, this.buildUrl(endpoint));
+        xhr.timeout = timeoutMs;
+        const headers = {
+          ...this.commonHeaders(),
+          'Content-Type': 'application/json',
+          ...(sentToken && { Authorization: `Bearer ${sentToken}` }),
+        };
+        for (const [name, value] of Object.entries(headers)) xhr.setRequestHeader(name, value);
+        xhr.onload = () => resolve();
+        // Android reports its call timeout as a plain error, iOS as a timeout.
+        xhr.ontimeout = () => reject(new Error('Request timeout'));
+        xhr.onerror = () => reject(new Error('Network request failed'));
+        xhr.send(body === undefined ? undefined : JSON.stringify(body));
+      });
+    } catch (error) {
+      logger.error('api', `${method} ${endpoint} network error`, {
+        duration: Date.now() - startTime,
+        error: getErrorMessage(error) || String(error),
+        url: this.buildUrl(endpoint),
+      });
+      throw error;
+    }
+
+    let data: any = null;
+    try {
+      data = xhr.responseText ? JSON.parse(xhr.responseText) : null;
+    } catch {
+      // Non-JSON body (HTML error page) - the status carries the meaning.
+    }
+
+    const duration = Date.now() - startTime;
+    if (xhr.status < 200 || xhr.status >= 300) {
+      logger.error('api', `${method} ${endpoint} failed`, {
+        status: xhr.status,
+        duration,
+        error: (data as Types.ApiError | null)?.message,
+      });
+      throw await this.toApiError(endpoint, xhr.status, data, sentToken, () =>
+        xhr.getResponseHeader('Retry-After'),
+      );
+    }
+    logger.debug('api', `${method} ${endpoint} completed`, { status: xhr.status, duration });
+    return data as T;
   }
 
   /**
