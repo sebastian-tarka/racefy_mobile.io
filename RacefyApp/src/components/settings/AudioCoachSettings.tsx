@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 import { ActivityIndicator, StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -35,14 +35,9 @@ const LANGUAGE_OPTIONS: { value: AudioCoachLanguage; label: string }[] = [
   { value: 'pt', label: 'Português' },
 ];
 
-const AI_VOICE_OPTIONS: { value: AudioCoachVoice; label: string }[] = [
-  { value: 'alloy', label: 'Alloy' },
-  { value: 'nova', label: 'Nova' },
-  { value: 'echo', label: 'Echo' },
-  { value: 'fable', label: 'Fable' },
-  { value: 'onyx', label: 'Onyx' },
-  { value: 'shimmer', label: 'Shimmer' },
-];
+// Labelled by character (`settings.audioCoach.voices.*`): the ids are the API
+// contract, the real voice behind each one is the server's choice.
+const AI_VOICE_OPTIONS: AudioCoachVoice[] = ['nova', 'alloy', 'shimmer', 'echo', 'fable', 'onyx'];
 
 interface AudioCoachSettingsProps {
   embedded?: boolean;
@@ -61,6 +56,24 @@ export function AudioCoachSettings({ embedded = true }: AudioCoachSettingsProps)
     loadSettings();
     loadPlanInfo();
   }, [loadSettings, loadPlanInfo]);
+
+  // Voices the plan allows; until plan info arrives, every voice is offered.
+  const voiceOptions = useMemo(() => {
+    const allowed = planInfo?.allowedVoices;
+    return allowed && allowed.length > 0
+      ? AI_VOICE_OPTIONS.filter((voice) => allowed.includes(voice))
+      : AI_VOICE_OPTIONS;
+  }, [planInfo]);
+
+  // A voice outside the plan is refused by the server (403) and every
+  // announcement would quietly fall back to the system voice — move the user
+  // to a voice they can hear.
+  const selectedVoice = settings.aiVoice;
+  useEffect(() => {
+    if (settings.useAiVoice && !voiceOptions.includes(selectedVoice)) {
+      updateSettings({ aiVoice: voiceOptions[0] });
+    }
+  }, [settings.useAiVoice, selectedVoice, voiceOptions, updateSettings]);
 
   const handleToggle = useCallback(
     (key: keyof SettingsType, value: any) => {
@@ -315,29 +328,29 @@ export function AudioCoachSettings({ embedded = true }: AudioCoachSettingsProps)
 
         {settings.useAiVoice && isPlusOrPro && (
           <View style={styles.voiceGrid}>
-            {AI_VOICE_OPTIONS.map((voice) => (
+            {voiceOptions.map((voice) => (
               <TouchableOpacity
-                key={voice.value}
+                key={voice}
                 style={[
                   styles.chip,
                   { borderColor: colors.border, backgroundColor: colors.cardBackground },
-                  settings.aiVoice === voice.value && {
+                  settings.aiVoice === voice && {
                     borderColor: colors.primary,
                     backgroundColor: colors.primary,
                   },
                   isDisabled && styles.chipDisabled,
                 ]}
-                onPress={() => handleToggle('aiVoice', voice.value)}
+                onPress={() => handleToggle('aiVoice', voice)}
                 disabled={isDisabled}
               >
                 <Text
                   style={[
                     styles.chipText,
                     { color: colors.textSecondary },
-                    settings.aiVoice === voice.value && { color: colors.white },
+                    settings.aiVoice === voice && { color: colors.white },
                   ]}
                 >
-                  {voice.label}
+                  {t(`settings.audioCoach.voices.${voice}`)}
                 </Text>
               </TouchableOpacity>
             ))}
@@ -461,12 +474,11 @@ export function AudioCoachSettings({ embedded = true }: AudioCoachSettingsProps)
       </View>
 
       {/* Usage info */}
-      {planInfo && isPlusOrPro && planInfo.monthlyCharacters != null && (
+      {planInfo && isPlusOrPro && (
         <View style={[styles.usageContainer, { backgroundColor: colors.background }]}>
           <Text style={[styles.usageText, { color: colors.textSecondary }]}>
             {t('settings.audioCoach.usage', {
-              used: (planInfo.usedCharacters ?? 0).toLocaleString(),
-              total: (planInfo.monthlyCharacters ?? 0).toLocaleString(),
+              used: planInfo.usedCharacters.toLocaleString(),
             })}
           </Text>
         </View>

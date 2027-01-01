@@ -103,7 +103,13 @@ async function speakOffline(text: string, settings: AudioCoachSettings): Promise
 async function speakAi(text: string, settings: AudioCoachSettings): Promise<boolean> {
   try {
     await ensureAudioMode();
-    const result = await synthesize(text, settings.aiVoice, settings.language, SYNTH_TIMEOUT_MS);
+    const result = await synthesize(
+      text,
+      settings.aiVoice,
+      settings.language,
+      settings.speechRate,
+      SYNTH_TIMEOUT_MS,
+    );
 
     if (!result.audio_base64) {
       logger.warn('audioCoach', 'Empty audio response from AI TTS');

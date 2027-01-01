@@ -1862,7 +1862,15 @@
       "aiVoiceHint": "Usa voces naturales de IA en lugar de TTS del dispositivo",
       "heartRate": "Anunciar frecuencia cardíaca",
       "splitDelta": "Anunciar comparación de parciales",
-      "usage": "{{used}} / {{total}} caracteres usados este mes",
+      "usage": "{{used}} caracteres leídos por la voz de IA este mes",
+      "voices": {
+        "nova": "Femenina 1",
+        "alloy": "Femenina 2",
+        "shimmer": "Femenina 3",
+        "echo": "Masculina 1",
+        "fable": "Masculina 2",
+        "onyx": "Masculina 3"
+      },
       "preview": "Vista previa"
     },
     "healthSync": {
