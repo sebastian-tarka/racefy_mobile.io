@@ -2,18 +2,34 @@ import * as TaskManager from 'expo-task-manager';
 import * as Location from 'expo-location';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { logger } from './logger';
-import { buildAnnouncementText, buildMilestoneAnnouncement } from './audioCoach/templates';
-import { speakText } from './audioCoach/tts';
+import {
+  announceProgress,
+  clearCoachProgress,
+  hydrateCoachProgress,
+  resetCoachProgress,
+} from './audioCoach/announcer';
 import { evaluateWorkoutInBackground } from './workout/background';
 import { isSplitSuppressedAsync } from './workout/audioArbiter';
-import { getSplitPaceMinPerKm } from './audioCoach/splitPace';
 import type { AudioCoachSettings } from '../types/audioCoach';
 import { DEFAULT_AUDIO_COACH_SETTINGS } from '../types/audioCoach';
+import { GPS_GAP_THRESHOLD_MS } from '../constants/tracking';
 import type { GpsProfile } from '../config/gpsProfiles';
 import { haversineDistance } from '../utils/gpsMath';
 import * as trackingDb from './trackingDb';
 
 const BACKGROUND_LOCATION_TASK = 'background-location-task';
+
+/**
+ * True while the foreground watcher is recording. On Android this task keeps
+ * running next to it, and two writers on one point log corrupt the running
+ * distance (and every split read from it) — so the task then only follows the
+ * position. False by default: a runtime started without the interface records.
+ */
+let foregroundRecording = false;
+
+export function setForegroundRecording(active: boolean): void {
+  foregroundRecording = active;
+}
 
 // Module-level timer for background sync
 let backgroundSyncTimer: NodeJS.Timeout | null = null;
@@ -145,13 +161,9 @@ async function performBackgroundSync(): Promise<void> {
 // ============================================
 
 const BG_AUDIO_DISTANCE_KEY = '@racefy:audioCoach:bgDistance';
-const BG_AUDIO_THRESHOLD_KEY = '@racefy:audioCoach:bgLastThreshold';
-const BG_AUDIO_START_TIME_KEY = '@racefy:audioCoach:bgStartTime';
 const AUDIO_COACH_SETTINGS_KEY = '@racefy:audioCoach:settings';
 const BG_AUDIO_SIM_KEY = '@racefy:audioCoach:bgSimStartTime'; // DEV sim mode
-const BG_AUDIO_MILESTONES_KEY = '@racefy:audioCoach:bgMilestones'; // JSON array of unachieved thresholds (km)
 const BG_AUDIO_TIER_KEY = '@racefy:audioCoach:tier'; // written by useAudioCoach so AI voice works here
-const BG_AUDIO_PASSED_MILESTONES_KEY = '@racefy:audioCoach:bgPassedMilestones'; // JSON array of already announced
 
 /**
  * Called from the background task on every GPS event (even filtered ones).
@@ -180,16 +192,16 @@ async function handleAudioCoachBackground(distanceAddedM: number): Promise<void>
 
     // Use defaults if settings not available (sim mode without configured settings)
     const language = settings?.language || 'pl';
-    const style = settings?.style || 'neutral';
-    const intervalKm = settings?.intervalKm || 1;
 
     // Full settings object for speakText — same speech path as the foreground
-    // hook, so the AI voice keeps working when this task wins the announcement
-    // race. Tier is mirrored into storage by useAudioCoach (no auth context here).
+    // hook, so the AI voice keeps working when this task makes the announcement.
+    // Tier is mirrored into storage by useAudioCoach (no auth context here).
     const coachSettings: AudioCoachSettings = {
       ...DEFAULT_AUDIO_COACH_SETTINGS,
       ...(settings ?? {}),
       language,
+      style: settings?.style || 'neutral',
+      intervalKm: settings?.intervalKm || 1,
     };
     const tierStr = await AsyncStorage.getItem(BG_AUDIO_TIER_KEY);
     const tier = tierStr === 'plus' || tierStr === 'pro' ? tierStr : 'free';
@@ -225,103 +237,21 @@ async function handleAudioCoachBackground(distanceAddedM: number): Promise<void>
       }
     }
 
-    // Check threshold
-    const lastThresholdStr = await AsyncStorage.getItem(BG_AUDIO_THRESHOLD_KEY);
+    // The interface may have announced this kilometre before it went away.
+    await hydrateCoachProgress();
+    const suppressed = await isSplitSuppressedAsync();
 
-    const totalDistKm = totalDistM / 1000;
-    const currentThreshold = Math.floor(totalDistKm / intervalKm) * intervalKm;
-
-    // No threshold on record means the state was lost (reinstall, cleared
-    // storage), not that nothing was announced: adopt where the run is rather
-    // than re-announcing every kilometre behind us.
-    if (lastThresholdStr == null) {
-      await AsyncStorage.setItem(BG_AUDIO_THRESHOLD_KEY, currentThreshold.toString());
-      return;
-    }
-    const lastThreshold = parseFloat(lastThresholdStr) || 0;
-
-    if (currentThreshold <= 0 || currentThreshold <= lastThreshold) return;
-
-    // Threshold crossed!
-    await AsyncStorage.setItem(BG_AUDIO_THRESHOLD_KEY, currentThreshold.toString());
-
-    // A workout cue ("goal reached") just played or is about to — one
-    // sentence beats two. The threshold is already recorded, so this split
-    // is dropped, not delayed.
-    if (await isSplitSuppressedAsync()) {
-      logger.info('audioCoach', 'BG split suppressed by workout cue', { km: currentThreshold });
-      return;
-    }
-
-    // The split just finished, in moving time, from the point log — the same
-    // number the foreground hook announces. Fallback: average since start
-    // (only when there is no point log at all).
-    let paceMinPerKm = isSimMode
-      ? 5.5
-      : (getSplitPaceMinPerKm(
-          await getActiveActivityId(),
-          currentThreshold - intervalKm,
-          currentThreshold,
-        ) ?? 0);
-    if (paceMinPerKm <= 0) {
-      const startTimeStr = await AsyncStorage.getItem(BG_AUDIO_START_TIME_KEY);
-      const startTime = startTimeStr ? parseInt(startTimeStr, 10) : Date.now();
-      const elapsedMin = (Date.now() - startTime) / 60000;
-      paceMinPerKm = totalDistKm > 0 ? elapsedMin / totalDistKm : 0;
-    }
-
-    const text = buildAnnouncementText({
-      language,
-      style,
-      km: currentThreshold,
-      pace: paceMinPerKm,
-      heartRate: undefined,
-      splitDelta: undefined,
+    announceProgress({
+      settings: coachSettings,
+      tier,
+      activityId: await getActiveActivityId(),
+      distanceKm: totalDistM / 1000,
+      // No NetInfo here — an offline device just fails the synth call fast and
+      // falls back to the system voice.
+      isOnline: true,
+      suppressed,
+      simulatedPaceMinPerKm: isSimMode ? 5.5 : undefined,
     });
-
-    logger.info('audioCoach', 'BG threshold crossed, speaking', {
-      km: currentThreshold,
-      totalDistM: Math.round(totalDistM),
-      pace: paceMinPerKm.toFixed(2),
-      sim: isSimMode,
-    });
-
-    // Same queue-based path as the foreground hook: tries the AI voice for
-    // Plus/Pro (falling back to offline TTS on any failure), configures the
-    // audio session and holds focus so music ducks/pauses per the preference.
-    // isOnline=true: no NetInfo here — an offline device just fails the synth
-    // call fast and falls back.
-    speakText(text, coachSettings, tier, true);
-
-    // Check milestone announcements (premium feature — thresholds stored by UI)
-    try {
-      const milestonesJson = await AsyncStorage.getItem(BG_AUDIO_MILESTONES_KEY);
-      const passedJson = await AsyncStorage.getItem(BG_AUDIO_PASSED_MILESTONES_KEY);
-      if (milestonesJson) {
-        const thresholds: number[] = JSON.parse(milestonesJson);
-        const passed: number[] = passedJson ? JSON.parse(passedJson) : [];
-
-        for (const threshold of thresholds) {
-          if (totalDistKm >= threshold && !passed.includes(threshold)) {
-            const milestoneText = buildMilestoneAnnouncement(language, threshold);
-            if (milestoneText) {
-              passed.push(threshold);
-              await AsyncStorage.setItem(BG_AUDIO_PASSED_MILESTONES_KEY, JSON.stringify(passed));
-              logger.info('audioCoach', 'BG milestone reached!', {
-                threshold,
-                totalDistKm: totalDistKm.toFixed(2),
-              });
-              // No setTimeout: speakText's queue already serializes this
-              // after the km announcement, and a headless task may die
-              // before a 4s timer ever fires.
-              speakText(milestoneText, coachSettings, tier, true);
-            }
-          }
-        }
-      }
-    } catch {
-      // Silent — milestones are optional
-    }
   } catch (err) {
     // Silent fail — never break GPS tracking for audio
     logger.error('audioCoach', 'BG audio coach error', { error: err });
@@ -344,42 +274,41 @@ async function readCumulativeDistanceM(): Promise<number | null> {
 }
 
 /**
- * Audio coach state (last announced km, milestones, fallback start time) lives
- * exactly as long as the ACTIVITY — useLiveActivity initialises it at start
- * and clears it at finish/discard. It must NOT follow the location task: that
- * task stops on every pause and, on iOS, on every return to the foreground,
- * and re-initialising it there zeroed the threshold so the next batch
- * re-announced the last kilometre with a pace measured since the resume.
+ * Audio coach state (last announced km, milestones) lives exactly as long as
+ * the ACTIVITY — useLiveActivity initialises it at start and clears it at
+ * finish/discard. It must NOT follow the location task: that task stops on
+ * every pause and, on iOS, on every return to the foreground, and
+ * re-initialising it there zeroed the threshold so the next batch re-announced
+ * the last kilometre.
  */
 export async function clearAudioCoachState(): Promise<void> {
-  await Promise.all([
-    AsyncStorage.removeItem(BG_AUDIO_DISTANCE_KEY),
-    AsyncStorage.removeItem(BG_AUDIO_THRESHOLD_KEY),
-    AsyncStorage.removeItem(BG_AUDIO_START_TIME_KEY),
-    AsyncStorage.removeItem(BG_AUDIO_MILESTONES_KEY),
-    AsyncStorage.removeItem(BG_AUDIO_PASSED_MILESTONES_KEY),
-  ]);
-}
-
-/**
- * Store milestone thresholds for background audio coach.
- * Called from UI when tracking starts and milestones are available.
- */
-export async function setAudioCoachMilestones(thresholdsKm: number[]): Promise<void> {
-  await AsyncStorage.setItem(BG_AUDIO_MILESTONES_KEY, JSON.stringify(thresholdsKm));
-  await AsyncStorage.setItem(BG_AUDIO_PASSED_MILESTONES_KEY, JSON.stringify([]));
+  await Promise.all([clearCoachProgress(), AsyncStorage.removeItem(BG_AUDIO_DISTANCE_KEY)]);
 }
 
 /** Fresh coach state for a new activity (see clearAudioCoachState). */
 export async function initAudioCoachState(): Promise<void> {
-  await AsyncStorage.setItem(BG_AUDIO_START_TIME_KEY, Date.now().toString());
-  await AsyncStorage.setItem(BG_AUDIO_DISTANCE_KEY, '0');
-  await AsyncStorage.setItem(BG_AUDIO_THRESHOLD_KEY, '0');
+  await Promise.all([resetCoachProgress(), AsyncStorage.setItem(BG_AUDIO_DISTANCE_KEY, '0')]);
 }
 
 // NOTE: syncAudioCoachForegroundDistance was removed — the background coach
 // reads the cumulative distance (cum_dist) from the SQLite point log, so no
 // foreground→background handoff is needed.
+
+function resolveSession(activityId: number | null) {
+  try {
+    return activityId ? trackingDb.resolveRecordingSession(activityId) : null;
+  } catch {
+    return null;
+  }
+}
+
+function lastLoggedPoint(clientActivityId: string) {
+  try {
+    return trackingDb.getLastPoint(clientActivityId);
+  } catch {
+    return null;
+  }
+}
 
 // Define the background task - this must be at module level
 // IMPORTANT: This code runs in a separate JS context when in background
@@ -413,6 +342,25 @@ TaskManager.defineTask(BACKGROUND_LOCATION_TASK, async ({ data, error }) => {
 
         // Get last position (for distance/speed filters)
         let lastPosition = await getLastBackgroundPosition();
+        const activityId = await getActiveActivityId();
+
+        // From here to the insert nothing awaits: whether this batch is ours to
+        // record cannot change half-way through it.
+        const recordHere = !foregroundRecording;
+        const session = resolveSession(activityId);
+        const lastRow = recordHere && session ? lastLoggedPoint(session.clientActivityId) : null;
+        const lastLoggedMs = lastRow ? Date.parse(lastRow.ts) : null;
+        // Taking over from the foreground: measure from the point it logged last,
+        // not from the fix this task happened to keep meanwhile. Only while the
+        // two are close in time — an older row belongs to before a pause.
+        if (
+          lastRow?.source === 'fg' &&
+          lastLoggedMs != null &&
+          lastPosition &&
+          Math.abs(lastPosition.timestamp - lastLoggedMs) < GPS_GAP_THRESHOLD_MS
+        ) {
+          lastPosition = { lat: lastRow.lat, lng: lastRow.lng, timestamp: lastLoggedMs };
+        }
 
         const newPoints: BufferedLocation[] = [];
         const pointDistances: number[] = []; // per accepted point, metres from previous
@@ -435,6 +383,9 @@ TaskManager.defineTask(BACKGROUND_LOCATION_TASK, async ({ data, error }) => {
           const lat = location.coords.latitude;
           const lng = location.coords.longitude;
           const timestamp = location.timestamp;
+
+          // The foreground already logged this fix (both subscriptions get it).
+          if (lastLoggedMs != null && Math.floor(timestamp) <= lastLoggedMs) continue;
 
           // Stationary detection: if GPS reports very low speed, use stricter distance threshold
           const gpsSpeed = location.coords.speed;
@@ -500,46 +451,45 @@ TaskManager.defineTask(BACKGROUND_LOCATION_TASK, async ({ data, error }) => {
           lastPosition = { lat, lng, timestamp };
         }
 
+        // Durable log: accepted points go straight to SQLite (single source of
+        // truth). cum_dist continues from the last stored point so the audio
+        // coach and crash recovery have the running total even for
+        // background-only stretches.
+        if (recordHere && session && newPoints.length > 0) {
+          try {
+            let runningDist = lastRow?.cumDist ?? 0;
+
+            trackingDb.insertPoints(
+              session.clientActivityId,
+              newPoints.map((p, i) => {
+                runningDist += pointDistances[i] ?? 0;
+                return {
+                  lat: p.lat,
+                  lng: p.lng,
+                  ele: p.ele,
+                  ts: p.time,
+                  speed: p.speed,
+                  accuracy: p.accuracy,
+                  cumDist: runningDist,
+                };
+              }),
+              'bg',
+            );
+          } catch (dbErr) {
+            logger.error('gps', 'Background: failed to persist points to tracking DB', {
+              error: dbErr,
+            });
+          }
+        }
+
         // Save last position for next background task execution
         if (lastPosition) {
           await setLastBackgroundPosition(lastPosition);
         }
 
         if (newPoints.length > 0) {
-          // Durable log: accepted points go straight to SQLite (single source
-          // of truth — the AsyncStorage buffer is gone). cum_dist continues
-          // from the last stored point so the audio coach and crash recovery
-          // have the running total even for background-only stretches.
-          try {
-            const activityId = await getActiveActivityId();
-            const session = activityId ? trackingDb.resolveRecordingSession(activityId) : null;
-            if (session) {
-              let runningDist = trackingDb.getLastPoint(session.clientActivityId)?.cumDist ?? 0;
-
-              trackingDb.insertPoints(
-                session.clientActivityId,
-                newPoints.map((p, i) => {
-                  runningDist += pointDistances[i] ?? 0;
-                  return {
-                    lat: p.lat,
-                    lng: p.lng,
-                    ele: p.ele,
-                    ts: p.time,
-                    speed: p.speed,
-                    accuracy: p.accuracy,
-                    cumDist: runningDist,
-                  };
-                }),
-                'bg',
-              );
-            }
-          } catch (dbErr) {
-            logger.error('gps', 'Background: failed to persist points to tracking DB', {
-              error: dbErr,
-            });
-          }
-
-          logger.gps(`Background: Added ${newPoints.length} points`, {
+          logger.gps(`Background: Accepted ${newPoints.length} points`, {
+            recorded: recordHere,
             filteredByAccuracy,
             filteredByDistance,
             filteredBySpeed,
@@ -578,6 +528,9 @@ TaskManager.defineTask(BACKGROUND_LOCATION_TASK, async ({ data, error }) => {
             filteredBySpeed,
           });
         }
+
+        // The recording screen announces while it is the one recording.
+        if (!recordHere) return;
 
         // Audio coach: always check (works for both real GPS and sim mode)
         logger.debug('audioCoach', 'BG task: checking audio coach', {

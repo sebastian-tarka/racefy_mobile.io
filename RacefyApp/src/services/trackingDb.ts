@@ -720,8 +720,8 @@ export function getLastPoint(clientActivityId: string): StoredTrackPoint | null 
 
 /**
  * Points whose cumulative distance falls in [fromM, toM], plus the last point
- * before `fromM` so the first interval of the range has a start — what a
- * km-split needs. Ordered by seq.
+ * before `fromM` and the first one past `toM`, so the hops crossing both ends
+ * of the range are complete — what a km-split needs. Ordered by seq.
  */
 export function getPointsInDistanceRange(
   clientActivityId: string,
@@ -739,8 +739,12 @@ export function getPointsInDistanceRange(
     'SELECT * FROM activity_points WHERE client_activity_id = ? AND cum_dist >= ? AND cum_dist <= ? ORDER BY seq ASC;',
     [clientActivityId, fromM, toM],
   );
+  const closing = database.getFirstSync<any>(
+    'SELECT * FROM activity_points WHERE client_activity_id = ? AND cum_dist > ? ORDER BY seq ASC LIMIT 1;',
+    [clientActivityId, toM],
+  );
 
-  return (anchor ? [anchor, ...rows] : rows).map(rowToPoint);
+  return [anchor, ...rows, closing].filter((row) => row != null).map(rowToPoint);
 }
 
 export function getPointsAfterSeq(clientActivityId: string, seq: number): StoredTrackPoint[] {

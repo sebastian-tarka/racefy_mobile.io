@@ -1,4 +1,4 @@
-import { splitPaceFromPoints } from '../splitPace';
+import { movingPaceFromPoints, splitPaceFromPoints } from '../splitPace';
 
 // splitPace reaches trackingDb (→ logger → AsyncStorage) for the DB-backed
 // helper; these tests exercise the pure function only.
@@ -46,9 +46,11 @@ describe('splitPaceFromPoints', () => {
     expect(splitPaceFromPoints(points, 0, 1000)).toBeCloseTo(6, 2);
   });
 
-  it('gives up when the log covers less than half the interval', () => {
+  it('gives up when the log covers less than 90% of the interval', () => {
     const points = run(60, 1000 / 300, 0, T0); // 200 m of a 1000 m split
     expect(splitPaceFromPoints(points, 0, 1000)).toBeNull();
+    const most = run(240, 1000 / 300, 0, T0); // 800 m
+    expect(splitPaceFromPoints(most, 0, 1000)).toBeNull();
   });
 
   it('ignores points without a cumulative distance', () => {
@@ -57,5 +59,70 @@ describe('splitPaceFromPoints', () => {
       { ts: new Date(T0 + 10_000).toISOString() },
     ];
     expect(splitPaceFromPoints(points, 0, 1000)).toBeNull();
+  });
+});
+
+/** Two writers on one log, as Android recorded it until 1.39.2: every fix twice. */
+function doubleLog(seconds: number, order: (i: number) => 'fg' | 'bg') {
+  const speed = 1000 / 330; // 5:30 /km
+  const rows: { ts: string; cumDist: number }[] = [];
+  for (let s = 0; s <= seconds; s++) {
+    const ts = new Date(T0 + s * 1000).toISOString();
+    const fg = () => rows.push({ ts, cumDist: s * speed });
+    const bg = () =>
+      rows.push({ ts, cumDist: (rows[rows.length - 1]?.cumDist ?? 0) + (s > 0 ? speed : 0) });
+    if (order(s) === 'fg') {
+      fg();
+      bg();
+    } else {
+      bg();
+      fg();
+    }
+  }
+  return rows;
+}
+
+describe('splitPaceFromPoints on a log with two writers', () => {
+  const TWO_SECONDS = 2 / 60;
+  it.each<[string, (i: number) => 'fg' | 'bg']>([
+    ['foreground first', () => 'fg'],
+    ['background first', () => 'bg'],
+    ['alternating', (i) => (i % 2 ? 'fg' : 'bg')],
+    ['irregular', (i) => ((i * 7919) % 13 < 6 ? 'fg' : 'bg')],
+  ])('reads the true split: %s', (_name, order) => {
+    const rows = doubleLog(700, order);
+    for (const [from, to] of [
+      [0, 1000],
+      [1000, 2000],
+    ]) {
+      const pace = splitPaceFromPoints(rows, from, to);
+      expect(pace).not.toBeNull();
+      expect(Math.abs(pace! - 5.5)).toBeLessThan(TWO_SECONDS);
+    }
+  });
+
+  it('survives the distance stepping back after a return from the background', () => {
+    const speed = 1000 / 330;
+    const rows = [];
+    for (let s = 0; s <= 340; s++) {
+      const offset = s < 150 ? 15 : 0; // the background ran 15 m ahead
+      rows.push({ ts: new Date(T0 + s * 1000).toISOString(), cumDist: s * speed + offset });
+    }
+    const pace = splitPaceFromPoints(rows, 0, 1000);
+    expect(pace).not.toBeNull();
+    // Neither the time nor the metres around the step may vanish (15 m ≈ 5 s).
+    expect(Math.abs(pace! - 5.5)).toBeLessThan(6 / 60);
+  });
+});
+
+describe('movingPaceFromPoints', () => {
+  it('averages the whole log without the pauses', () => {
+    const first = run(150, 1000 / 300, 0, T0);
+    const second = run(150, 1000 / 300, 500, T0 + 750_000);
+    expect(movingPaceFromPoints([...first, ...second.slice(1)])).toBeCloseTo(5, 2);
+  });
+
+  it('is null for an empty log', () => {
+    expect(movingPaceFromPoints([])).toBeNull();
   });
 });
