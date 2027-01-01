@@ -9,7 +9,7 @@ zielonym `tsc`.
 Rzeczy prywatne/robocze (surowe analizy, prompty do backendu) zostają w `.notes/`,
 które jest w `.gitignore`. Tu trafia tylko to, co ma widzieć każdy, kto klonuje repo.
 
-Stan na: **2026-12-28**
+Stan na: **2027-01-01**
 
 ---
 
@@ -65,6 +65,16 @@ do TestFlight 2026-12-28. Na emulatorze (Android): ikona w kole i splash.
 
 - [ ] Android, telefon: ikona squircle, ikona powiadomienia na pasku
 - [ ] iPhone: ikona i splash z builda TestFlight
+
+### `feat(audio-coach)` — tempo głosu AI i głosy według planu (PR #6, zmergowane 2027-01-01)
+
+Razem z API v1.3.200 (głos Google Chirp 3: HD, PR #8 w `racefy_api.io`). Testy jednostkowe są,
+na urządzeniu nie otwierane. Sam głos z serwera działa też na starszych wersjach aplikacji.
+
+- [ ] Android: Głos AI w ustawieniach trenera — Plus widzi 3 głosy, Pro 6; „Podgląd” gra wybranym i każdy brzmi inaczej
+- [ ] szybkość mowy 0,8 i 1,3: podgląd głosem AI wyraźnie zwalnia i przyspiesza
+- [ ] bieg po polsku z wygaszonym ekranem: komunikaty co kilometr są wyraźne
+- [ ] linia zużycia pokazuje liczbę znaków większą od zera po kilku komunikatach
 
 ### `fix(audio-coach)` — głos AI przy wygaszonym ekranie (PR #5, zmergowane 2026-12-28)
 

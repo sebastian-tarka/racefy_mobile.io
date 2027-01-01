@@ -4,6 +4,7 @@ import type {
   AudioCoachPlanInfo,
   AudioCoachServerSettings,
   AudioCoachSettings,
+  AudioCoachVoice,
   SynthesizeRequest,
   SynthesizeResponse,
 } from '../../types/audioCoach';
@@ -74,19 +75,33 @@ function fromServerSettings(server: AudioCoachServerSettings): AudioCoachSetting
   };
 }
 
+/** Range `speech_rate` accepts on the server; the settings stepper uses the same one. */
+const MIN_SPEECH_RATE = 0.5;
+const MAX_SPEECH_RATE = 2.0;
+
 /**
  * Synthesize speech via backend AI TTS
  */
 export async function synthesize(
   text: string,
-  voice: string,
+  voice: AudioCoachVoice,
   language: string,
+  speechRate: number,
   timeoutMs: number,
 ): Promise<SynthesizeResponse> {
   const locale = LANG_TO_LOCALE[language] || 'en-US';
-  logger.debug('audioCoach', 'Synthesizing speech', { textLength: text.length, voice, locale });
+  // The stepper moves in 0.1 steps, which drift in floating point (0.7999…).
+  const rate = Number.isFinite(speechRate)
+    ? Math.round(Math.min(MAX_SPEECH_RATE, Math.max(MIN_SPEECH_RATE, speechRate)) * 10) / 10
+    : 1;
+  logger.debug('audioCoach', 'Synthesizing speech', {
+    textLength: text.length,
+    voice,
+    locale,
+    rate,
+  });
 
-  const body: SynthesizeRequest = { text, voice: voice as any, language: locale as any };
+  const body: SynthesizeRequest = { text, voice, language: locale, speech_rate: rate };
   // Not `request()`: this runs with the screen locked, where fetch never settles on Android.
   const response = await api.requestWithoutTimers<any>('/audio-coach/synthesize', {
     method: 'POST',
@@ -121,25 +136,21 @@ export async function updateSettings(
   return fromServerSettings(response.data ?? response);
 }
 
+const VOICE_IDS: readonly AudioCoachVoice[] = ['alloy', 'echo', 'fable', 'nova', 'onyx', 'shimmer'];
+
 /**
- * Fetch plan info (tier, usage, available voices)
+ * Fetch plan info (tier, voices the plan allows, this month's usage)
  */
 export async function fetchPlanInfo(): Promise<AudioCoachPlanInfo> {
   logger.debug('audioCoach', 'Fetching audio coach plan info');
   const response = await api.request<any>('/audio-coach/plan-info');
   const raw = response.data ?? response;
-  // Map snake_case from API to camelCase
+  const allowed: unknown[] = Array.isArray(raw.allowed_voices) ? raw.allowed_voices : [];
   return {
-    tier: raw.tier,
-    ttsEngine: raw.tts_engine ?? raw.ttsEngine,
-    monthlyCharacters: raw.monthly_characters ?? raw.monthlyCharacters ?? 0,
-    usedCharacters: raw.used_characters ?? raw.usedCharacters ?? 0,
-    remainingCharacters: raw.remaining_characters ?? raw.remainingCharacters ?? 0,
-    voices: raw.voices ?? [],
-    features: {
-      heartRate: raw.features?.heart_rate ?? raw.features?.heartRate ?? false,
-      splitData: raw.features?.split_data ?? raw.features?.splitData ?? false,
-      customVoice: raw.features?.custom_voice ?? raw.features?.customVoice ?? false,
-    },
+    tier: raw.plan ?? 'free',
+    canUseAiTts: raw.can_use_ai_tts === true,
+    // Keep only ids this build knows how to label.
+    allowedVoices: VOICE_IDS.filter((voice) => allowed.includes(voice)),
+    usedCharacters: Number(raw.monthly_usage?.characters) || 0,
   };
 }

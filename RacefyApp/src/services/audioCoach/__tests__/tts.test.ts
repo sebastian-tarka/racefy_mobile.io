@@ -59,6 +59,31 @@ describe('announcements with the screen locked', () => {
     expect(systemVoice).not.toHaveBeenCalled();
   });
 
+  it('asks for the chosen voice, the language and the speech rate', async () => {
+    speakText(
+      'Kilometr 1',
+      { ...settings, aiVoice: 'echo', speechRate: 0.7999999999999999 },
+      'plus',
+      true,
+    );
+    await settle();
+
+    expect(synth).toHaveBeenCalledWith(
+      '/audio-coach/synthesize',
+      expect.objectContaining({
+        body: { text: 'Kilometr 1', voice: 'echo', language: 'pl-PL', speech_rate: 0.8 },
+      }),
+    );
+  });
+
+  it('keeps the speech rate inside what the server accepts', async () => {
+    speakText('Kilometr 1', { ...settings, speechRate: 5 }, 'plus', true);
+    speakText('Kilometr 2', { ...settings, speechRate: Number.NaN }, 'plus', true);
+    await settle();
+
+    expect(synth.mock.calls.map(([, options]) => options.body.speech_rate)).toEqual([2, 1]);
+  });
+
   it('falls back to the system voice when synthesis fails, and goes on to the next one', async () => {
     synth.mockRejectedValueOnce(new Error('Request timeout'));
     say('Kilometr 1');

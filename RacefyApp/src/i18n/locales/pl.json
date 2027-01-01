@@ -1905,7 +1905,15 @@
       "aiVoiceHint": "Użyj naturalnych głosów AI zamiast syntezatora urządzenia",
       "heartRate": "Ogłaszaj tętno",
       "splitDelta": "Ogłaszaj porównanie odcinków",
-      "usage": "{{used}} / {{total}} znaków wykorzystanych w tym miesiącu",
+      "usage": "{{used}} znaków wypowiedzianych głosem AI w tym miesiącu",
+      "voices": {
+        "nova": "Kobiecy 1",
+        "alloy": "Kobiecy 2",
+        "shimmer": "Kobiecy 3",
+        "echo": "Męski 1",
+        "fable": "Męski 2",
+        "onyx": "Męski 3"
+      },
       "preview": "Podgląd"
     },
     "healthSync": {

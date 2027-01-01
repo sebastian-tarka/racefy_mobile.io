@@ -2,17 +2,12 @@
 
 export type AudioCoachStyle = 'neutral' | 'motivational' | 'coach' | 'minimal';
 
-export type AudioCoachVoice =
-  | 'alloy'
-  | 'ash'
-  | 'ballad'
-  | 'coral'
-  | 'echo'
-  | 'fable'
-  | 'nova'
-  | 'onyx'
-  | 'sage'
-  | 'shimmer';
+/**
+ * Voice ids of the API contract. The server decides which real voice stands
+ * behind each one (Google Chirp 3: HD since 2027-01), so the app shows them by
+ * character — see `settings.audioCoach.voices.*` — never by these names.
+ */
+export type AudioCoachVoice = 'alloy' | 'echo' | 'fable' | 'nova' | 'onyx' | 'shimmer';
 
 export type AudioCoachLanguage = 'en' | 'pl' | 'de' | 'fr' | 'es' | 'it' | 'pt';
 
@@ -47,28 +42,25 @@ export const DEFAULT_AUDIO_COACH_SETTINGS: AudioCoachSettings = {
 export interface SynthesizeRequest {
   text: string;
   voice: AudioCoachVoice;
-  language: AudioCoachLanguage;
+  language: string; // full locale: 'pl-PL', 'en-US', …
+  speech_rate?: number; // 0.5–2.0, 1.0 = the voice's natural pace
 }
 
 export interface SynthesizeResponse {
-  audio_base64: string;
-  format: string;
+  audio_base64: string; // MP3
+  model: string; // informational, e.g. 'chirp3-hd'
   voice: string;
-  characters: number;
+  character_count: number;
+  estimated_cost_usd: number;
 }
 
+/** `GET /audio-coach/plan-info` */
 export interface AudioCoachPlanInfo {
   tier: 'free' | 'plus' | 'pro';
-  ttsEngine: 'offline' | 'ai-standard' | 'ai-hd';
-  monthlyCharacters: number;
+  canUseAiTts: boolean;
+  /** Voices this plan may use. Empty on the free tier. */
+  allowedVoices: AudioCoachVoice[];
   usedCharacters: number;
-  remainingCharacters: number;
-  voices: AudioCoachVoice[];
-  features: {
-    heartRate: boolean;
-    splitData: boolean;
-    customVoice: boolean;
-  };
 }
 
 export interface AudioCoachServerSettings {

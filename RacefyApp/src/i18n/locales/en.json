@@ -1865,7 +1865,15 @@
       "aiVoiceHint": "Use natural AI voices instead of device TTS",
       "heartRate": "Announce Heart Rate",
       "splitDelta": "Announce Split Comparison",
-      "usage": "{{used}} / {{total}} characters used this month",
+      "usage": "{{used}} characters spoken by the AI voice this month",
+      "voices": {
+        "nova": "Female 1",
+        "alloy": "Female 2",
+        "shimmer": "Female 3",
+        "echo": "Male 1",
+        "fable": "Male 2",
+        "onyx": "Male 3"
+      },
       "preview": "Preview"
     },
     "healthSync": {
