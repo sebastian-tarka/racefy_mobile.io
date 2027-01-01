@@ -43,7 +43,10 @@ const PACE_FORMS: Record<AudioCoachLanguage, LangTimeForms> = {
 /** Accusative/object forms — used for "X minutes faster" in delta context (Polish differs here) */
 const DELTA_FORMS: Record<AudioCoachLanguage, LangTimeForms> = {
   ...PACE_FORMS,
-  pl: { min: { one: 'minutę', few: 'minuty', many: 'minut' }, sec: PACE_FORMS.pl.sec },
+  pl: {
+    min: { one: 'minutę', few: 'minuty', many: 'minut' },
+    sec: { one: 'sekundę', few: 'sekundy', many: 'sekund' },
+  },
 };
 
 // ─── Kilometer forms per language ────────────────────────────────────────────
@@ -58,14 +61,34 @@ const KM_FORMS: Record<AudioCoachLanguage, PluralForms> = {
   pt: { one: 'quilómetro', many: 'quilómetros' },
 };
 
-/**
- * Format km value with correct plural form per language.
- * Non-integers (0.5, 1.5, …) always use plural (many) form.
- */
+/** "Half a kilometre" — digits would be read out as "zero point five". */
+const HALF_KM: Record<AudioCoachLanguage, string> = {
+  en: 'half a kilometer',
+  pl: 'pół kilometra',
+  de: 'ein halber Kilometer',
+  fr: 'un demi-kilomètre',
+  es: 'medio kilómetro',
+  it: 'mezzo chilometro',
+  pt: 'meio quilómetro',
+};
+
+/** Format km value with the form the language uses, whole or fractional. */
 function formatKm(km: number, language: AudioCoachLanguage): string {
   const f = KM_FORMS[language] ?? KM_FORMS.en;
-  if (km % 1 !== 0) return `${km} ${f.many}`;
-  return `${km} ${plur(km, f)}`;
+  if (Number.isInteger(km)) return `${km} ${plur(km, f)}`;
+  if (km === 0.5) return HALF_KM[language] ?? HALF_KM.en;
+  const digits = language === 'en' ? String(km) : String(km).replace('.', ',');
+  if (language === 'pl') {
+    if (km === 1.5) return 'półtora kilometra';
+    return km % 1 === 0.5 ? `${Math.floor(km)} i pół kilometra` : `${digits} kilometra`;
+  }
+  // French and Portuguese keep the singular up to 2.
+  const singular = km < 2 && (language === 'fr' || language === 'pt');
+  return `${digits} ${singular ? f.one : f.many}`;
+}
+
+function capitalize(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 // ─── Formatters ──────────────────────────────────────────────────────────────
@@ -81,8 +104,9 @@ function formatKm(km: number, language: AudioCoachLanguage): string {
  *   en, 1.25 → "1 minute 15 seconds"
  */
 function formatPace(paceDecimal: number, language: AudioCoachLanguage = 'en'): string {
-  const minutes = Math.floor(paceDecimal);
-  const seconds = Math.round((paceDecimal - minutes) * 60);
+  const total = Math.round(paceDecimal * 60);
+  const minutes = Math.floor(total / 60);
+  const seconds = total % 60;
   const f = PACE_FORMS[language] ?? PACE_FORMS.en;
 
   if (seconds === 0) {
@@ -92,300 +116,299 @@ function formatPace(paceDecimal: number, language: AudioCoachLanguage = 'en'): s
 }
 
 /**
- * Format split delta in seconds to spoken text per language.
- * Avoids "1:30" which TTS reads as a clock time.
- *
- * Examples:
- *   pl, -90s → "1 minutę 30 sekund szybciej"
- *   en, +45s → "45 seconds slower"
+ * Length of a split difference as spoken text. Avoids "1:30", which TTS reads
+ * as a clock time. `pl, 90 → "1 minutę 30 sekund"`.
  */
-function formatDelta(deltaSeconds: number, language: AudioCoachLanguage): string {
-  const absDelta = Math.abs(deltaSeconds);
-  const mins = Math.floor(absDelta / 60);
-  const secs = absDelta % 60;
+function formatDuration(totalSeconds: number, language: AudioCoachLanguage): string {
+  const mins = Math.floor(totalSeconds / 60);
+  const secs = totalSeconds % 60;
   const f = DELTA_FORMS[language] ?? DELTA_FORMS.en;
-
-  let timeStr: string;
-  if (mins > 0 && secs > 0) {
-    timeStr = `${mins} ${plur(mins, f.min)} ${secs} ${plur(secs, f.sec)}`;
-  } else if (mins > 0) {
-    timeStr = `${mins} ${plur(mins, f.min)}`;
-  } else {
-    timeStr = `${secs} ${plur(secs, f.sec)}`;
-  }
-
-  const dirLabels: Record<AudioCoachLanguage, { faster: string; slower: string }> = {
-    en: { faster: 'faster', slower: 'slower' },
-    pl: { faster: 'szybciej', slower: 'wolniej' },
-    de: { faster: 'schneller', slower: 'langsamer' },
-    fr: { faster: 'plus vite', slower: 'plus lent' },
-    es: { faster: 'más rápido', slower: 'más lento' },
-    it: { faster: 'più veloce', slower: 'più lento' },
-    pt: { faster: 'mais rápido', slower: 'mais lento' },
-  };
-
-  const label = deltaSeconds < 0 ? dirLabels[language].faster : dirLabels[language].slower;
-  return `${timeStr} ${label}`;
+  const parts: string[] = [];
+  if (mins > 0) parts.push(`${mins} ${plur(mins, f.min)}`);
+  if (secs > 0) parts.push(`${secs} ${plur(secs, f.sec)}`);
+  return parts.join(' ');
 }
 
-type TemplateBuilder = (data: AnnouncementData) => string;
+interface Style {
+  /** Opening for a whole number of kilometres; fractions are always spoken in words. */
+  km: (km: string) => string;
+  /** What follows a distance spoken in words ("… done!"). Default: a full stop. */
+  kmTail?: string;
+  pace: (pace: string) => string;
+  /** Encouragement after the pace. */
+  cheer?: string;
+  heartRate: (hr: number) => string;
+  /** Comparison with the previous split; absent = the style never makes one. */
+  faster?: (duration: string) => string;
+  slower?: (duration: string) => string;
+}
 
-const templates: Record<AudioCoachLanguage, Record<AudioCoachStyle, TemplateBuilder>> = {
+interface LanguagePack {
+  /** The split equals the previous one. */
+  unchanged: string;
+  styles: Record<AudioCoachStyle, Style>;
+}
+
+const PACKS: Record<AudioCoachLanguage, LanguagePack> = {
   en: {
-    neutral: (d) => {
-      let text = `${formatKm(d.km, 'en')}. Pace ${formatPace(d.pace, d.language)} per kilometer.`;
-      if (d.heartRate) text += ` Heart rate ${d.heartRate}.`;
-      if (d.splitDelta !== undefined) text += ` ${formatDelta(d.splitDelta, 'en')}.`;
-      return text;
-    },
-    motivational: (d) => {
-      let text = `${d.km} K done! You're running ${formatPace(d.pace, d.language)} pace. Keep pushing!`;
-      if (d.heartRate) text += ` Heart at ${d.heartRate} BPM.`;
-      if (d.splitDelta !== undefined) {
-        text +=
-          d.splitDelta < 0
-            ? ` You're getting faster, ${formatDelta(d.splitDelta, 'en')}!`
-            : ` Stay strong, ${formatDelta(d.splitDelta, 'en')}.`;
-      }
-      return text;
-    },
-    coach: (d) => {
-      let text = `Kilometer ${d.km}. Current pace is ${formatPace(d.pace, d.language)}.`;
-      if (d.heartRate) text += ` Heart rate ${d.heartRate} beats per minute.`;
-      if (d.splitDelta !== undefined) {
-        text +=
-          d.splitDelta < 0
-            ? ` Picking up speed, ${formatDelta(d.splitDelta, 'en')}. Good work.`
-            : ` Slowing down ${formatDelta(d.splitDelta, 'en')}. Try to maintain your pace.`;
-      }
-      return text;
-    },
-    minimal: (d) => {
-      let text = `${d.km} K. ${formatPace(d.pace, d.language)}.`;
-      if (d.heartRate) text += ` ${d.heartRate} BPM.`;
-      return text;
+    unchanged: 'Pace unchanged.',
+    styles: {
+      neutral: {
+        km: (km) => `${km}.`,
+        pace: (p) => `Pace ${p} per kilometer.`,
+        heartRate: (hr) => `Heart rate ${hr}.`,
+        faster: (d) => `${d} faster.`,
+        slower: (d) => `${d} slower.`,
+      },
+      motivational: {
+        km: (km) => `${km} K done!`,
+        kmTail: ' done!',
+        pace: (p) => `You're running ${p} pace.`,
+        cheer: 'Keep pushing!',
+        heartRate: (hr) => `Heart at ${hr} BPM.`,
+        faster: (d) => `You're getting faster, ${d} faster!`,
+        slower: (d) => `Stay strong, ${d} slower.`,
+      },
+      coach: {
+        km: (km) => `Kilometer ${km}.`,
+        pace: (p) => `Pace ${p}.`,
+        heartRate: (hr) => `Heart rate ${hr} beats per minute.`,
+        faster: (d) => `Picking up speed, ${d} faster. Good work.`,
+        slower: (d) => `Slowing down, ${d} slower. Try to maintain your pace.`,
+      },
+      minimal: {
+        km: (km) => `${km} K.`,
+        pace: (p) => `${p}.`,
+        heartRate: (hr) => `${hr} BPM.`,
+      },
     },
   },
   pl: {
-    neutral: (d) => {
-      let text = `${formatKm(d.km, 'pl')}. Tempo ${formatPace(d.pace, d.language)} na kilometr.`;
-      if (d.heartRate) text += ` Tętno ${d.heartRate}.`;
-      if (d.splitDelta !== undefined) text += ` ${formatDelta(d.splitDelta, 'pl')}.`;
-      return text;
-    },
-    motivational: (d) => {
-      let text = `${d.km} km za tobą! Tempo ${formatPace(d.pace, d.language)}. Tak trzymaj!`;
-      if (d.heartRate) text += ` Tętno ${d.heartRate}.`;
-      if (d.splitDelta !== undefined) {
-        text +=
-          d.splitDelta < 0
-            ? ` Przyspieszasz, ${formatDelta(d.splitDelta, 'pl')}!`
-            : ` Nie poddawaj się, ${formatDelta(d.splitDelta, 'pl')}.`;
-      }
-      return text;
-    },
-    coach: (d) => {
-      let text = `Kilometr ${d.km}. Aktualne tempo ${formatPace(d.pace, d.language)}.`;
-      if (d.heartRate) text += ` Tętno ${d.heartRate} uderzeń na minutę.`;
-      if (d.splitDelta !== undefined) {
-        text +=
-          d.splitDelta < 0
-            ? ` Przyspieszasz o ${formatDelta(d.splitDelta, 'pl')}. Dobrze.`
-            : ` Zwalniasz o ${formatDelta(d.splitDelta, 'pl')}. Utrzymaj tempo.`;
-      }
-      return text;
-    },
-    minimal: (d) => {
-      let text = `${d.km} km. ${formatPace(d.pace, d.language)}.`;
-      if (d.heartRate) text += ` ${d.heartRate}.`;
-      return text;
+    unchanged: 'Tempo bez zmian.',
+    styles: {
+      neutral: {
+        km: (km) => `${km}.`,
+        pace: (p) => `Tempo ${p} na kilometr.`,
+        heartRate: (hr) => `Tętno ${hr}.`,
+        faster: (d) => `${d} szybciej.`,
+        slower: (d) => `${d} wolniej.`,
+      },
+      motivational: {
+        km: (km) => `${km} km za tobą!`,
+        kmTail: ' za tobą!',
+        pace: (p) => `Tempo ${p}.`,
+        cheer: 'Tak trzymaj!',
+        heartRate: (hr) => `Tętno ${hr}.`,
+        faster: (d) => `Przyspieszasz, ${d} szybciej!`,
+        slower: (d) => `Nie poddawaj się, ${d} wolniej.`,
+      },
+      coach: {
+        km: (km) => `Kilometr ${km}.`,
+        pace: (p) => `Tempo ${p}.`,
+        heartRate: (hr) => `Tętno ${hr} uderzeń na minutę.`,
+        faster: (d) => `Przyspieszasz o ${d}. Dobrze.`,
+        slower: (d) => `Zwalniasz o ${d}. Utrzymaj tempo.`,
+      },
+      minimal: {
+        km: (km) => `${km} km.`,
+        pace: (p) => `${p}.`,
+        heartRate: (hr) => `${hr}.`,
+      },
     },
   },
   de: {
-    neutral: (d) => {
-      let text = `${formatKm(d.km, 'de')}. Tempo ${formatPace(d.pace, d.language)} pro Kilometer.`;
-      if (d.heartRate) text += ` Herzfrequenz ${d.heartRate}.`;
-      if (d.splitDelta !== undefined) text += ` ${formatDelta(d.splitDelta, 'de')}.`;
-      return text;
-    },
-    motivational: (d) => {
-      let text = `${d.km} km geschafft! Tempo ${formatPace(d.pace, d.language)}. Weiter so!`;
-      if (d.heartRate) text += ` Puls ${d.heartRate}.`;
-      if (d.splitDelta !== undefined) {
-        text +=
-          d.splitDelta < 0
-            ? ` Du wirst schneller, ${formatDelta(d.splitDelta, 'de')}!`
-            : ` Bleib dran, ${formatDelta(d.splitDelta, 'de')}.`;
-      }
-      return text;
-    },
-    coach: (d) => {
-      let text = `Kilometer ${d.km}. Aktuelles Tempo ${formatPace(d.pace, d.language)}.`;
-      if (d.heartRate) text += ` Herzfrequenz ${d.heartRate} Schläge pro Minute.`;
-      if (d.splitDelta !== undefined) {
-        text +=
-          d.splitDelta < 0
-            ? ` Tempo erhöht, ${formatDelta(d.splitDelta, 'de')}.`
-            : ` Tempo verlangsamt, ${formatDelta(d.splitDelta, 'de')}. Versuche das Tempo zu halten.`;
-      }
-      return text;
-    },
-    minimal: (d) => {
-      let text = `${d.km} km. ${formatPace(d.pace, d.language)}.`;
-      if (d.heartRate) text += ` ${d.heartRate}.`;
-      return text;
+    unchanged: 'Tempo unverändert.',
+    styles: {
+      neutral: {
+        km: (km) => `${km}.`,
+        pace: (p) => `Tempo ${p} pro Kilometer.`,
+        heartRate: (hr) => `Herzfrequenz ${hr}.`,
+        faster: (d) => `${d} schneller.`,
+        slower: (d) => `${d} langsamer.`,
+      },
+      motivational: {
+        km: (km) => `${km} km geschafft!`,
+        kmTail: ' geschafft!',
+        pace: (p) => `Tempo ${p}.`,
+        cheer: 'Weiter so!',
+        heartRate: (hr) => `Puls ${hr}.`,
+        faster: (d) => `Du wirst schneller, ${d} schneller!`,
+        slower: (d) => `Bleib dran, ${d} langsamer.`,
+      },
+      coach: {
+        km: (km) => `Kilometer ${km}.`,
+        pace: (p) => `Tempo ${p}.`,
+        heartRate: (hr) => `Herzfrequenz ${hr} Schläge pro Minute.`,
+        faster: (d) => `Tempo erhöht, ${d} schneller.`,
+        slower: (d) => `Tempo verlangsamt, ${d} langsamer. Versuche das Tempo zu halten.`,
+      },
+      minimal: {
+        km: (km) => `${km} km.`,
+        pace: (p) => `${p}.`,
+        heartRate: (hr) => `${hr}.`,
+      },
     },
   },
   fr: {
-    neutral: (d) => {
-      let text = `${formatKm(d.km, 'fr')}. Allure ${formatPace(d.pace, d.language)} par kilomètre.`;
-      if (d.heartRate) text += ` Fréquence cardiaque ${d.heartRate}.`;
-      if (d.splitDelta !== undefined) text += ` ${formatDelta(d.splitDelta, 'fr')}.`;
-      return text;
-    },
-    motivational: (d) => {
-      let text = `${d.km} km! Allure ${formatPace(d.pace, d.language)}. Continue comme ça!`;
-      if (d.heartRate) text += ` Cœur à ${d.heartRate}.`;
-      if (d.splitDelta !== undefined) {
-        text +=
-          d.splitDelta < 0
-            ? ` Tu accélères, ${formatDelta(d.splitDelta, 'fr')}!`
-            : ` Tiens bon, ${formatDelta(d.splitDelta, 'fr')}.`;
-      }
-      return text;
-    },
-    coach: (d) => {
-      let text = `Kilomètre ${d.km}. Allure actuelle ${formatPace(d.pace, d.language)}.`;
-      if (d.heartRate) text += ` Fréquence cardiaque ${d.heartRate}.`;
-      if (d.splitDelta !== undefined) {
-        text +=
-          d.splitDelta < 0
-            ? ` Accélération de ${formatDelta(d.splitDelta, 'fr')}.`
-            : ` Ralentissement de ${formatDelta(d.splitDelta, 'fr')}. Maintenez votre allure.`;
-      }
-      return text;
-    },
-    minimal: (d) => {
-      let text = `${d.km} km. ${formatPace(d.pace, d.language)}.`;
-      if (d.heartRate) text += ` ${d.heartRate}.`;
-      return text;
+    unchanged: 'Allure inchangée.',
+    styles: {
+      neutral: {
+        km: (km) => `${km}.`,
+        pace: (p) => `Allure ${p} par kilomètre.`,
+        heartRate: (hr) => `Fréquence cardiaque ${hr}.`,
+        faster: (d) => `${d} plus vite.`,
+        slower: (d) => `${d} plus lent.`,
+      },
+      motivational: {
+        km: (km) => `${km} km!`,
+        kmTail: '!',
+        pace: (p) => `Allure ${p}.`,
+        cheer: 'Continue comme ça!',
+        heartRate: (hr) => `Cœur à ${hr}.`,
+        faster: (d) => `Tu accélères, ${d} plus vite!`,
+        slower: (d) => `Tiens bon, ${d} plus lent.`,
+      },
+      coach: {
+        km: (km) => `Kilomètre ${km}.`,
+        pace: (p) => `Allure ${p}.`,
+        heartRate: (hr) => `Fréquence cardiaque ${hr}.`,
+        faster: (d) => `Accélération de ${d}.`,
+        slower: (d) => `Ralentissement de ${d}. Maintenez votre allure.`,
+      },
+      minimal: {
+        km: (km) => `${km} km.`,
+        pace: (p) => `${p}.`,
+        heartRate: (hr) => `${hr}.`,
+      },
     },
   },
   es: {
-    neutral: (d) => {
-      let text = `${formatKm(d.km, 'es')}. Ritmo ${formatPace(d.pace, d.language)} por kilómetro.`;
-      if (d.heartRate) text += ` Frecuencia cardíaca ${d.heartRate}.`;
-      if (d.splitDelta !== undefined) text += ` ${formatDelta(d.splitDelta, 'es')}.`;
-      return text;
-    },
-    motivational: (d) => {
-      let text = `${d.km} km! Ritmo ${formatPace(d.pace, d.language)}. ¡Sigue así!`;
-      if (d.heartRate) text += ` Corazón a ${d.heartRate}.`;
-      if (d.splitDelta !== undefined) {
-        text +=
-          d.splitDelta < 0
-            ? ` Estás acelerando, ${formatDelta(d.splitDelta, 'es')}!`
-            : ` Aguanta, ${formatDelta(d.splitDelta, 'es')}.`;
-      }
-      return text;
-    },
-    coach: (d) => {
-      let text = `Kilómetro ${d.km}. Ritmo actual ${formatPace(d.pace, d.language)}.`;
-      if (d.heartRate) text += ` Frecuencia cardíaca ${d.heartRate}.`;
-      if (d.splitDelta !== undefined) {
-        text +=
-          d.splitDelta < 0
-            ? ` Acelerando ${formatDelta(d.splitDelta, 'es')}.`
-            : ` Desacelerando ${formatDelta(d.splitDelta, 'es')}. Mantén el ritmo.`;
-      }
-      return text;
-    },
-    minimal: (d) => {
-      let text = `${d.km} km. ${formatPace(d.pace, d.language)}.`;
-      if (d.heartRate) text += ` ${d.heartRate}.`;
-      return text;
+    unchanged: 'Ritmo sin cambios.',
+    styles: {
+      neutral: {
+        km: (km) => `${km}.`,
+        pace: (p) => `Ritmo ${p} por kilómetro.`,
+        heartRate: (hr) => `Frecuencia cardíaca ${hr}.`,
+        faster: (d) => `${d} más rápido.`,
+        slower: (d) => `${d} más lento.`,
+      },
+      motivational: {
+        km: (km) => `¡${km} km!`,
+        kmTail: '!',
+        pace: (p) => `Ritmo ${p}.`,
+        cheer: '¡Sigue así!',
+        heartRate: (hr) => `Corazón a ${hr}.`,
+        faster: (d) => `¡Estás acelerando, ${d} más rápido!`,
+        slower: (d) => `Aguanta, ${d} más lento.`,
+      },
+      coach: {
+        km: (km) => `Kilómetro ${km}.`,
+        pace: (p) => `Ritmo ${p}.`,
+        heartRate: (hr) => `Frecuencia cardíaca ${hr}.`,
+        faster: (d) => `Acelerando, ${d} más rápido.`,
+        slower: (d) => `Desacelerando, ${d} más lento. Mantén el ritmo.`,
+      },
+      minimal: {
+        km: (km) => `${km} km.`,
+        pace: (p) => `${p}.`,
+        heartRate: (hr) => `${hr}.`,
+      },
     },
   },
   it: {
-    neutral: (d) => {
-      let text = `${formatKm(d.km, 'it')}. Ritmo ${formatPace(d.pace, d.language)} per chilometro.`;
-      if (d.heartRate) text += ` Frequenza cardiaca ${d.heartRate}.`;
-      if (d.splitDelta !== undefined) text += ` ${formatDelta(d.splitDelta, 'it')}.`;
-      return text;
-    },
-    motivational: (d) => {
-      let text = `${d.km} km! Ritmo ${formatPace(d.pace, d.language)}. Continua così!`;
-      if (d.heartRate) text += ` Cuore a ${d.heartRate}.`;
-      if (d.splitDelta !== undefined) {
-        text +=
-          d.splitDelta < 0
-            ? ` Stai accelerando, ${formatDelta(d.splitDelta, 'it')}!`
-            : ` Resisti, ${formatDelta(d.splitDelta, 'it')}.`;
-      }
-      return text;
-    },
-    coach: (d) => {
-      let text = `Chilometro ${d.km}. Ritmo attuale ${formatPace(d.pace, d.language)}.`;
-      if (d.heartRate) text += ` Frequenza cardiaca ${d.heartRate}.`;
-      if (d.splitDelta !== undefined) {
-        text +=
-          d.splitDelta < 0
-            ? ` Accelerazione di ${formatDelta(d.splitDelta, 'it')}.`
-            : ` Rallentamento di ${formatDelta(d.splitDelta, 'it')}. Mantieni il ritmo.`;
-      }
-      return text;
-    },
-    minimal: (d) => {
-      let text = `${d.km} km. ${formatPace(d.pace, d.language)}.`;
-      if (d.heartRate) text += ` ${d.heartRate}.`;
-      return text;
+    unchanged: 'Ritmo invariato.',
+    styles: {
+      neutral: {
+        km: (km) => `${km}.`,
+        pace: (p) => `Ritmo ${p} per chilometro.`,
+        heartRate: (hr) => `Frequenza cardiaca ${hr}.`,
+        faster: (d) => `${d} più veloce.`,
+        slower: (d) => `${d} più lento.`,
+      },
+      motivational: {
+        km: (km) => `${km} km!`,
+        kmTail: '!',
+        pace: (p) => `Ritmo ${p}.`,
+        cheer: 'Continua così!',
+        heartRate: (hr) => `Cuore a ${hr}.`,
+        faster: (d) => `Stai accelerando, ${d} più veloce!`,
+        slower: (d) => `Resisti, ${d} più lento.`,
+      },
+      coach: {
+        km: (km) => `Chilometro ${km}.`,
+        pace: (p) => `Ritmo ${p}.`,
+        heartRate: (hr) => `Frequenza cardiaca ${hr}.`,
+        faster: (d) => `Accelerazione di ${d}.`,
+        slower: (d) => `Rallentamento di ${d}. Mantieni il ritmo.`,
+      },
+      minimal: {
+        km: (km) => `${km} km.`,
+        pace: (p) => `${p}.`,
+        heartRate: (hr) => `${hr}.`,
+      },
     },
   },
   pt: {
-    neutral: (d) => {
-      let text = `${formatKm(d.km, 'pt')}. Ritmo ${formatPace(d.pace, d.language)} por quilómetro.`;
-      if (d.heartRate) text += ` Frequência cardíaca ${d.heartRate}.`;
-      if (d.splitDelta !== undefined) text += ` ${formatDelta(d.splitDelta, 'pt')}.`;
-      return text;
-    },
-    motivational: (d) => {
-      let text = `${d.km} km! Ritmo ${formatPace(d.pace, d.language)}. Continue assim!`;
-      if (d.heartRate) text += ` Coração a ${d.heartRate}.`;
-      if (d.splitDelta !== undefined) {
-        text +=
-          d.splitDelta < 0
-            ? ` Você está acelerando, ${formatDelta(d.splitDelta, 'pt')}!`
-            : ` Aguente firme, ${formatDelta(d.splitDelta, 'pt')}.`;
-      }
-      return text;
-    },
-    coach: (d) => {
-      let text = `Quilómetro ${d.km}. Ritmo atual ${formatPace(d.pace, d.language)}.`;
-      if (d.heartRate) text += ` Frequência cardíaca ${d.heartRate}.`;
-      if (d.splitDelta !== undefined) {
-        text +=
-          d.splitDelta < 0
-            ? ` Acelerando ${formatDelta(d.splitDelta, 'pt')}.`
-            : ` Desacelerando ${formatDelta(d.splitDelta, 'pt')}. Mantenha o ritmo.`;
-      }
-      return text;
-    },
-    minimal: (d) => {
-      let text = `${d.km} km. ${formatPace(d.pace, d.language)}.`;
-      if (d.heartRate) text += ` ${d.heartRate}.`;
-      return text;
+    unchanged: 'Ritmo inalterado.',
+    styles: {
+      neutral: {
+        km: (km) => `${km}.`,
+        pace: (p) => `Ritmo ${p} por quilómetro.`,
+        heartRate: (hr) => `Frequência cardíaca ${hr}.`,
+        faster: (d) => `${d} mais rápido.`,
+        slower: (d) => `${d} mais lento.`,
+      },
+      motivational: {
+        km: (km) => `${km} km!`,
+        kmTail: '!',
+        pace: (p) => `Ritmo ${p}.`,
+        cheer: 'Continue assim!',
+        heartRate: (hr) => `Coração a ${hr}.`,
+        faster: (d) => `Você está acelerando, ${d} mais rápido!`,
+        slower: (d) => `Aguente firme, ${d} mais lento.`,
+      },
+      coach: {
+        km: (km) => `Quilómetro ${km}.`,
+        pace: (p) => `Ritmo ${p}.`,
+        heartRate: (hr) => `Frequência cardíaca ${hr}.`,
+        faster: (d) => `Acelerando, ${d} mais rápido.`,
+        slower: (d) => `Desacelerando, ${d} mais lento. Mantenha o ritmo.`,
+      },
+      minimal: {
+        km: (km) => `${km} km.`,
+        pace: (p) => `${p}.`,
+        heartRate: (hr) => `${hr}.`,
+      },
     },
   },
 };
 
 /**
  * Build announcement text based on language, style, and activity data.
- * Heart rate and split delta are only included when provided (controlled by caller based on tier).
+ * Pace, heart rate and split delta are only included when provided (controlled
+ * by the caller, based on what the log knows and on the tier).
  */
 export function buildAnnouncementText(data: AnnouncementData): string {
-  const langTemplates = templates[data.language] || templates.en;
-  const builder = langTemplates[data.style] || langTemplates.neutral;
-  return builder(data);
+  const language = PACKS[data.language] ? data.language : 'en';
+  const pack = PACKS[language];
+  const styleName = pack.styles[data.style] ? data.style : 'neutral';
+  const style = pack.styles[styleName];
+
+  const inWords = styleName === 'neutral' || !Number.isInteger(data.km);
+  const parts = [
+    inWords
+      ? `${capitalize(formatKm(data.km, language))}${style.kmTail ?? '.'}`
+      : style.km(String(data.km)),
+  ];
+  if (data.pace) parts.push(style.pace(formatPace(data.pace, language)));
+  if (style.cheer) parts.push(style.cheer);
+  if (data.heartRate) parts.push(style.heartRate(data.heartRate));
+  if (data.splitDelta !== undefined && style.faster && style.slower) {
+    const duration = formatDuration(Math.abs(data.splitDelta), language);
+    if (data.splitDelta === 0) parts.push(pack.unchanged);
+    else parts.push(data.splitDelta < 0 ? style.faster(duration) : style.slower(duration));
+  }
+  return parts.join(' ');
 }
 
 // ─── Start / End / Milestone announcements ──────────────────────────────────
@@ -404,24 +427,14 @@ export function buildStartAnnouncement(language: AudioCoachLanguage): string {
   return startTemplates[language] || startTemplates.en;
 }
 
-const endTemplates: Record<
-  AudioCoachLanguage,
-  (km: number, pace: number, lang: AudioCoachLanguage) => string
-> = {
-  en: (km, pace, lang) =>
-    `Run complete. ${formatKm(km, 'en')} in ${formatPace(pace, lang)}. Great job!`,
-  pl: (km, pace, lang) =>
-    `Bieg zakończony. ${formatKm(km, 'pl')}, tempo średnie ${formatPace(pace, lang)} na kilometr. Dobra robota!`,
-  de: (km, pace, lang) =>
-    `Lauf beendet. ${formatKm(km, 'de')} in ${formatPace(pace, lang)}. Gut gemacht!`,
-  fr: (km, pace, lang) =>
-    `Course terminée. ${formatKm(km, 'fr')} en ${formatPace(pace, lang)}. Bien joué!`,
-  es: (km, pace, lang) =>
-    `¡Carrera completada! ${formatKm(km, 'es')} en ${formatPace(pace, lang)}. ¡Buen trabajo!`,
-  it: (km, pace, lang) =>
-    `Corsa completata. ${formatKm(km, 'it')} in ${formatPace(pace, lang)}. Ottimo lavoro!`,
-  pt: (km, pace, lang) =>
-    `Corrida concluída. ${formatKm(km, 'pt')} em ${formatPace(pace, lang)}. Bom trabalho!`,
+const endTemplates: Record<AudioCoachLanguage, (km: string, pace: string) => string> = {
+  en: (km, pace) => `Run complete. ${km}, average pace ${pace} per kilometer. Great job!`,
+  pl: (km, pace) => `Bieg zakończony. ${km}, tempo średnie ${pace} na kilometr. Dobra robota!`,
+  de: (km, pace) => `Lauf beendet. ${km}, Durchschnittstempo ${pace} pro Kilometer. Gut gemacht!`,
+  fr: (km, pace) => `Course terminée. ${km}, allure moyenne ${pace} par kilomètre. Bien joué!`,
+  es: (km, pace) => `¡Carrera completada! ${km}, ritmo medio ${pace} por kilómetro. ¡Buen trabajo!`,
+  it: (km, pace) => `Corsa completata. ${km}, ritmo medio ${pace} per chilometro. Ottimo lavoro!`,
+  pt: (km, pace) => `Corrida concluída. ${km}, ritmo médio ${pace} por quilómetro. Bom trabalho!`,
 };
 
 export function buildEndAnnouncement(
@@ -432,87 +445,64 @@ export function buildEndAnnouncement(
   const builder = endTemplates[language] || endTemplates.en;
   // Round km to 1 decimal
   const km = Math.round(totalKm * 10) / 10;
-  return builder(km, avgPaceMinPerKm, language);
+  return builder(capitalize(formatKm(km, language)), formatPace(avgPaceMinPerKm, language));
 }
 
-// Milestone threshold labels (km value → spoken name per language)
-const MILESTONE_NAMES: Record<number, Record<AudioCoachLanguage, string>> = {
-  5: {
-    en: '5 K',
-    pl: '5 kilometrów',
-    de: '5 Kilometer',
-    fr: '5 kilomètres',
-    es: '5 kilómetros',
-    it: '5 chilometri',
-    pt: '5 quilómetros',
-  },
-  10: {
-    en: '10 K',
-    pl: '10 kilometrów',
-    de: '10 Kilometer',
-    fr: '10 kilomètres',
-    es: '10 kilómetros',
-    it: '10 chilometri',
-    pt: '10 quilómetros',
-  },
-  15: {
-    en: '15 K',
-    pl: '15 kilometrów',
-    de: '15 Kilometer',
-    fr: '15 kilomètres',
-    es: '15 kilómetros',
-    it: '15 chilometri',
-    pt: '15 quilómetros',
-  },
-  21.1: {
-    en: 'half marathon',
-    pl: 'półmaraton',
-    de: 'Halbmarathon',
-    fr: 'semi-marathon',
-    es: 'media maratón',
-    it: 'mezza maratona',
-    pt: 'meia maratona',
-  },
-  30: {
-    en: '30 K',
-    pl: '30 kilometrów',
-    de: '30 Kilometer',
-    fr: '30 kilomètres',
-    es: '30 kilómetros',
-    it: '30 chilometri',
-    pt: '30 quilómetros',
-  },
-  42.2: {
-    en: 'marathon',
-    pl: 'maraton',
-    de: 'Marathon',
-    fr: 'marathon',
-    es: 'maratón',
-    it: 'maratona',
-    pt: 'maratona',
-  },
+/** "Your first 5 kilometres" — whole-kilometre milestones. */
+const FIRST_KM: Record<AudioCoachLanguage, (km: number) => string> = {
+  en: (km) => `Your first ${km} K!`,
+  pl: (km) => `To twoje pierwsze ${km} kilometrów!`,
+  de: (km) => `Deine ersten ${km} Kilometer!`,
+  fr: (km) => `Tes ${km} premiers kilomètres!`,
+  es: (km) => `¡Tus primeros ${km} kilómetros!`,
+  it: (km) => `I tuoi primi ${km} chilometri!`,
+  pt: (km) => `Seus primeiros ${km} quilómetros!`,
 };
 
-const milestoneTemplates: Record<AudioCoachLanguage, (name: string) => string> = {
-  en: (name) => `Congratulations! You just completed your first ${name}!`,
-  pl: (name) => `Gratulacje! Właśnie ukończyłeś swój pierwszy ${name}!`,
-  de: (name) => `Herzlichen Glückwunsch! Du hast deinen ersten ${name} geschafft!`,
-  fr: (name) => `Félicitations! Vous venez de compléter votre premier ${name}!`,
-  es: (name) => `¡Felicidades! ¡Acabas de completar tu primer ${name}!`,
-  it: (name) => `Congratulazioni! Hai appena completato la tua prima ${name}!`,
-  pt: (name) => `Parabéns! Você acabou de completar sua primeira ${name}!`,
+const FIRST_HALF_MARATHON: Record<AudioCoachLanguage, string> = {
+  en: 'Your first half marathon!',
+  pl: 'To twój pierwszy półmaraton!',
+  de: 'Dein erster Halbmarathon!',
+  fr: 'Ton premier semi-marathon!',
+  es: '¡Tu primera media maratón!',
+  it: 'La tua prima mezza maratona!',
+  pt: 'Sua primeira meia maratona!',
+};
+
+const FIRST_MARATHON: Record<AudioCoachLanguage, string> = {
+  en: 'Your first marathon!',
+  pl: 'To twój pierwszy maraton!',
+  de: 'Dein erster Marathon!',
+  fr: 'Ton premier marathon!',
+  es: '¡Tu primer maratón!',
+  it: 'La tua prima maratona!',
+  pt: 'Sua primeira maratona!',
+};
+
+const CONGRATULATIONS: Record<AudioCoachLanguage, string> = {
+  en: 'Congratulations!',
+  pl: 'Gratulacje!',
+  de: 'Herzlichen Glückwunsch!',
+  fr: 'Félicitations!',
+  es: '¡Felicidades!',
+  it: 'Congratulazioni!',
+  pt: 'Parabéns!',
 };
 
 /**
  * Build milestone announcement. Returns null if threshold is not a known milestone.
+ * The API's thresholds are exact (21.097 km), so they are matched to 100 m.
  */
 export function buildMilestoneAnnouncement(
-  language: AudioCoachLanguage,
+  requested: AudioCoachLanguage,
   thresholdKm: number,
 ): string | null {
-  const names = MILESTONE_NAMES[thresholdKm];
-  if (!names) return null;
-  const name = names[language] || names.en;
-  const builder = milestoneTemplates[language] || milestoneTemplates.en;
-  return builder(name);
+  const language = CONGRATULATIONS[requested] ? requested : 'en';
+  const km = Math.round(thresholdKm * 10) / 10;
+  let achievement: string;
+  if (km === 21.1) achievement = FIRST_HALF_MARATHON[language];
+  else if (km === 42.2) achievement = FIRST_MARATHON[language];
+  else if ([5, 10, 15, 30].includes(km)) achievement = FIRST_KM[language](km);
+  else return null;
+  return `${CONGRATULATIONS[language]} ${achievement}`;
 }

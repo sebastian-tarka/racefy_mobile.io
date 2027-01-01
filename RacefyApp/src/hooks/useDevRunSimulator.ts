@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { resetCoachProgress } from '../services/audioCoach/announcer';
 import { logger } from '../services/logger';
 
 /** Simulated run cadence: +350 m every 10 s (≈ 1 km every ~29 s). */
@@ -10,7 +11,6 @@ const STEP_INTERVAL_MS = 10_000;
 const SIM_PACE_MIN_PER_KM = 5.5;
 
 const BG_SIM_START_KEY = '@racefy:audioCoach:bgSimStartTime';
-const BG_LAST_THRESHOLD_KEY = '@racefy:audioCoach:bgLastThreshold';
 
 /** Distance (m) covered after `elapsedMs` of simulated running — pure, stepwise. */
 export function simulatedDistanceM(elapsedMs: number): number {
@@ -87,7 +87,7 @@ export function useDevRunSimulator(): DevRunSimulator {
     return () => {
       clearInterval(interval);
       AsyncStorage.removeItem(BG_SIM_START_KEY);
-      AsyncStorage.setItem(BG_LAST_THRESHOLD_KEY, '0');
+      void resetCoachProgress();
       if (bgStartedRef.current) {
         import('../services/backgroundLocation').then((m) => m.stopBackgroundLocationTracking());
       }

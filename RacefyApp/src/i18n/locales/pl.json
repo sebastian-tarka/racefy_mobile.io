@@ -3808,6 +3808,12 @@
       "target": "{{target}}",
       "nextExercise": "Dalej: {{name}}",
       "collapsedDone": "{{done}}/{{total}} zrobione",
+      "batteryPrompt": {
+        "title": "Usłysz koniec przerwy",
+        "message": "Aby sygnał końca przerwy odezwał się na czas także przy schowanej aplikacji lub zgaszonym ekranie, zezwól Racefy na ignorowanie optymalizacji baterii. Bez tego sygnał może się spóźnić.",
+        "allow": "Zezwól",
+        "later": "Nie teraz"
+      },
       "notification": {
         "title": "Koniec przerwy",
         "body": "Następna seria: {{exercise}}"

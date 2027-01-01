@@ -18,6 +18,7 @@ import {
   startBackgroundLocationTracking,
   stopBackgroundLocationTracking,
   initAudioCoachState,
+  setForegroundRecording,
   clearAudioCoachState,
 } from '../services/backgroundLocation';
 import { drainPoints, resetUploaderBackoff, toGpsPoints } from '../services/pointsUploader';
@@ -353,6 +354,7 @@ function useLiveActivityInternal() {
     const foregroundGeneration = foregroundGenerationRef;
     return () => {
       foregroundGeneration.current++;
+      setForegroundRecording(false);
       if (locationSubscription.current) {
         locationSubscription.current.remove();
       }
@@ -680,16 +682,35 @@ function useLiveActivityInternal() {
         if (lastPoint.time) {
           gpsTracker.lastBufferedTime = new Date(lastPoint.time).getTime();
         }
+        // …and the baseline with it: measured from further back, the next fix
+        // would count this stretch a second time.
+        gpsTracker.lastPosition = {
+          lat: lastPoint.lat,
+          lng: lastPoint.lng,
+          ele: lastPoint.ele,
+          timestamp: gpsTracker.lastBufferedTime ?? Date.now(),
+        };
       }
 
       // Update local stats immediately so distance/elevation reflect the
       // background segment as soon as the app returns to foreground.
-      if (additionalDistance > 0) {
-        localStatsRef.current.distance += additionalDistance;
+      //
+      // The log already carries the running distance the background task
+      // continued from ours, so take it over as is: summing the hops again gives
+      // a slightly different total, and the next point would be logged with a
+      // distance lower than the one before it — which ruins the km splits.
+      const loggedDistance = stored[stored.length - 1].cumDist;
+      const distanceBefore = localStatsRef.current.distance;
+      const distanceNow =
+        loggedDistance != null
+          ? Math.max(distanceBefore, loggedDistance)
+          : distanceBefore + additionalDistance;
+      if (distanceNow > distanceBefore || additionalElevation > 0) {
+        localStatsRef.current.distance = distanceNow;
         localStatsRef.current.elevation_gain += additionalElevation;
 
         logger.gps('Updated local stats from background points', {
-          additionalDistance: additionalDistance.toFixed(1),
+          additionalDistance: (distanceNow - distanceBefore).toFixed(1),
           additionalElevation: additionalElevation.toFixed(1),
           totalDistance: localStatsRef.current.distance.toFixed(1),
         });
@@ -717,6 +738,7 @@ function useLiveActivityInternal() {
 
     foregroundStartingRef.current = true;
     const generation = foregroundGenerationRef.current;
+    let recordingHere = false;
     let subscription: Location.LocationSubscription;
     try {
       subscription = await Location.watchPositionAsync(
@@ -726,6 +748,9 @@ function useLiveActivityInternal() {
           timeInterval: profile.timeInterval,
         },
         (location) => {
+          // Released while this fix was on its way: the background task records now.
+          if (generation !== foregroundGenerationRef.current) return;
+
           const gpsProfile = currentGpsProfile.current;
 
           // Filter out inaccurate GPS readings first
@@ -736,6 +761,15 @@ function useLiveActivityInternal() {
               threshold: gpsProfile.accuracyThreshold,
             });
             return;
+          }
+
+          // First usable fix: take the log over from the background task — not a
+          // moment earlier, so it covers the wait — after picking up what it wrote
+          // since the last merge.
+          if (!recordingHere) {
+            recordingHere = true;
+            if (currentActivityId.current) mergeBackgroundPoints(currentActivityId.current);
+            setForegroundRecording(true);
           }
 
           // Skip first GPS point after returning from background to avoid drift
@@ -910,6 +944,7 @@ function useLiveActivityInternal() {
   // Stop foreground GPS tracking
   const stopForegroundTracking = () => {
     foregroundGenerationRef.current++;
+    setForegroundRecording(false);
     if (locationSubscription.current) {
       locationSubscription.current.remove();
       locationSubscription.current = null;
@@ -930,6 +965,10 @@ function useLiveActivityInternal() {
     if (previousAppState === 'active' && nextAppState.match(/inactive|background/)) {
       // App going to background
       logger.gps('App going to background - switching to background tracking');
+
+      // Android: the background task is already running next to us, so hand the
+      // log over at once. iOS starts it below, and the watcher covers the wait.
+      if (Platform.OS === 'android') stopForegroundTracking();
 
       // Check if background tracking is running
       // On Android: Should always be running (started preemptively, never stopped)
@@ -1269,11 +1308,7 @@ function useLiveActivityInternal() {
         clearInterval(gpsSignalCheckInterval.current);
         gpsSignalCheckInterval.current = null;
       }
-      foregroundGenerationRef.current++;
-      if (locationSubscription.current) {
-        locationSubscription.current.remove();
-        locationSubscription.current = null;
-      }
+      stopForegroundTracking();
       currentActivityId.current = null;
 
       logger.error('gps', 'Failed to start GPS tracking', {
@@ -1285,11 +1320,7 @@ function useLiveActivityInternal() {
 
   const stopGpsTracking = async () => {
     // Stop foreground tracking
-    foregroundGenerationRef.current++;
-    if (locationSubscription.current) {
-      locationSubscription.current.remove();
-      locationSubscription.current = null;
-    }
+    stopForegroundTracking();
     if (syncInterval.current) {
       clearInterval(syncInterval.current);
       syncInterval.current = null;

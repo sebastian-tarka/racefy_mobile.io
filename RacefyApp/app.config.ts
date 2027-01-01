@@ -173,6 +173,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       // Battery-optimization exemption prompt for reliable background GPS
       // (allowed by Play policy for fitness trackers — declare in Play Console)
       'REQUEST_IGNORE_BATTERY_OPTIMIZATIONS',
+      // End-of-rest signal in strength training: without it Android 12+ makes the
+      // scheduled notification approximate, minutes late. Off by default on new
+      // installs of Android 14+, where the battery exemption above does the same.
+      // Not USE_EXACT_ALARM: Play allows that one only for alarms, timers and calendars.
+      'SCHEDULE_EXACT_ALARM',
     ],
     // "Display over other apps" comes with the prebuild template for React Native's
     // development overlay; nothing in the app draws over other apps. Removed from

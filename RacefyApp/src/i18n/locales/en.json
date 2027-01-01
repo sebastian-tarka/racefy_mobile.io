@@ -3743,6 +3743,12 @@
       "target": "{{target}}",
       "nextExercise": "Next: {{name}}",
       "collapsedDone": "{{done}}/{{total}} done",
+      "batteryPrompt": {
+        "title": "Hear the end of your rest",
+        "message": "To signal the end of your rest on time when Racefy is hidden or the screen is off, allow it to ignore battery optimization. Without it the signal may come late.",
+        "allow": "Allow",
+        "later": "Not now"
+      },
       "notification": {
         "title": "Rest over",
         "body": "Next set: {{exercise}}"

@@ -4,6 +4,7 @@ import i18n from '../i18n';
 import { api } from '../services/api';
 import { logger } from '../services/logger';
 import { emitRefresh } from '../services/refreshEvents';
+import { cancelRestEndNotification } from '../services/strength/restTimerNotification';
 import type { OutboxEvent, StrengthOp } from '../services/strength/sessionOutbox';
 import { STRENGTH_OUTBOX_EVENT, strengthOutbox } from '../services/strength/strengthOutbox';
 import type {
@@ -23,7 +24,7 @@ export interface SetValues {
   durationSeconds?: number | null;
 }
 
-interface RestState {
+export interface RestState {
   /** Set whose rest this is. */
   setId: number;
   /** Wall-clock end of the rest (ms). */
@@ -333,6 +334,15 @@ export function useWorkoutSession(sessionId: number, onError: (message: string) 
   );
 
   /**
+   * The session is over, and so is any rest. The notification is cancelled here
+   * because a reopened screen may not know of a rest that is still counting.
+   */
+  const endRest = useCallback(() => {
+    setRest(null);
+    void cancelRestEndNotification();
+  }, []);
+
+  /**
    * Throw the session away (DELETE). Meant for a free-form session nothing was
    * logged in — the API refuses to complete it, and skipping would leave an
    * empty "skipped" row in the history. Online-only, like skip.
@@ -344,9 +354,9 @@ export function useWorkoutSession(sessionId: number, onError: (message: string) 
     }
     await api.deleteWorkoutSession(sessionId);
     strengthOutbox.clearSnapshot(sessionId);
-    setRest(null);
+    endRest();
     emitRefresh('workouts');
-  }, [sessionId]);
+  }, [sessionId, endRest]);
 
   const removeSet = useCallback(
     async (setId: number) => {
@@ -379,7 +389,7 @@ export function useWorkoutSession(sessionId: number, onError: (message: string) 
         input: { ...input, completed_at: completedAt },
       });
       await strengthOutbox.flush();
-      setRest(null);
+      endRest();
       const fate = completionRef.current as
         | { activityId: number | null }
         | { rejected: string }
@@ -399,7 +409,7 @@ export function useWorkoutSession(sessionId: number, onError: (message: string) 
       }
       return { queued: true };
     },
-    [sessionId, commit],
+    [sessionId, commit, endRest],
   );
 
   /** Skipping is online-only: it would otherwise race the queued sets it discards. */
@@ -411,10 +421,10 @@ export function useWorkoutSession(sessionId: number, onError: (message: string) 
       }
       const res = await api.skipWorkoutSession(sessionId, notes);
       commit(res);
-      setRest(null);
+      endRest();
       emitRefresh('workouts');
     },
-    [sessionId, commit],
+    [sessionId, commit, endRest],
   );
 
   /** Training time, not wall-clock: long idle breaks (a night) are left out. */

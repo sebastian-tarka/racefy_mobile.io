@@ -2,6 +2,8 @@
 // suite — which only exercises the pure distance helper — can import the module.
 import { simulatedDistanceM } from '../useDevRunSimulator';
 
+jest.mock('../../services/audioCoach/announcer', () => ({ resetCoachProgress: jest.fn() }));
+
 jest.mock('@react-native-async-storage/async-storage', () => ({
   setItem: jest.fn(() => Promise.resolve()),
   getItem: jest.fn(() => Promise.resolve(null)),

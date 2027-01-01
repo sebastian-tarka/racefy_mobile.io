@@ -4,18 +4,23 @@ import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 import { api } from './api';
 import { logger } from './logger';
+import { isSilencedRestEnd } from './strength/restTimerNotification';
 import type { AppConfigPush, DeviceType, PushProvider } from '../types/api';
 import { getErrorMessage } from '../utils/errors';
 
 // Configure how notifications are displayed when app is in foreground
 Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowAlert: true,
-    shouldPlaySound: true,
-    shouldSetBadge: true,
-    shouldShowBanner: true,
-    shouldShowList: true,
-  }),
+  handleNotification: async (notification) => {
+    // The open session screen plays the end of the rest itself: one signal, not two.
+    const show = !isSilencedRestEnd(notification.request.content.data);
+    return {
+      shouldShowAlert: show,
+      shouldPlaySound: show,
+      shouldSetBadge: show,
+      shouldShowBanner: show,
+      shouldShowList: show,
+    };
+  },
 });
 
 class PushNotificationService {

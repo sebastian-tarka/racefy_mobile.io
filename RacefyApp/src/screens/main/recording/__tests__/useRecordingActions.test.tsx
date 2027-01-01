@@ -1,5 +1,6 @@
 import { Alert } from 'react-native';
 import { act, renderHook } from '@testing-library/react-native';
+import { setCoachMilestones } from '../../../../services/audioCoach/announcer';
 import { useRecordingActions, type RecordingActionsInput } from '../useRecordingActions';
 
 jest.mock('../../../../hooks', () => ({
@@ -11,6 +12,9 @@ jest.mock('../../../../hooks', () => ({
 jest.mock('../../../../services/batteryOptimization', () => ({
   isBatteryOptimized: jest.fn(async () => false),
   requestIgnoreBatteryOptimizations: jest.fn(),
+}));
+jest.mock('../../../../services/audioCoach/announcer', () => ({
+  setCoachMilestones: jest.fn(async () => {}),
 }));
 jest.mock('../../../../services/logger', () => ({
   logger: { debug: jest.fn(), error: jest.fn(), warn: jest.fn(), activity: jest.fn() },
@@ -80,6 +84,19 @@ describe('useRecordingActions', () => {
     await act(() => result.current.handleStart());
     expect(second.live.startTracking).toHaveBeenCalledWith(9, 'Cycling Activity', undefined);
     expect(first.live.startTracking).not.toHaveBeenCalled();
+  });
+
+  it('hands the coach only the unachieved milestones, in kilometres', async () => {
+    const input = makeInput({
+      distanceMilestones: [
+        { threshold: 5000, achieved: true },
+        { threshold: 10000, achieved: false },
+        { threshold: 21097, achieved: false },
+      ] as never,
+    });
+    const { result } = renderHook(() => useRecordingActions(input));
+    await act(() => result.current.handleStart());
+    expect(setCoachMilestones).toHaveBeenCalledWith([10, 21.097]);
   });
 
   it('refuses to start without a sport', async () => {

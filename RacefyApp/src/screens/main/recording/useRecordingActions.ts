@@ -15,6 +15,7 @@ import {
   isBatteryOptimized,
   requestIgnoreBatteryOptimizations,
 } from '../../../services/batteryOptimization';
+import { setCoachMilestones } from '../../../services/audioCoach/announcer';
 import { logger } from '../../../services/logger';
 import { clearWorkoutSession } from '../../../services/workout/storage';
 import { cancelGoalNotification } from '../../../services/workout/goalNotification';
@@ -228,15 +229,11 @@ export function useRecordingActions(input: RecordingActionsInput): RecordingActi
       i.persistEffectiveAudioCoachEnabled();
       announceStart(i.audioCoachSettings, i.tier);
 
-      // Store milestone thresholds for background audio coach
-      if (i.distanceMilestones.length > 0) {
-        const thresholds = i.distanceMilestones.filter((m) => !m.achieved).map((m) => m.threshold);
-        if (thresholds.length > 0) {
-          import('../../../services/backgroundLocation')
-            .then((m) => m.setAudioCoachMilestones(thresholds))
-            .catch(() => {});
-        }
-      }
+      // Milestones not reached yet, for the audio coach. The API sends metres.
+      const milestonesKm = i.distanceMilestones
+        .filter((m) => !m.achieved)
+        .map((m) => m.threshold / 1000);
+      if (milestonesKm.length > 0) setCoachMilestones(milestonesKm).catch(() => {});
     } catch (err) {
       logger.error('activity', 'Failed to start activity from UI', { error: err });
     }

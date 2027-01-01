@@ -81,7 +81,7 @@ export interface AnnouncementData {
   language: AudioCoachLanguage;
   style: AudioCoachStyle;
   km: number;
-  pace: number; // min/km as decimal (e.g. 5.5 = 5:30)
+  pace?: number; // min/km as decimal (e.g. 5.5 = 5:30); absent = not announced
   heartRate?: number;
   splitDelta?: number; // seconds faster/slower than previous km
 }

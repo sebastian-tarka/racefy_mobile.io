@@ -1,61 +1,44 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import NetInfo from '@react-native-community/netinfo';
-import { logger } from '../services/logger';
-import {
-  buildAnnouncementText,
-  buildEndAnnouncement,
-  buildMilestoneAnnouncement,
-  buildStartAnnouncement,
-} from '../services/audioCoach/templates';
+import { announceProgress, hydrateCoachProgress } from '../services/audioCoach/announcer';
+import { buildEndAnnouncement, buildStartAnnouncement } from '../services/audioCoach/templates';
 import { speakText, stopSpeaking } from '../services/audioCoach/tts';
 import { isSplitSuppressed } from '../services/workout/audioArbiter';
-import { getSplitPaceMinPerKm } from '../services/audioCoach/splitPace';
 import type { AudioCoachSettings } from '../types/audioCoach';
 
-/** Shared AsyncStorage keys — same as in backgroundLocation.ts */
-const BG_AUDIO_THRESHOLD_KEY = '@racefy:audioCoach:bgLastThreshold';
+/** Same key as in backgroundLocation.ts */
 const BG_AUDIO_TIER_KEY = '@racefy:audioCoach:tier';
 
 interface UseAudioCoachParams {
   settings: AudioCoachSettings;
   totalDistanceKm: number;
-  /** Fallback only — the announced pace is the finished split (see splitPace.ts). */
-  currentPaceMinPerKm: number;
-  heartRate?: number;
-  previousKmPace?: number;
   userTier?: 'free' | 'plus' | 'pro';
   /**
    * The recording whose point log holds the splits (server id, or the
-   * provisional id of an offline start). Null = no split, fall back to
-   * `currentPaceMinPerKm`.
+   * provisional id of an offline start).
    */
   activityId?: number | null;
+  /** DEV run simulator only: it has no point log to read a pace from. */
+  simulatedPaceMinPerKm?: number;
 }
 
 /**
- * Foreground hook that triggers voice announcements at km thresholds.
- * Syncs with background task via shared AsyncStorage key to prevent double announcements.
+ * Foreground half of the audio coach: feeds every distance update to the
+ * announcer it shares with the background task, which decides what is due.
  * Idempotent — safe to call every render.
  */
 export function useAudioCoach({
   settings,
   totalDistanceKm,
-  currentPaceMinPerKm,
-  heartRate,
-  previousKmPace,
   userTier = 'free',
   activityId = null,
+  simulatedPaceMinPerKm,
 }: UseAudioCoachParams): void {
-  const lastAnnouncedThreshold = useRef(0);
-  const prevDistanceRef = useRef(0);
   const isOnlineRef = useRef(true);
-
-  // Reset threshold when distance drops (new activity or sim restart)
-  if (totalDistanceKm < prevDistanceRef.current * 0.5) {
-    lastAnnouncedThreshold.current = 0;
-  }
-  prevDistanceRef.current = totalDistanceKm;
+  /** Bumped when storage has been read, to judge a distance that came meanwhile. */
+  const [hydrations, setHydrations] = useState(0);
 
   // Track network state
   useEffect(() => {
@@ -72,20 +55,23 @@ export function useAudioCoach({
     AsyncStorage.setItem(BG_AUDIO_TIER_KEY, userTier).catch(() => {});
   }, [userTier]);
 
-  // Sync with background task threshold on mount / when distance changes significantly
+  // On mount and on every return to the app: learn what was announced without
+  // us before looking at the distance.
   useEffect(() => {
-    AsyncStorage.getItem(BG_AUDIO_THRESHOLD_KEY)
-      .then((val) => {
-        if (val) {
-          const bgThreshold = parseFloat(val);
-          if (bgThreshold > lastAnnouncedThreshold.current) {
-            lastAnnouncedThreshold.current = bgThreshold;
-            logger.debug('audioCoach', 'Synced with background threshold', { bgThreshold });
-          }
-        }
-      })
-      .catch(() => {});
-  }, [Math.floor(totalDistanceKm)]);
+    let mounted = true;
+    const hydrate = () =>
+      void hydrateCoachProgress().then(() => {
+        if (mounted) setHydrations((n) => n + 1);
+      });
+    hydrate();
+    const subscription = AppState.addEventListener('change', (next) => {
+      if (next === 'active') hydrate();
+    });
+    return () => {
+      mounted = false;
+      subscription.remove();
+    };
+  }, []);
 
   // Stop speech only on unmount (not when disabled — preview may be playing from Settings)
   const prevEnabledRef = useRef(settings.enabled);
@@ -103,99 +89,18 @@ export function useAudioCoach({
     };
   }, []);
 
-  // Check for km threshold crossing
   useEffect(() => {
     if (!settings.enabled) return;
-    if (settings.intervalKm <= 0) return;
-    if (totalDistanceKm <= 0) return;
-
-    const currentThreshold =
-      Math.floor(totalDistanceKm / settings.intervalKm) * settings.intervalKm;
-
-    if (currentThreshold <= 0) return;
-    if (currentThreshold <= lastAnnouncedThreshold.current) return;
-
-    // The split of the kilometre just finished, in moving time, from the
-    // point log; the smoothed live pace only when there is no log (web).
-    const splitPace = activityId
-      ? getSplitPaceMinPerKm(activityId, currentThreshold - settings.intervalKm, currentThreshold)
-      : null;
-    const pace = splitPace ?? currentPaceMinPerKm;
-    // Nothing to say yet (first fix after a resume): try again on the next tick.
-    if (pace <= 0) return;
-
-    // New threshold crossed
-    lastAnnouncedThreshold.current = currentThreshold;
-
-    // Write to AsyncStorage so background task knows not to re-announce
-    AsyncStorage.setItem(BG_AUDIO_THRESHOLD_KEY, currentThreshold.toString()).catch(() => {});
-
-    // A workout cue ("goal reached") just played — one sentence, not two.
-    // The threshold is already marked, so the split is dropped rather than delayed.
-    if (isSplitSuppressed()) {
-      logger.info('audioCoach', 'Split suppressed by workout cue', { km: currentThreshold });
-      return;
-    }
-
-    logger.info('audioCoach', 'Threshold crossed, announcing', {
-      km: currentThreshold,
-      pace,
-      source: splitPace != null ? 'split' : 'current',
-      heartRate,
+    announceProgress({
+      settings,
       tier: userTier,
+      activityId,
+      distanceKm: totalDistanceKm,
+      isOnline: isOnlineRef.current,
+      suppressed: isSplitSuppressed(),
+      simulatedPaceMinPerKm,
     });
-
-    // Only include HR and split data for PRO tier
-    const includeHeartRate = userTier === 'pro' && settings.announceHeartRate;
-    const includeSplitDelta = userTier === 'pro' && settings.announceSplitDelta;
-
-    // Split delta against the previous interval — from the log when it has
-    // one, else from whatever the caller passed.
-    let splitDelta: number | undefined;
-    if (includeSplitDelta) {
-      const previous =
-        (activityId && splitPace != null
-          ? getSplitPaceMinPerKm(
-              activityId,
-              currentThreshold - 2 * settings.intervalKm,
-              currentThreshold - settings.intervalKm,
-            )
-          : null) ??
-        previousKmPace ??
-        0;
-      if (previous > 0) {
-        // Delta in seconds: positive = slower, negative = faster
-        splitDelta = Math.round((pace - previous) * 60);
-      }
-    }
-
-    const text = buildAnnouncementText({
-      language: settings.language,
-      style: settings.style,
-      km: currentThreshold,
-      pace,
-      heartRate: includeHeartRate ? heartRate : undefined,
-      splitDelta,
-    });
-
-    speakText(text, settings, userTier, isOnlineRef.current);
-
-    // Check milestone announcement (premium feature)
-    const milestoneText = buildMilestoneAnnouncement(settings.language, currentThreshold);
-    if (milestoneText) {
-      // The queue plays it after the km announcement. No setTimeout: Android
-      // freezes JS timers while the screen is locked.
-      speakText(milestoneText, settings, userTier, isOnlineRef.current);
-    }
-  }, [
-    settings,
-    totalDistanceKm,
-    currentPaceMinPerKm,
-    heartRate,
-    previousKmPace,
-    userTier,
-    activityId,
-  ]);
+  }, [settings, totalDistanceKm, userTier, activityId, simulatedPaceMinPerKm, hydrations]);
 }
 
 /**

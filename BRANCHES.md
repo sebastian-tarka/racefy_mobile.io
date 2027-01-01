@@ -66,6 +66,28 @@ do TestFlight 2026-12-28. Na emulatorze (Android): ikona w kole i splash.
 - [ ] Android, telefon: ikona squircle, ikona powiadomienia na pasku
 - [ ] iPhone: ikona i splash z builda TestFlight
 
+### `fix(audio-coach)`, `fix(strength)` — wartości trenera i koniec przerwy w tle (`claude/project-thread-090uaz`, przed mergem)
+
+Wymaga nowego builda natywnego (`SCHEDULE_EXACT_ALARM`). Testy jednostkowe są, na urządzeniu nie otwierane.
+
+Trener, Android, build release, bieg co najmniej 3 km:
+
+- [ ] ekran włączony cały czas: każdy kilometr raz, tempo zgodne ze szczegółami aktywności (±3 s)
+- [ ] ekran wygaszony cały czas: to samo
+- [ ] gaszenie i budzenie ekranu w okolicach pełnego kilometra: bez powtórek i spóźnionych komunikatów
+- [ ] pauza 2 min w środku kilometra: tempo bez czasu pauzy
+- [ ] interwał 0,5 km: „pół kilometra”, „półtora kilometra”
+- [ ] iOS: 2 km z blokowaniem ekranu, bez regresji
+
+Przerwa w treningu siłowym, Android 14+, świeża instalacja, dźwięk powiadomień włączony:
+
+- [ ] przerwa 90 s, aplikacja schowana: sygnał w ciągu ok. 2 s od końca; to samo przy zablokowanym ekranie i muzyce
+- [ ] „+30 s” dwa razy i schowanie: jeden sygnał, o właściwej porze
+- [ ] pominięcie przerwy albo zakończenie treningu i schowanie: brak sygnału
+- [ ] ekran otwarty: tylko „go”, bez powiadomienia; powrót po czasie: bez spóźnionego „go”
+- [ ] odmowa w oknie o baterii: trening działa, prośba nie wraca
+- [ ] iOS: przerwa z zablokowanym ekranem, bez regresji
+
 ### `feat(audio-coach)` — tempo głosu AI i głosy według planu (PR #6, zmergowane 2027-01-01)
 
 Razem z API v1.3.200 (głos Google Chirp 3: HD, PR #8 w `racefy_api.io`). Testy jednostkowe są,

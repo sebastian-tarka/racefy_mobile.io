@@ -322,22 +322,13 @@ export function ActivityRecordingScreen() {
 
   const audioCoachDistanceKm =
     __DEV__ && devSim.running ? devSim.distanceKm : currentStats.distance / 1000;
-  const audioCoachPace =
-    __DEV__ && devSim.running
-      ? devSim.pace
-      : currentStats.currentPace
-        ? currentStats.currentPace / 60
-        : 0;
-
   useAudioCoach({
     settings: { ...audioCoachSettings, enabled: isAudioCoachActive || (__DEV__ && devSim.running) },
     totalDistanceKm: audioCoachDistanceKm,
-    currentPaceMinPerKm: audioCoachPace,
-    heartRate: currentStats.avg_heart_rate,
-    previousKmPace: undefined,
     userTier: tier as any,
     // Splits come from this recording's point log (dev sim has none).
     activityId: __DEV__ && devSim.running ? null : (activity?.id ?? null),
+    simulatedPaceMinPerKm: __DEV__ && devSim.running ? devSim.pace : undefined,
   });
 
   // Preview location for map view (before tracking starts)

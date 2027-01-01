@@ -159,16 +159,20 @@ describe('trackingDb.getPointsInDistanceRange', () => {
     trackingDb.startSession(UUID, 'running');
   });
 
-  it('returns the points of the range plus the one just before it', () => {
+  it('returns the points of the range plus one on either side', () => {
     // cumDist 0, 100, …, 900
     trackingDb.insertPoints(UUID, makePoints(10), 'fg');
 
     const inRange = trackingDb.getPointsInDistanceRange(UUID, 300, 600);
-    expect(inRange.map((p) => p.cumDist)).toEqual([200, 300, 400, 500, 600]);
+    expect(inRange.map((p) => p.cumDist)).toEqual([200, 300, 400, 500, 600, 700]);
 
     // From the very start there is nothing to anchor on.
     expect(trackingDb.getPointsInDistanceRange(UUID, 0, 200).map((p) => p.cumDist)).toEqual([
-      0, 100, 200,
+      0, 100, 200, 300,
+    ]);
+    // …and past the end nothing to close with.
+    expect(trackingDb.getPointsInDistanceRange(UUID, 800, 900).map((p) => p.cumDist)).toEqual([
+      700, 800, 900,
     ]);
   });
 });

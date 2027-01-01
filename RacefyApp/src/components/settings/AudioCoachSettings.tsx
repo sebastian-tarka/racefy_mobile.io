@@ -108,7 +108,6 @@ export function AudioCoachSettings({ embedded = true }: AudioCoachSettingsProps)
       style: settings.style,
       km: 5,
       pace: 5.5,
-      heartRate: tier === 'pro' && settings.announceHeartRate ? 155 : undefined,
       splitDelta: tier === 'pro' && settings.announceSplitDelta ? -8 : undefined,
     });
     speakText(text, settings, tier as any, true);
@@ -358,29 +357,8 @@ export function AudioCoachSettings({ embedded = true }: AudioCoachSettingsProps)
         )}
       </View>
 
-      {/* PRO features: Heart Rate & Split Delta */}
-      <View style={[styles.row, { borderBottomColor: colors.border }]}>
-        <View style={styles.textColumn}>
-          <View style={styles.labelRow}>
-            <Text style={[styles.label, { color: colors.textPrimary }]}>
-              {t('settings.audioCoach.heartRate')}
-            </Text>
-            {!isPro && (
-              <View style={[styles.tierBadge, { backgroundColor: colors.primaryLight }]}>
-                <Text style={[styles.tierBadgeText, { color: colors.primary }]}>PRO</Text>
-              </View>
-            )}
-          </View>
-        </View>
-        <Switch
-          value={settings.announceHeartRate}
-          onValueChange={(value) => handleToggle('announceHeartRate', value)}
-          trackColor={{ false: colors.border, true: colors.primaryLight }}
-          thumbColor={settings.announceHeartRate ? colors.primary : colors.white}
-          disabled={isDisabled || !isPro}
-        />
-      </View>
-
+      {/* PRO feature: split delta. No heart-rate switch: while recording the app
+          only has the server's average, so the coach does not announce it. */}
       <View style={[styles.row, { borderBottomColor: colors.border }]}>
         <View style={styles.textColumn}>
           <View style={styles.labelRow}>

@@ -8,7 +8,6 @@ import {
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import * as Haptics from 'expo-haptics';
 
 import { useKeepAwake } from 'expo-keep-awake';
 import { useTranslation } from 'react-i18next';
@@ -16,12 +15,8 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { openExternalUrl } from '../../utils/externalLinks';
 import { ScreenContainer, ScreenHeader } from '../../components';
 import { useTheme } from '../../hooks/useTheme';
+import { useRestSignal } from '../../hooks/useRestSignal';
 import { useWorkoutSession } from '../../hooks/useWorkoutSession';
-import { playCue } from '../../services/workout/cues';
-import {
-  cancelRestEndNotification,
-  scheduleRestEndNotification,
-} from '../../services/strength/restTimerNotification';
 import { borderRadius, fontSize, heroColors, msFont, spacing } from '../../theme';
 import type { RootStackParamList } from '../../navigation/types';
 import type { Exercise, ExerciseReference, WorkoutSessionExercise } from '../../types/workouts';
@@ -114,37 +109,14 @@ export function WorkoutSessionScreen({ navigation, route }: Props) {
     }
   }, [activeOrder]);
 
-  // Rest: schedule the safety-net notification when it starts, cue when it ends.
-  const restEndsAtRef = useRef<number | null>(null);
-  useEffect(() => {
-    if (!rest) {
-      restEndsAtRef.current = null;
-      void cancelRestEndNotification();
-      return;
-    }
-    if (restEndsAtRef.current === rest.endsAt) return;
-    restEndsAtRef.current = rest.endsAt;
-    const nextEx = session?.exercises?.find((ex) => ex.sets.some((x) => x.id === activeSetId));
-    void scheduleRestEndNotification((rest.endsAt - Date.now()) / 1000, {
-      title: t('strengthPlans.session.notification.title'),
-      body: t('strengthPlans.session.notification.body', {
-        exercise: nextEx?.exercise?.name ?? '',
-      }),
-    });
-  }, [rest, session?.exercises, activeSetId, t]);
-
-  useEffect(() => {
-    if (rest && restRemaining === 0) {
-      void cancelRestEndNotification();
-      void playCue('go');
-      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      s.finishRest(rest.seconds);
-    }
-    // finishRest is stable per rest; restRemaining ticks once per second.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [restRemaining]);
-
-  useEffect(() => () => void cancelRestEndNotification(), []);
+  useRestSignal({
+    rest,
+    restRemaining,
+    nextExerciseName:
+      session?.exercises?.find((ex) => ex.sets.some((x) => x.id === activeSetId))?.exercise?.name ??
+      '',
+    finishRest: s.finishRest,
+  });
 
   const setDraft = useCallback(
     (setId: number, patch: Partial<Draft>, base: Draft) =>
@@ -506,10 +478,7 @@ export function WorkoutSessionScreen({ navigation, route }: Props) {
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
-              onPress={() => {
-                void cancelRestEndNotification();
-                s.finishRest(rest.seconds - restRemaining);
-              }}
+              onPress={() => s.finishRest(rest.seconds - restRemaining)}
               hitSlop={6}
             >
               <Text style={[styles.restAction, { color: colors.warning }]}>
