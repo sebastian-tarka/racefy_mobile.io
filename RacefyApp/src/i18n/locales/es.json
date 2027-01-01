@@ -3806,6 +3806,12 @@
       "target": "{{target}}",
       "nextExercise": "Siguiente: {{name}}",
       "collapsedDone": "{{done}}/{{total}} hechas",
+      "batteryPrompt": {
+        "title": "Oye el final del descanso",
+        "message": "Para avisarte a tiempo del final del descanso con la app en segundo plano o la pantalla apagada, permite que Racefy ignore la optimización de batería. Sin esto, el aviso puede llegar tarde.",
+        "allow": "Permitir",
+        "later": "Ahora no"
+      },
       "notification": {
         "title": "Descanso terminado",
         "body": "Siguiente serie: {{exercise}}"
